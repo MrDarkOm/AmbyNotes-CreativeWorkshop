@@ -61,7 +61,7 @@ passes `inPlace` so it never jumps to another tab). An entry is `creative:<proje
 `creative:<projectId>#<sectionId>`. `ProjectPage` takes `section` and `onShowSection` from the tab (without them it keeps
 `creative-nav-store.sectionByProject`); "Open in a new tab" opens the page in a tab of its own.
 
-**Header and bar.** The page wears the shared [page-chrome](../../page-chrome/MAP.md); the shell gives it history, focus, favorites, splits and the
+**Header and bar.** The page wears the shared host `page-chrome` (`PageHeaderBar`, `PageFloatingBar` from `@amby/plugin-api`); the shell gives it history, focus, favorites, splits and the
 file manager through `CreativePageHost`. Trail: Workshop › (universe or standalone stories) › story › section, every crumb but the last opens its page.
 "⋯": content width (remembered per page, `contentWidths["creative:<projectId>"]`; a workshop page defaults to the whole width), favorite of the page's
 note (story card, universe card), open in a new tab, split, show the folder, settings; a story adds "Customize desk" and "Compile manuscript", a

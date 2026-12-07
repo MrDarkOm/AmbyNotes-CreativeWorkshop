@@ -1,5 +1,6 @@
 import { BookMarked, BookOpen, Feather, Globe2, ListTree } from "lucide-react"
 import { PLUGIN_API_VERSION, type ModuleDefinition, type PanelId } from "@amby/plugin-api"
+import pluginManifest from "../manifest.json"
 import { creativeKey, creativeT, registerCreativeResources } from "./locales/i18n"
 import { creativeLocaleResources } from "./locales/resources"
 import { creativeHistoryTarget, creativeTabTarget, parseCreativeFileId } from "./creative-history"
@@ -53,13 +54,13 @@ function openWorkshopDesk(
 export const CREATIVE_MODULE_DEFINITION: ModuleDefinition = {
   manifest: {
     formatVersion: 1,
-    id: "amby.creative",
+    id: pluginManifest.id,
     name: "Творческая мастерская",
-    version: "1.0.0",
-    publisher: "Amby",
+    version: pluginManifest.version,
+    publisher: pluginManifest.author,
     kind: "official",
     apiVersion: PLUGIN_API_VERSION,
-    minAppVersion: "0.1.10",
+    minAppVersion: pluginManifest.minAppVersion,
     dependencies: {
       "amby.databases": "^1.0.0",
     },

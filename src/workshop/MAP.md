@@ -2,8 +2,8 @@
 
 The body of the "Workshop" panel: one column with the story header, the text tree, anchors, notes
 and the reference sections. The owner of the whole creative interface is the [creative map](../MAP.md); the
-backend of notebooks is [notebooks.rs](../../../../../crates/amby-core/src/project/notebooks.rs) and the contract is
-[format §8](../../../../../docs/creative-format.md).
+backend of notebooks is `amby-notes:crates/amby-core/src/project/notebooks.rs` and the contract is
+`amby-notes:docs/creative-format.md` §8.
 
 | Concern                                                    | Owner                                                                                                                   |
 | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -62,7 +62,7 @@ Nothing here writes a file; `use-notebook-actions.ts` calls the vault's own oper
   "permanent"). A move that stops halfway leaves the folder and says every note is in the old or the new place.
 
 **Anchors and arcs.** A page of the text keeps its anchors and arcs as two relations of its own database
-(`text.properties.anchors`/`arcs`, [format §6](../../../../../docs/creative-format.md)); `readBindings` reads them from
+(`text.properties.anchors`/`arcs`, `docs/creative-format.md` §6); `readBindings` reads them from
 the rows already held. `orderStoryAnchors` puts a bound anchor where the earliest of its pages stands in the tree
 (`textOrder`, depth first) and the rest "Ahead" in the author's order (`manualOrder`, `orderByAuthor`); only "Ahead" can
 be reordered by dragging, and the row of a bound anchor says why (`creative.plot.placedHint`). The anchors and arcs a story

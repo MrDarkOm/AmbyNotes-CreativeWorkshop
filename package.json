@@ -1,0 +1,23 @@
+{
+  "name": "amby-creative-workshop",
+  "private": true,
+  "version": "0.1.10",
+  "description": "Official Creative Workshop plugin (amby.creative) for Amby Notes",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=20.19.0 || >=22.12.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "typecheck": "node scripts/run-tool.mjs typecheck",
+    "test": "node scripts/run-tool.mjs test",
+    "test:watch": "node scripts/run-tool.mjs test-watch",
+    "lint": "node scripts/run-tool.mjs lint",
+    "format": "node scripts/run-tool.mjs format",
+    "format:check": "node scripts/run-tool.mjs format-check",
+    "build": "node scripts/build-package.mjs",
+    "build:unsigned": "node scripts/build-package.mjs --unsigned",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build:unsigned"
+  }
+}

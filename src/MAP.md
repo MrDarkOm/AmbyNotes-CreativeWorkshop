@@ -2,9 +2,9 @@
 
 Owns the `amby.creative` module: the workshop panel, project page and the
 dialogs creating projects and sections. Everything durable is Rust: discovery, creation,
-recovery and the index live in the [project backend](../../../../crates/amby-core/src/project/MAP.md)
-and arrive through [project-port.ts](../../../lib/storage/project-port.ts). The contract is the
-[format v3](../../../../docs/creative-format.md); the stages are in the local archive (`docs/archive/`).
+recovery and the index live in the `amby-notes` project backend (`crates/amby-core/src/project/MAP.md`)
+and arrive through `@amby/plugin-api`. The contract is
+`amby-notes:docs/creative-format.md` (format v3).
 
 | Concern                                 | Owner                                                                                                          |
 | --------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -27,14 +27,14 @@ and arrive through [project-port.ts](../../../lib/storage/project-port.ts). The 
 | Create story, universe / section        | [create-project-dialog.tsx](create-project-dialog.tsx), [create-section-dialog.tsx](create-section-dialog.tsx) |
 | Text schema of a new story (levels)     | [text-schema-presets.ts](text-schema-presets.ts); chosen in `create-project-dialog.tsx`                        |
 | Names and translations                  | [project-labels.ts](project-labels.ts), [locales/](locales/)                                                   |
-| Errors, operation IDs                   | [project-errors.ts](../../../lib/project-errors.ts), [use-operation-id.ts](use-operation-id.ts)                |
+| Errors, operation IDs                   | `@amby/plugin-api` (`projectErrorText`), [use-operation-id.ts](use-operation-id.ts)                            |
 | Dossier of a world page                 | [dossier/](dossier/)                                                                                           |
 | File tree: icons, hiding                | [creative-tree-model.ts](creative-tree-model.ts), [use-creative-tree-items.ts](use-creative-tree-items.ts)     |
 | The workshop folder opens its page      | [use-collection-folder-select.ts](use-collection-folder-select.ts)                                             |
 | Settings (`showInTree`, `workshopPath`) | [creative-settings-store.ts](creative-settings-store.ts), [creative-settings.tsx](creative-settings.tsx)       |
 | Section icons                           | [section-icons.ts](section-icons.ts)                                                                           |
 
-**One workshop** ([format §2.1](../../../../docs/creative-format.md)). The folder `moduleSettings.creative.workshopPath` names
+**One workshop** (`docs/creative-format.md` §2.1). The folder `moduleSettings.creative.workshopPath` names
 (default: the localized "Workshop") is the workshop. `useProjectStore` keeps every marker (`rawCatalog`) and, as `catalog`,
 only the active one plus diagnostics. On refresh, the same marker ID at a new path updates the saved folder. With
 none active the panel is `WorkshopInitScreen` ("Initialize"; Rust refuses a folder with other content before writing). A
@@ -73,7 +73,7 @@ filter it: the universe in the bar (`UniverseSwitch`; `universeFilter`) sets the
 universe or "Standalone stories" (the default; no "whole workshop"), and the story in the bar narrows to one story
 (`resolvePanelFilter`: story > universe > standalone; [workshop map](workshop/MAP.md)).
 Belonging (a page is in a story by its "Stories" relation or a relation of that story's text; in a universe through its
-stories) is `buildMembership` / `scopeEntities` on rows already held ([format §6](../../../../docs/creative-format.md),
+stories) is `buildMembership` / `scopeEntities` on rows already held (`docs/creative-format.md` §6,
 [workshop map](workshop/MAP.md)); "No story" and story names with "+N" mark rows outside one story. A page made under a
 shown story goes through `createWorkshopEntity` with its `storyId`. A section of an older workshop offers "Link to
 stories" (`addStoryLinks`). A category where some page has a picture shows a 20 px round face on every row
@@ -102,8 +102,8 @@ on a story, text levels (`updateTextLevels`) and the `status` property (`addText
 **Dossier.** [CreativeNoteProvider](dossier/creative-note-provider.tsx) resolves placement and
 enables shared tabs. `DossierFrame` provides heading hints via `@amby/plugin-api`, plot links
 (`plot-blocks.tsx`), and [the story-text plot](dossier/text-page-aside.tsx) via `usePlotBinding`.
-The header adds missing template sections through the [open editor](../editor/MAP.md).
-See [format §11](../../../../docs/creative-format.md), [name mentions](dossier/mention-model.ts)
+The header adds missing template sections through the open editor (`@amby/plugin-api`).
+See `docs/creative-format.md` §11, [name mentions](dossier/mention-model.ts)
 and [the template model](dossier/dossier-layout-model.ts).
 
 [fractional-index.ts](fractional-index.ts) orders text pages; [manuscript-compiler.ts](manuscript-compiler.ts) compiles the tree into one Markdown document (read-only). All host calls go through `@amby/plugin-api` (`@amby/plugin-api/testing` in tests).
