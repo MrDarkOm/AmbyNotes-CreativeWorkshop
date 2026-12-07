@@ -15,6 +15,7 @@ import {
 
 const SRC_ROOT = path.join(PLUGIN_ROOT, "src")
 const CREATIVE_ENTRY = path.join(SRC_ROOT, "creative-module.tsx")
+const CREATIVE_STYLES = path.join(SRC_ROOT, "styles.css")
 const MANIFEST_FILE = path.join(PLUGIN_ROOT, "manifest.json")
 const VERSIONS_FILE = path.join(PLUGIN_ROOT, "versions.json")
 const PACKAGE_JSON_FILE = path.join(PLUGIN_ROOT, "package.json")
@@ -128,6 +129,9 @@ export function canonicalManifestBytes(manifest) {
   payload.name = manifest.name
   payload.permissions = manifest.permissions
   payload.publisher = manifest.publisher
+  if (manifest.style !== undefined) {
+    payload.style = manifest.style
+  }
   payload.version = manifest.version
 
   return Buffer.from(JSON.stringify(payload), "utf8")
@@ -440,6 +444,7 @@ export async function buildCreativePackage({
 
   const outputs = Array.isArray(buildResult) ? buildResult : [buildResult]
   const files = {}
+  const emittedCssParts = []
   for (const output of outputs) {
     if (!output || !("output" in output)) continue
     for (const chunkOrAsset of output.output) {
@@ -451,7 +456,7 @@ export async function buildCreativePackage({
             ? chunkOrAsset.source
             : Buffer.from(chunkOrAsset.source).toString("utf8")
         if (css.trim().length > 0) {
-          files["style.css"] = css
+          emittedCssParts.push(css)
         }
       }
     }
@@ -460,6 +465,15 @@ export async function buildCreativePackage({
   if (!files["index.js"]) {
     throw new Error("Vite build did not emit index.js for Creative Workshop")
   }
+
+  if (!existsSync(CREATIVE_STYLES)) {
+    throw new Error(`Required plugin stylesheet is missing: ${CREATIVE_STYLES}`)
+  }
+  const sourceStyles = readFileSync(CREATIVE_STYLES, "utf8")
+  const combinedStyles = [sourceStyles, ...emittedCssParts]
+    .filter((part, idx) => idx === 0 || part.trim().length > 0)
+    .join("\n")
+  files["styles.css"] = combinedStyles
 
   const checksums = {}
   let installedSize = 0
@@ -479,7 +493,7 @@ export async function buildCreativePackage({
     minAppVersion: resolvedMinAppVersion,
     ...(resolvedMaxAppVersion ? { maxAppVersion: resolvedMaxAppVersion } : {}),
     entry: "index.js",
-    ...(files["style.css"] ? { style: "style.css" } : {}),
+    style: "styles.css",
     permissions: [
       "ui-action",
       "ui-panel",
@@ -611,6 +625,9 @@ export async function verifyBuiltPackage(
   }
   if (!files[manifest.entry]) {
     throw new Error(`Package entry file missing: ${manifest.entry}`)
+  }
+  if (manifest.style !== undefined && typeof files[manifest.style] !== "string") {
+    throw new Error(`Package style file missing: ${manifest.style}`)
   }
   for (const relPath of declared) {
     const computed = sha256Hex(files[relPath])

@@ -1,0 +1,51 @@
+/* Creative Workshop (amby.creative) plugin styles.
+ * Loaded by the Amby host on activation and removed on deactivation/removal.
+ */
+
+/* When a dossier header sits between the page title and note page tabs, the header supplies spacing. */
+.amby-page-title:has(~ * [data-note-pages-active]):has(~ [data-dossier-frame] header) {
+  margin-bottom: 0;
+}
+
+.amby-creative-gallery-card {
+  padding: 0.75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background-color: hsl(var(--card));
+}
+
+button.amby-creative-gallery-card:hover {
+  border-color: hsl(var(--primary) / 0.4);
+  background-color: hsl(var(--accent) / 0.3);
+}
+
+button.amby-creative-gallery-card:focus-visible {
+  outline: 1px solid hsl(var(--ring));
+}
+
+.amby-creative-gallery-create-card {
+  border-style: dashed;
+  background-color: transparent;
+  color: hsl(var(--muted-foreground));
+}
+
+button.amby-creative-gallery-create-card:hover {
+  color: hsl(var(--foreground));
+}
+
+.amby-desk-packed {
+  grid-auto-rows: 4px;
+  row-gap: 0;
+}
+
+/* A name of the world on a page of a story's text: quiet, so reading is not disturbed. */
+.ProseMirror .amby-entity-name {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: hsl(var(--muted-foreground) / 0.6);
+  text-underline-offset: 0.2em;
+}
+
+[data-dossier-frame]:has([data-note-pages-active]) [data-dossier-sections] {
+  display: none;
+}

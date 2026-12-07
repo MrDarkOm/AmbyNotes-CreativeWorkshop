@@ -108,6 +108,13 @@ describe("Creative Workshop package build", () => {
     expect(manifest.minAppVersion).toBe(repoManifest.minAppVersion)
     expect(manifest.maxAppVersion).toBeUndefined()
     expect(manifest.entry).toBe("index.js")
+    expect(manifest.style).toBe("styles.css")
+    expect(typeof raw.files["styles.css"]).toBe("string")
+    expect(raw.files["styles.css"]).toContain(".amby-creative-gallery-card")
+    expect(raw.files["styles.css"]).toContain(".amby-desk-packed")
+    expect(raw.files["styles.css"]).toContain(".amby-entity-name")
+    expect(raw.files["styles.css"]).toContain("[data-dossier-frame]")
+    expect(manifest.checksums["styles.css"]).toBeTruthy()
 
     expect(validateApiCompatibility(manifest, repoManifest.minAppVersion).compatible).toBe(true)
     expect(validateApiCompatibility(manifest, "0.0.1").compatible).toBe(false)
@@ -115,6 +122,9 @@ describe("Creative Workshop package build", () => {
 
     expect(await validateChecksums(raw.files, manifest.checksums)).toEqual({ valid: true })
     expect(await validateSignature(manifest, { keyId, publicKeyHex })).toBe(true)
+    expect(
+      await validateSignature({ ...manifest, style: "tampered.css" }, { keyId, publicKeyHex }),
+    ).toBe(false)
     expect(await validateSignature(manifest, OFFICIAL_TRUST_ANCHOR)).toBe(false)
 
     await expect(
