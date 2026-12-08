@@ -2,6 +2,7 @@
 
 ## 0.1.10
 
+- Requires Amby 0.1.10-beta.2 or newer, so the 0.1.10 betas can install it.
 - Build and ship layered Tailwind utilities with the shared Amby theme in package and development builds.
 
 - Initial standalone repository and signed `.amby-pkg` release on `@amby/plugin-api` (`apiVersion: 1`).
