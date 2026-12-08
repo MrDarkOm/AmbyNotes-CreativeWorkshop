@@ -35,7 +35,7 @@ export function PageHeader({
         {icon}
       </span>
       <div className="min-w-0 flex-1 basis-48">
-        <h1 className="break-words text-2xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="wrap-break-word text-2xl font-semibold tracking-tight">{title}</h1>
         <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
           <span>{[kind, meta].filter(Boolean).join(" · ")}</span>
           {tags.map((tag) => (

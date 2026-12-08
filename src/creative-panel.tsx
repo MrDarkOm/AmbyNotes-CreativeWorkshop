@@ -82,7 +82,7 @@ function DiagnosticsNotice({ diagnostics }: { diagnostics: ProjectDiagnostic[] }
       {open && (
         <ul className="mt-1.5 space-y-1 pl-5">
           {diagnostics.map((entry, index) => (
-            <li key={`${entry.code}:${entry.path}:${index}`} className="break-words">
+            <li key={`${entry.code}:${entry.path}:${index}`} className="wrap-break-word">
               {t(`creative.diagnostic.${entry.code}`, { defaultValue: entry.code })}
               <span className="block break-all text-muted-foreground">{entry.path}</span>
             </li>
@@ -474,7 +474,7 @@ function CreativePanelView({
       <div className="flex flex-1 flex-col items-center justify-center gap-3 px-5 text-center">
         <AlertTriangle className="size-7 text-amber-600 dark:text-amber-500" />
         <p className="text-xs font-medium">{t("creative.panel.loadFailed")}</p>
-        <p className="break-words text-[11px] text-muted-foreground">{error}</p>
+        <p className="wrap-break-word text-[11px] text-muted-foreground">{error}</p>
         <Button
           variant="outline"
           size="sm"
@@ -519,7 +519,7 @@ function CreativePanelView({
             role="alert"
             className="mx-3 mb-2 flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/10 p-2 text-[11px] text-destructive"
           >
-            <span className="min-w-0 flex-1 break-words">{linkNotice}</span>
+            <span className="min-w-0 flex-1 wrap-break-word">{linkNotice}</span>
             <button
               type="button"
               className="shrink-0 underline"

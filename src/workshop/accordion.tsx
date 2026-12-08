@@ -49,7 +49,7 @@ export function Accordion({
           aria-label={`${open ? t("creative.panel.collapse") : t("creative.panel.expand")}: ${label}`}
           onClick={onToggle}
           title={hint}
-          className="flex min-w-0 flex-1 items-center gap-1.5 rounded py-1 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="flex min-w-0 flex-1 items-center gap-1.5 rounded py-1 text-left focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
           style={{ paddingLeft: treeIndent(0) }}
         >
           <span className="amby-tree-folder-icon relative inline-flex size-4 shrink-0 items-center justify-center">

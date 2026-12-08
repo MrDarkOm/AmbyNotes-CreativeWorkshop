@@ -37,7 +37,7 @@ function OpenButton({ open }: { open: NonNullable<ScopeSegment["open"]> }) {
       title={open.label}
       aria-label={open.label}
       onClick={open.onOpen}
-      className="flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground opacity-0 outline-none hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-ring group-hover:opacity-100"
+      className="flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground opacity-0 outline-hidden hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-ring group-hover:opacity-100"
     >
       <ArrowRight className="size-3.5" />
     </button>
@@ -92,7 +92,7 @@ export function ScopeBar({ universe, story, prompt, footer }: ScopeBarProps) {
         <button
           type="button"
           onClick={prompt.onClick}
-          className="amby-tree-row flex w-full min-w-0 items-center gap-1.5 rounded py-1 pr-1 text-left text-[13px] text-muted-foreground outline-none hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring"
+          className="amby-tree-row flex w-full min-w-0 items-center gap-1.5 rounded py-1 pr-1 text-left text-[13px] text-muted-foreground outline-hidden hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring"
           style={{ paddingLeft: treeIndent(0) }}
         >
           <Plus className="size-4 shrink-0" />

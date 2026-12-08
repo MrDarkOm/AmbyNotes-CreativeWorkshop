@@ -258,7 +258,7 @@ export function ScopeDesk({
                 <li key={event.noteId} className="min-w-0">
                   <button type="button" onClick={() => onOpenNote(event.noteId)} className={ROW}>
                     <Anchor className="size-4 shrink-0 text-muted-foreground" />
-                    <span className="min-w-0 break-words">{event.title}</span>
+                    <span className="min-w-0 wrap-break-word">{event.title}</span>
                   </button>
                 </li>
               ))}
@@ -296,7 +296,7 @@ export function ScopeDesk({
                     remember({ tab: list.section.id })
                   }}
                   className={cn(
-                    "-mb-px inline-flex h-9 items-center border-b-2 px-3 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring",
+                    "-mb-px inline-flex h-9 items-center border-b-2 px-3 text-sm outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
                     active
                       ? "border-primary font-semibold text-foreground"
                       : "border-transparent text-muted-foreground hover:text-foreground",

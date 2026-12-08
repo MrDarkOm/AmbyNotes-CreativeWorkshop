@@ -252,7 +252,7 @@ export function ProjectPage({
 
   if (!target || !workshop) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-[var(--note-surface)] p-8">
+      <div className="flex h-full w-full items-center justify-center bg-(--note-surface) p-8">
         <div className="flex max-w-sm flex-col items-center gap-3 text-center">
           <Feather className="size-7 text-muted-foreground" />
           <h2 className="text-base font-semibold">
@@ -520,7 +520,7 @@ export function ProjectPage({
   }
 
   return (
-    <div className="relative flex h-full min-h-0 w-full flex-col bg-[var(--note-surface)]">
+    <div className="relative flex h-full min-h-0 w-full flex-col bg-(--note-surface)">
       {importing && canImport && vaultGeneration !== null && (
         <WorkshopImportDialog
           key={workshop.workshopId}
@@ -636,7 +636,7 @@ export function ProjectPage({
             role="alert"
             className="mt-3 flex items-start gap-2 max-sm:mx-4 rounded-md border border-destructive/30 bg-destructive/10 p-2 text-xs text-destructive sm:mx-8"
           >
-            <span className="min-w-0 flex-1 break-words">{linkNotice}</span>
+            <span className="min-w-0 flex-1 wrap-break-word">{linkNotice}</span>
             <button
               type="button"
               className="shrink-0 underline"

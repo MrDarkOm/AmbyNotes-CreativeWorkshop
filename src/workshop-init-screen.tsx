@@ -73,7 +73,7 @@ export function WorkshopInitScreen({
     >
       <Feather className="size-7 text-muted-foreground" aria-hidden="true" />
       <p className="text-xs font-medium">{t("creative.init.title")}</p>
-      <p className="break-words text-[11px] text-muted-foreground">{t("creative.init.hint")}</p>
+      <p className="wrap-break-word text-[11px] text-muted-foreground">{t("creative.init.hint")}</p>
       <p className="max-w-full break-all rounded-md border border-border bg-card px-2 py-1 font-mono text-[11px]">
         {t("creative.init.folder", { path })}
       </p>
@@ -85,15 +85,15 @@ export function WorkshopInitScreen({
       >
         {pending ? t("creative.init.working") : t("creative.init.button")}
       </Button>
-      {error && <NoticeLine role="alert" text={error} className="break-words" />}
+      {error && <NoticeLine role="alert" text={error} className="wrap-break-word" />}
       {others.length > 0 && (
-        <p className="break-words text-[11px] text-muted-foreground">
+        <p className="wrap-break-word text-[11px] text-muted-foreground">
           {t("creative.init.others", {
             paths: others.map((workshop) => workshop.path || "/").join(", "),
           })}
         </p>
       )}
-      <p className="break-words text-[11px] text-muted-foreground">
+      <p className="wrap-break-word text-[11px] text-muted-foreground">
         {t("creative.init.settingsHint")}
       </p>
       {onOpenSettings && (

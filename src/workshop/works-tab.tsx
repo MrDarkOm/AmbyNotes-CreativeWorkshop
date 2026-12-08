@@ -326,7 +326,7 @@ function TreeRows({
                     </span>
                     <button
                       type="button"
-                      className="amby-tree-folder-toggle absolute inset-0 z-10 flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                      className="amby-tree-folder-toggle absolute inset-0 z-10 flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
                       aria-label={open ? t("creative.panel.collapse") : t("creative.panel.expand")}
                       aria-expanded={open}
                       onClick={() => context.onToggle(node.noteId)}
@@ -876,10 +876,10 @@ function StoryWorks({
   }
   const hintText = (key: string, values?: Record<string, string>) => (
     <p
-      className="break-words py-1 pr-3 text-xs text-muted-foreground"
+      className="wrap-break-word py-1 pr-3 text-xs text-muted-foreground"
       style={{ paddingLeft: treeIndent(1) }}
     >
-      {t(key, values)}
+      {values ? t(key, values) : t(key)}
     </p>
   )
   const anchorDraftRow =

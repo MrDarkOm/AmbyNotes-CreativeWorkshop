@@ -132,7 +132,7 @@ export function SectionGallery({
                 <button
                   type="button"
                   onClick={() => onOpenNote(row.noteId)}
-                  className="flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left text-[13px] outline-none hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring"
+                  className="flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left text-[13px] outline-hidden hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring"
                 >
                   {people ? (
                     <PortraitDot
@@ -144,7 +144,7 @@ export function SectionGallery({
                   ) : (
                     <Icon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />
                   )}
-                  <span className="min-w-0 break-words">{row.title}</span>
+                  <span className="min-w-0 wrap-break-word">{row.title}</span>
                 </button>
                 <DanglingStoryLink
                   workshop={workshop}
@@ -173,7 +173,7 @@ export function SectionGallery({
     <section aria-label={name} className="flex w-full min-w-0 flex-col gap-3">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <Icon className="size-4 shrink-0 text-muted-foreground" />
-        <h2 className="min-w-0 break-words text-sm font-semibold">{name}</h2>
+        <h2 className="min-w-0 wrap-break-word text-sm font-semibold">{name}</h2>
         <span className="text-xs tabular-nums text-muted-foreground">{rows.length || null}</span>
         {onOpenAsBase && (
           <button
@@ -245,7 +245,7 @@ export function SectionGallery({
                         </span>
                       )}
                       <span className="flex min-w-0 flex-col gap-1">
-                        <span className="break-words text-sm font-medium leading-snug">
+                        <span className="wrap-break-word text-sm font-medium leading-snug">
                           {row.title}
                         </span>
                         {sharedNoteIds?.has(row.noteId) && (

@@ -222,7 +222,7 @@ export function NotesPart({
             aria-expanded={open}
             onClick={() => onToggle(foldKey)}
             className={cn(
-              "flex min-w-0 flex-1 items-center gap-1.5 py-0.5 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+              "flex min-w-0 flex-1 items-center gap-1.5 py-0.5 text-left focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
               muted && "text-muted-foreground",
             )}
           >
@@ -390,7 +390,7 @@ export function NotesPart({
           className="flex items-start gap-1 py-1 pr-2 text-[11px] text-destructive"
           style={{ paddingLeft: treeIndent(1) }}
         >
-          <span className="min-w-0 flex-1 break-words">{actions.error}</span>
+          <span className="min-w-0 flex-1 wrap-break-word">{actions.error}</span>
           <button
             type="button"
             className="shrink-0 rounded p-0.5 hover:bg-accent"
@@ -456,7 +456,7 @@ export function NotesPart({
           type="button"
           onClick={() => onAddNotebook([])}
           style={{ paddingLeft: treeIndent(1) }}
-          className="amby-tree-row flex w-full items-center gap-1.5 rounded py-1 pr-3 text-left text-[12px] text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="amby-tree-row flex w-full items-center gap-1.5 rounded py-1 pr-3 text-left text-[12px] text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
         >
           <FolderPlus aria-hidden="true" className="size-3.5 shrink-0" />
           <span className="min-w-0 truncate">{t("creative.notebooks.add")}</span>

@@ -50,7 +50,7 @@ function NewFieldInput({ onCreate }: { onCreate: (name: string) => Promise<void>
       disabled={busy}
       aria-label={t("creative.template.newField")}
       placeholder={t("creative.template.newFieldHint")}
-      className="h-7 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1.5 text-xs outline-none hover:border-border focus:border-ring"
+      className="h-7 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1.5 text-xs outline-hidden hover:border-border focus:border-ring"
       onChange={(event) => setName(event.target.value)}
       onKeyDown={(event) => {
         if (!isEnterKey(event) || !name.trim()) return
@@ -200,7 +200,7 @@ export function DossierTemplateDialog({
                       type="text"
                       value={section.title}
                       aria-label={t("creative.template.sectionTitle")}
-                      className="h-8 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-sm font-medium outline-none focus:border-ring"
+                      className="h-8 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-sm font-medium outline-hidden focus:border-ring"
                       onChange={(event) =>
                         setDraft(updateSection(draft, section.id, { title: event.target.value }))
                       }
@@ -244,7 +244,7 @@ export function DossierTemplateDialog({
                     value={section.hint ?? ""}
                     aria-label={t("creative.template.hint")}
                     placeholder={t("creative.template.hintPlaceholder")}
-                    className="h-7 min-w-0 rounded-md border border-transparent bg-muted/40 px-2 text-xs outline-none focus:border-ring"
+                    className="h-7 min-w-0 rounded-md border border-transparent bg-muted/40 px-2 text-xs outline-hidden focus:border-ring"
                     onChange={(event) =>
                       setDraft(updateSection(draft, section.id, { hint: event.target.value }))
                     }

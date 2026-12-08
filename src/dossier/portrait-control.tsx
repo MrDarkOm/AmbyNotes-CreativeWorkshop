@@ -119,7 +119,7 @@ export function PortraitControl({
   const badge = (
     <span
       aria-hidden="true"
-      className="absolute bottom-0 right-0 flex size-7 items-center justify-center rounded-full border border-border bg-background text-muted-foreground opacity-0 shadow-sm group-hover:opacity-100 group-focus-visible:opacity-100"
+      className="absolute bottom-0 right-0 flex size-7 items-center justify-center rounded-full border border-border bg-background text-muted-foreground opacity-0 shadow-xs group-hover:opacity-100 group-focus-visible:opacity-100"
     >
       <Camera className="size-3.5" />
     </span>
@@ -134,7 +134,7 @@ export function PortraitControl({
         aria-label={t(`creative.dossier.${word}.add`)}
         title={t(`creative.dossier.${word}.add`)}
         onClick={() => void choose()}
-        className="group relative shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group relative shrink-0 rounded-full outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
       >
         {picture}
         {badge}
@@ -144,7 +144,7 @@ export function PortraitControl({
         type="button"
         disabled={busy}
         onClick={() => void choose()}
-        className="flex h-24 max-sm:w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-dashed border-border text-xs text-muted-foreground outline-none hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring sm:w-48"
+        className="flex h-24 max-sm:w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-dashed border-border text-xs text-muted-foreground outline-hidden hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring sm:w-48"
       >
         <Camera aria-hidden="true" className="size-4" />
         {t(`creative.dossier.${word}.add`)}
@@ -159,7 +159,7 @@ export function PortraitControl({
             disabled={busy}
             aria-label={t(`creative.dossier.${word}.label`)}
             className={cn(
-              "group relative shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "group relative shrink-0 outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
               round ? "rounded-full" : "rounded-xl max-sm:w-full sm:w-48",
             )}
           >

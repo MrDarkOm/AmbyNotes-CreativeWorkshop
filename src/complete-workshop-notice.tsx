@@ -23,9 +23,9 @@ export function CompleteWorkshopNotice({ gaps, state }: CompleteWorkshopNoticePr
     >
       <p className="flex items-start gap-1.5 font-medium text-foreground">
         <Wrench className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-        <span className="min-w-0 break-words">{t("creative.complete.title")}</span>
+        <span className="min-w-0 wrap-break-word">{t("creative.complete.title")}</span>
       </p>
-      <p className="mt-1 break-words text-muted-foreground">
+      <p className="mt-1 wrap-break-word text-muted-foreground">
         {gaps.roles.length > 0 && t("creative.complete.sections", { names })}
         {gaps.roles.length > 0 && gaps.links.length > 0 && " "}
         {gaps.links.length > 0 && t("creative.complete.links")}
@@ -39,9 +39,11 @@ export function CompleteWorkshopNotice({ gaps, state }: CompleteWorkshopNoticePr
       >
         {state.pending ? t("creative.complete.working") : t("creative.complete.button")}
       </Button>
-      {state.error && <NoticeLine role="alert" text={state.error} className="mt-1.5 break-words" />}
+      {state.error && (
+        <NoticeLine role="alert" text={state.error} className="mt-1.5 wrap-break-word" />
+      )}
       {state.skipped.length > 0 && (
-        <p className="mt-1.5 break-words text-muted-foreground">
+        <p className="mt-1.5 wrap-break-word text-muted-foreground">
           {t("creative.complete.skipped", { items: state.skipped.join(", ") })}
         </p>
       )}

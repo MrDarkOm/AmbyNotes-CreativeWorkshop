@@ -91,7 +91,7 @@ function DanglingStoryAction({
             type="button"
             disabled={pending}
             onClick={() => void remove()}
-            className="rounded underline hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="rounded underline hover:text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
           >
             {t("creative.danglingStory.remove")}
           </button>

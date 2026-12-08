@@ -52,7 +52,7 @@ export function AnchorsOverview({
     // The base is made by the panel's "Create the missing sections", not from here.
     return (
       <p
-        className="break-words py-1 pr-3 text-xs text-muted-foreground"
+        className="wrap-break-word py-1 pr-3 text-xs text-muted-foreground"
         style={{ paddingLeft: indent }}
       >
         {t("creative.complete.part", { name: t("creative.sections.anchors") })}

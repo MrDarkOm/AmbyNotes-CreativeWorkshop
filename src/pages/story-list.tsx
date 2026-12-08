@@ -88,9 +88,9 @@ export function StoryList({
               aria-pressed={filter === option}
               onClick={() => onFilterChange(option)}
               className={cn(
-                "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs outline-none focus-visible:ring-1 focus-visible:ring-ring",
+                "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
                 filter === option
-                  ? "bg-background font-semibold text-foreground shadow-sm"
+                  ? "bg-background font-semibold text-foreground shadow-xs"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -157,7 +157,7 @@ export function StoryList({
           <button
             type="button"
             onClick={onNewStory}
-            className="flex min-h-36 flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border text-sm text-muted-foreground outline-none hover:border-primary/40 hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+            className="flex min-h-36 flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border text-sm text-muted-foreground outline-hidden hover:border-primary/40 hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
           >
             <Plus className="size-5" />
             {t("creative.panel.newStory")}

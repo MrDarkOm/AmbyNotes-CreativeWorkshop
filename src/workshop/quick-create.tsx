@@ -63,7 +63,7 @@ export function QuickCreate({
         <Plus aria-hidden="true" className={cn("shrink-0", card ? "size-4" : "size-3.5")} />
         <span
           className={
-            card ? "flex min-h-10 min-w-0 items-center break-words leading-snug" : undefined
+            card ? "flex min-h-10 min-w-0 items-center wrap-break-word leading-snug" : undefined
           }
         >
           {label}

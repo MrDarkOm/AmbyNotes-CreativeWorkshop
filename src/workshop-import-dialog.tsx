@@ -160,7 +160,7 @@ export function WorkshopImportDialog({
             />
           ) : preview ? (
             <>
-              <p className="break-words text-xs text-muted-foreground">
+              <p className="wrap-break-word text-xs text-muted-foreground">
                 {t("creative.import.writePath", { path: preview.writePath })}
               </p>
               {preview.sources.map((source, index) => {
@@ -171,7 +171,7 @@ export function WorkshopImportDialog({
                     disabled={busy}
                     className="grid gap-2 rounded-lg border p-3"
                   >
-                    <legend className="max-w-full break-words px-1 text-sm font-medium">
+                    <legend className="max-w-full wrap-break-word px-1 text-sm font-medium">
                       {t("creative.import.sourceDestination", {
                         source:
                           databases.find((database) => database.id === source.source.sourceId)
@@ -232,7 +232,7 @@ export function WorkshopImportDialog({
                             }))
                           }}
                         />
-                        <span className="min-w-0 break-words">
+                        <span className="min-w-0 wrap-break-word">
                           {note.title}
                           <span className="block text-xs text-muted-foreground">{note.path}</span>
                           {(!note.noteId || note.alreadyLinked) && (

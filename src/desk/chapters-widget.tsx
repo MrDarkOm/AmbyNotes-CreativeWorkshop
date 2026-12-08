@@ -199,7 +199,7 @@ export function ChaptersWidget({
                 aria-label={open ? t("creative.panel.collapse") : t("creative.panel.expand")}
                 aria-expanded={open}
                 onClick={() => toggle(`page:${node.noteId}`)}
-                className="flex size-5 shrink-0 items-center justify-center rounded text-muted-foreground outline-none hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+                className="flex size-5 shrink-0 items-center justify-center rounded text-muted-foreground outline-hidden hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
               >
                 <ChevronRight className={cn("size-3.5", open && "rotate-90")} />
               </button>
@@ -230,7 +230,7 @@ export function ChaptersWidget({
               type="button"
               title={level?.name ?? undefined}
               onClick={() => onOpenNote(node.noteId)}
-              className="min-w-0 flex-1 break-words py-1.5 text-left text-sm font-medium outline-none focus-visible:underline"
+              className="min-w-0 flex-1 wrap-break-word py-1.5 text-left text-sm font-medium outline-hidden focus-visible:underline"
             >
               {node.title}
             </button>
@@ -250,7 +250,7 @@ export function ChaptersWidget({
                   <button
                     type="button"
                     aria-label={t("creative.desk.pageActions", { name: node.title })}
-                    className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+                    className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
                   >
                     <MoreHorizontal className="size-4" />
                   </button>
@@ -329,9 +329,9 @@ export function ChaptersWidget({
               aria-checked={view === mode}
               onClick={() => setView(mode)}
               className={cn(
-                "rounded-md px-2 py-0.5 outline-none focus-visible:ring-1 focus-visible:ring-ring",
+                "rounded-md px-2 py-0.5 outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
                 view === mode
-                  ? "bg-background text-foreground shadow-sm"
+                  ? "bg-background text-foreground shadow-xs"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -365,7 +365,7 @@ export function ChaptersWidget({
             <button
               type="button"
               onClick={() => setDraft({ parentId: null })}
-              className="mt-1 inline-flex min-h-8 w-fit items-center gap-1.5 rounded-md px-2 text-[13px] text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+              className="mt-1 inline-flex min-h-8 w-fit items-center gap-1.5 rounded-md px-2 text-[13px] text-muted-foreground outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
             >
               <Plus className="size-3.5" />
               {t("creative.workshop.newPageAtLevel", { level: firstLevelName })}
@@ -373,7 +373,7 @@ export function ChaptersWidget({
           )}
         </div>
       )}
-      {moveError && <NoticeLine role="alert" text={moveError} className="break-words" />}
+      {moveError && <NoticeLine role="alert" text={moveError} className="wrap-break-word" />}
       {hasAnchors && (
         <div className="flex flex-col gap-2 rounded-xl bg-accent/40 px-3 py-2.5">
           <div className="flex flex-wrap items-center gap-2">
@@ -399,7 +399,7 @@ export function ChaptersWidget({
                 <button
                   type="button"
                   onClick={() => onOpenNote(anchor.noteId)}
-                  className="inline-flex min-h-7 min-w-0 items-center gap-1.5 rounded-l-lg px-2.5 outline-none hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring"
+                  className="inline-flex min-h-7 min-w-0 items-center gap-1.5 rounded-l-lg px-2.5 outline-hidden hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring"
                 >
                   <Anchor aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />
                   <span className="min-w-0 truncate">{anchor.title}</span>
@@ -411,7 +411,7 @@ export function ChaptersWidget({
                         type="button"
                         aria-label={t("creative.desk.bindTo", { name: anchor.title })}
                         title={t("creative.desk.bindTo", { name: anchor.title })}
-                        className="flex size-7 shrink-0 items-center justify-center rounded-r-lg text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+                        className="flex size-7 shrink-0 items-center justify-center rounded-r-lg text-muted-foreground outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
                       >
                         <Link2 className="size-3.5" />
                       </button>
@@ -445,7 +445,7 @@ export function ChaptersWidget({
             )}
           </div>
           {binding?.error && (
-            <NoticeLine role="alert" text={binding.error.text} className="break-words" />
+            <NoticeLine role="alert" text={binding.error.text} className="wrap-break-word" />
           )}
         </div>
       )}

@@ -84,7 +84,7 @@ export function WorldCards({
           >
             <div className="mb-2 flex items-center gap-2">
               <Icon className="size-4 shrink-0 text-muted-foreground" />
-              <h2 className={cn(heading, "min-w-0 break-words")}>{name}</h2>
+              <h2 className={cn(heading, "min-w-0 wrap-break-word")}>{name}</h2>
               <span className="text-xs text-muted-foreground">{items.length || null}</span>
               {onOpenSection && !entry.title && (
                 <button
@@ -119,7 +119,7 @@ export function WorldCards({
                             className="size-7 text-[10px]"
                           />
                         )}
-                        <span className="min-w-0 break-words">{row.title}</span>
+                        <span className="min-w-0 wrap-break-word">{row.title}</span>
                       </button>
                     </li>
                   )

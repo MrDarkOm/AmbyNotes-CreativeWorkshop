@@ -43,7 +43,7 @@ export function WordGoal({
           autoFocus
           value={draft}
           aria-label={t("creative.goal.perDay")}
-          className="w-24 rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground outline-none focus:border-ring"
+          className="w-24 rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground outline-hidden focus:border-ring"
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={(event) => {
             if (isEnterKey(event)) submit()

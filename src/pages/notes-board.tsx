@@ -97,7 +97,7 @@ export function NotesBoard({
               aria-selected={active}
               onClick={() => setSelected(item.key)}
               className={cn(
-                "inline-flex items-center gap-1.5 outline-none focus-visible:ring-1 focus-visible:ring-ring",
+                "inline-flex items-center gap-1.5 outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
                 embedded
                   ? "h-7 rounded-md px-2.5 text-[13px]"
                   : "-mb-px h-9 border-b-2 px-3 text-sm",
@@ -147,21 +147,24 @@ export function NotesBoard({
                 type="button"
                 onClick={() => onOpenNote(row.noteId)}
                 className={cn(
-                  "flex w-full flex-col items-start text-left outline-none focus-visible:ring-1 focus-visible:ring-ring",
+                  "flex w-full flex-col items-start text-left outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
                   embedded
                     ? "gap-0.5 rounded-md px-1.5 py-1 hover:bg-accent"
                     : "h-full min-h-20 gap-1.5 rounded-xl border border-border bg-card px-4 py-3 hover:border-primary/40 hover:bg-accent/30",
                 )}
               >
                 <span
-                  className={cn("break-words text-sm", embedded ? "font-medium" : "font-semibold")}
+                  className={cn(
+                    "wrap-break-word text-sm",
+                    embedded ? "font-medium" : "font-semibold",
+                  )}
                 >
                   {row.title}
                 </span>
                 {meta && (
                   <span
                     className={cn(
-                      "break-words text-xs text-muted-foreground",
+                      "wrap-break-word text-xs text-muted-foreground",
                       !embedded && "mt-auto",
                     )}
                   >

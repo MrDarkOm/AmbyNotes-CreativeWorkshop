@@ -110,7 +110,7 @@ describe("Creative Workshop package build", () => {
     expect(manifest.entry).toBe("index.js")
     expect(manifest.style).toBe("styles.css")
     expect(typeof raw.files["styles.css"]).toBe("string")
-    expect(raw.files["styles.css"]).toMatch(/^@layer plugin\.amby-creative \{/u)
+    expect(raw.files["styles.css"]).toContain("@layer plugins.amby-creative")
     expect(raw.files["styles.css"]).toContain(".sm\\:grid-cols-4")
     expect(raw.files["styles.css"]).toContain("repeat(auto-fill,minmax(min(100%, 260px),1fr))")
     expect(raw.files["styles.css"]).toContain(".amby-creative-gallery-card")

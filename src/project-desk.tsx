@@ -681,7 +681,7 @@ export function ProjectDesk({
             <button
               type="button"
               onClick={() => onApplyLayoutToAll(items)}
-              className="rounded-md px-2 py-1 font-medium hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="rounded-md px-2 py-1 font-medium hover:bg-accent focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
             >
               {t("creative.desk.applyToAll")}
             </button>
@@ -704,7 +704,7 @@ export function ProjectDesk({
                 type="button"
                 aria-label={t("creative.desk.show", { name: widgetTitle(item.id) })}
                 onClick={() => change(setWidgetHidden(items, item.id, false))}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-sm outline-none hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-sm outline-hidden hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring"
               >
                 <Plus className="size-3.5" />
                 {widgetTitle(item.id)}

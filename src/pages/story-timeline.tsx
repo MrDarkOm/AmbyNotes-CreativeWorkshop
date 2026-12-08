@@ -85,9 +85,9 @@ export function StoryTimeline({
                   <button
                     type="button"
                     onClick={() => onOpen(entry.storyId)}
-                    className="flex flex-col gap-2 rounded-xl border border-border bg-card px-3.5 py-3 text-left outline-none hover:border-primary/40 focus-visible:ring-1 focus-visible:ring-ring"
+                    className="flex flex-col gap-2 rounded-xl border border-border bg-card px-3.5 py-3 text-left outline-hidden hover:border-primary/40 focus-visible:ring-1 focus-visible:ring-ring"
                   >
-                    <span className="break-words text-sm font-semibold leading-snug">
+                    <span className="wrap-break-word text-sm font-semibold leading-snug">
                       {entry.name}
                     </span>
                     <span
@@ -129,7 +129,7 @@ export function StoryTimeline({
                       aria-label={t("creative.timeline.earlier", { name: entry.name })}
                       title={t("creative.timeline.earlier", { name: entry.name })}
                       onClick={() => onMove(entry.storyId, index - 1)}
-                      className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-30"
+                      className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-30"
                     >
                       <ChevronLeft className="size-4" />
                     </button>
@@ -139,7 +139,7 @@ export function StoryTimeline({
                       aria-label={t("creative.timeline.later", { name: entry.name })}
                       title={t("creative.timeline.later", { name: entry.name })}
                       onClick={() => onMove(entry.storyId, index + 1)}
-                      className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-30"
+                      className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-30"
                     >
                       <ChevronRight className="size-4" />
                     </button>
@@ -156,7 +156,7 @@ export function StoryTimeline({
               <button
                 type="button"
                 onClick={onNewStory}
-                className="flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border text-xs text-muted-foreground outline-none hover:border-primary/40 hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+                className="flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border text-xs text-muted-foreground outline-hidden hover:border-primary/40 hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
               >
                 <Plus className="size-4" />
                 {t("creative.timeline.newStory")}
@@ -165,7 +165,7 @@ export function StoryTimeline({
           )}
         </ol>
       </div>
-      {error && <NoticeLine role="alert" text={error} className="break-words" />}
+      {error && <NoticeLine role="alert" text={error} className="wrap-break-word" />}
       {onMove && <p className="text-xs text-muted-foreground">{t("creative.timeline.hint")}</p>}
     </div>
   )

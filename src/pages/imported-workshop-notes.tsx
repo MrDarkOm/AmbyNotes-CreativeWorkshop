@@ -91,7 +91,7 @@ export function ImportedWorkshopNotes({
                 </Button>
               ) : (
                 <>
-                  <p className="break-words text-sm">{entry.title}</p>
+                  <p className="wrap-break-word text-sm">{entry.title}</p>
                   <p className="text-xs text-muted-foreground">
                     {t("creative.import.sourceMissing")}
                   </p>
@@ -102,7 +102,7 @@ export function ImportedWorkshopNotes({
                   {entry.fields.map((field, index) => (
                     <div key={index} className="flex flex-wrap gap-x-2">
                       <dt>{field.name}</dt>
-                      <dd className="min-w-0 break-words text-foreground">{field.value}</dd>
+                      <dd className="min-w-0 wrap-break-word text-foreground">{field.value}</dd>
                     </div>
                   ))}
                 </dl>

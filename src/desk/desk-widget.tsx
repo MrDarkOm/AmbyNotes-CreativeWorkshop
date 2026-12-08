@@ -36,7 +36,7 @@ export function DeskWidget({
       )}
     >
       <header className="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1">
-        <h2 className="min-w-0 break-words text-[15px] font-semibold">{title}</h2>
+        <h2 className="min-w-0 wrap-break-word text-[15px] font-semibold">{title}</h2>
         {count !== null && (
           <span className="text-xs tabular-nums text-muted-foreground">{count}</span>
         )}
@@ -45,7 +45,7 @@ export function DeskWidget({
             <button
               type="button"
               onClick={onOpen}
-              className="rounded-md px-2 py-1 text-[13px] text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+              className="rounded-md px-2 py-1 text-[13px] text-muted-foreground outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
             >
               {t("creative.desk.open")}
               <span className="sr-only"> {title}</span>

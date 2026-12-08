@@ -119,7 +119,7 @@ export function StoryDescription({
         </form>
       ) : note ? (
         <>
-          <p className="whitespace-pre-wrap break-words text-sm">
+          <p className="whitespace-pre-wrap wrap-break-word text-sm">
             {note.content || t("creative.storyDescription.empty")}
           </p>
           {editable && bodyEditable && (

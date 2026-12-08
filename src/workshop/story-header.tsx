@@ -166,7 +166,7 @@ export function StoryHeader({
         title={t("creative.workshop.resume", { name: resume.title })}
         aria-label={t("creative.workshop.resume", { name: resume.title })}
         className={cn(
-          "amby-tree-row flex w-full min-w-0 items-center gap-1.5 rounded py-1 pr-1 text-left text-[13px] hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
+          "amby-tree-row flex w-full min-w-0 items-center gap-1.5 rounded py-1 pr-1 text-left text-[13px] hover:bg-accent focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
           resume.active && "invisible",
         )}
       >

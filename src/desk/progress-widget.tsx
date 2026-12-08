@@ -89,7 +89,7 @@ export function ProgressWidget({
         </Button>
       )}
       {compile.status === "done" && (
-        <p role="status" className="break-words text-xs text-muted-foreground">
+        <p role="status" className="wrap-break-word text-xs text-muted-foreground">
           {t("creative.page.desk.compiled", { pages: compile.pages, path: compile.path })}
         </p>
       )}
@@ -97,7 +97,7 @@ export function ProgressWidget({
         <NoticeLine
           role="alert"
           text={t("creative.page.desk.compileFailed", { message: compile.text })}
-          className="break-words"
+          className="wrap-break-word"
         />
       )}
     </div>

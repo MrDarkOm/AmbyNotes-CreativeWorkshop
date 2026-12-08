@@ -14,7 +14,7 @@ interface DeskControlsProps {
 }
 
 const BUTTON =
-  "flex h-8 min-w-8 items-center justify-center rounded-lg border border-border bg-background px-2 text-[13px] font-semibold text-foreground outline-none hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40"
+  "flex h-8 min-w-8 items-center justify-center rounded-lg border border-border bg-background px-2 text-[13px] font-semibold text-foreground outline-hidden hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40"
 
 /** What a widget shows in the layout mode: earlier, later, width (third, two thirds, row), hide. */
 export function DeskControls({

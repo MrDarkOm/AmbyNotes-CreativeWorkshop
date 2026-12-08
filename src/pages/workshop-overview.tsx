@@ -181,12 +181,12 @@ export function WorkshopOverview({
             <p className="text-xs font-semibold text-primary">
               {t("creative.workshopPage.continue")}
             </p>
-            <p className="mt-1 break-words text-xl font-semibold leading-snug">
+            <p className="mt-1 wrap-break-word text-xl font-semibold leading-snug">
               {latest.story.name}
               <span className="font-normal text-muted-foreground"> › </span>
               {latest.pageTitle}
             </p>
-            <p className="mt-0.5 break-words text-xs text-muted-foreground">
+            <p className="mt-0.5 wrap-break-word text-xs text-muted-foreground">
               {[
                 t("creative.storyCard.edited", {
                   when: formatModified(latest.stat.lastModified ?? 0),

@@ -66,7 +66,7 @@ export function SearchResults({
                   type="button"
                   onClick={() => (item.story ? onOpenStory(item.story.id) : onOpen(item.noteId))}
                   style={{ paddingLeft: treeIndent(1) }}
-                  className="amby-tree-row group flex w-full items-center gap-1.5 rounded py-1 pr-2 text-left text-[13px] hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  className="amby-tree-row group flex w-full items-center gap-1.5 rounded py-1 pr-2 text-left text-[13px] hover:bg-accent focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
                 >
                   <Icon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
                   <span className="min-w-0 flex-1 truncate">{item.title}</span>

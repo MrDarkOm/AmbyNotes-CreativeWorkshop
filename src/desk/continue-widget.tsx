@@ -24,8 +24,8 @@ export function ContinueWidget({ page, levelName, loading, onOpen }: ContinueWid
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
       <div className="min-w-0 flex-1 basis-48">
-        <p className="break-words text-xl font-semibold leading-snug">{page.title}</p>
-        <p className="mt-0.5 break-words text-[13px] text-muted-foreground">
+        <p className="wrap-break-word text-xl font-semibold leading-snug">{page.title}</p>
+        <p className="mt-0.5 wrap-break-word text-[13px] text-muted-foreground">
           {[
             levelName,
             page.modified !== null

@@ -28,9 +28,9 @@ export function StoriesViewSwitch({ view, onChange }: StoriesViewSwitchProps) {
           aria-pressed={view === id}
           onClick={() => onChange(id)}
           className={cn(
-            "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs outline-none focus-visible:ring-1 focus-visible:ring-ring",
+            "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
             view === id
-              ? "bg-background font-semibold text-foreground shadow-sm"
+              ? "bg-background font-semibold text-foreground shadow-xs"
               : "text-muted-foreground hover:text-foreground",
           )}
         >

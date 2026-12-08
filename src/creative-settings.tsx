@@ -106,7 +106,7 @@ export function CreativeSettings() {
           {error && (
             <p
               role="alert"
-              className="max-w-full break-words text-right text-[11px] text-destructive"
+              className="max-w-full wrap-break-word text-right text-[11px] text-destructive"
             >
               {error}
             </p>

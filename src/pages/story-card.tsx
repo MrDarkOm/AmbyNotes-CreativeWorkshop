@@ -34,7 +34,7 @@ export function StoryCard({ entry, onOpen, onOpenNote, onToggleFavorite }: Story
         <button
           type="button"
           onClick={() => onOpen(entry.storyId)}
-          className="flex w-full flex-col gap-3.5 rounded-2xl p-4 text-left outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="flex w-full flex-col gap-3.5 rounded-2xl p-4 text-left outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
         >
           <span className="flex items-center gap-3 pr-9">
             <span
@@ -49,8 +49,10 @@ export function StoryCard({ entry, onOpen, onOpenNote, onToggleFavorite }: Story
               <BookOpen className="size-5" />
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="break-words text-base font-semibold leading-snug">{entry.name}</span>
-              <span className="break-words text-xs text-muted-foreground">
+              <span className="wrap-break-word text-base font-semibold leading-snug">
+                {entry.name}
+              </span>
+              <span className="wrap-break-word text-xs text-muted-foreground">
                 {entry.universeName ?? t("creative.storyCard.standalone")}
               </span>
             </span>
@@ -100,7 +102,7 @@ export function StoryCard({ entry, onOpen, onOpenNote, onToggleFavorite }: Story
           title={favoriteLabel}
           onClick={() => onToggleFavorite(cardNoteId)}
           className={cn(
-            "absolute right-2.5 top-2.5 flex size-8 items-center justify-center rounded-md outline-none hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring",
+            "absolute right-2.5 top-2.5 flex size-8 items-center justify-center rounded-md outline-hidden hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring",
             entry.favorite ? "text-amber-600 dark:text-amber-500" : "text-muted-foreground",
           )}
         >

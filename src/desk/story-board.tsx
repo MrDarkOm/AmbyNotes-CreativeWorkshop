@@ -174,7 +174,7 @@ export function StoryBoard({
                       if (isEnterKey(event)) onOpenNote(card.noteId)
                     }}
                     className={cn(
-                      "flex cursor-pointer flex-col gap-1 rounded-lg border border-border/60 bg-background p-2 text-left outline-none hover:border-border focus-visible:ring-1 focus-visible:ring-ring",
+                      "flex cursor-pointer flex-col gap-1 rounded-lg border border-border/60 bg-background p-2 text-left outline-hidden hover:border-border focus-visible:ring-1 focus-visible:ring-ring",
                       over === cardMarker && "border-t-2 border-t-primary",
                     )}
                   >

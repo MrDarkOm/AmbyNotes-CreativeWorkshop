@@ -21,7 +21,7 @@ export function CreateChooserDialog({ open, onClose, options, onPick }: CreateCh
       className="flex items-center gap-2 rounded-lg border border-border bg-card/60 px-2.5 py-2 text-left text-xs font-medium hover:border-primary/40 hover:bg-accent/50"
     >
       <Icon className="size-3.5 shrink-0 text-muted-foreground" />
-      <span className="min-w-0 break-words">{title}</span>
+      <span className="min-w-0 wrap-break-word">{title}</span>
     </button>
   )
   return (
