@@ -375,7 +375,7 @@ describe("CreativePanel", () => {
       fireEvent.click(screen.getByRole("button", { name: "Инициализировать" }))
       const alert = await screen.findByRole("alert")
       expect(alert.textContent).toContain("не пуста и не является мастерской")
-      expect(alert.textContent).toContain("в настройках модуля")
+      expect(alert.textContent).toContain("в настройках плагина")
       // Nothing was made, and the button is there to try again.
       expect(screen.getByRole("button", { name: "Инициализировать" })).toBeTruthy()
       fireEvent.click(screen.getByRole("button", { name: "Настройки" }))
