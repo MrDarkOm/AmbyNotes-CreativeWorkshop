@@ -176,7 +176,7 @@ export function DossierTemplateDialog({
 
   return (
     <Dialog open={open} onOpenChange={(next) => (next ? undefined : onClose())}>
-      <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="max-h-[85vh] max-w-[calc(100%_-_2rem)] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>{t("creative.template.title")}</DialogTitle>
           <DialogDescription>{t("creative.template.description")}</DialogDescription>

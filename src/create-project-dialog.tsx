@@ -232,7 +232,7 @@ export function CreateProjectDialog({
               <div
                 role="radiogroup"
                 aria-label={t("creative.createProject.textSchema.label")}
-                className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+                className="grid gap-2 max-sm:grid-cols-2 sm:grid-cols-4"
               >
                 {TEXT_SCHEMAS.map((option) => (
                   <button

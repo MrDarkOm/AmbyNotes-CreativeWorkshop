@@ -254,7 +254,7 @@ export function SceneBlock({
             value={time}
             readOnly={!editable}
             placeholder={editable ? t("creative.scene.storyTimeHint") : undefined}
-            className="rounded-md border border-transparent bg-transparent px-1.5 py-0.5 text-xs outline-none hover:border-border focus:border-ring read-only:hover:border-transparent"
+            className="rounded-md border border-transparent bg-transparent px-1.5 py-0.5 text-xs outline-none hover:[&:read-write]:border-border focus:border-ring read-only:hover:border-transparent"
             onFocus={() => {
               focused.current = true
             }}

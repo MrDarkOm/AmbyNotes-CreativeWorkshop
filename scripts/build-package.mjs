@@ -469,9 +469,19 @@ export async function buildCreativePackage({
   if (!existsSync(CREATIVE_STYLES)) {
     throw new Error(`Required plugin stylesheet is missing: ${CREATIVE_STYLES}`)
   }
+  const { buildTailwindUtilities } = await import(
+    pathToFileURL(path.join(hostDir, "packages/plugin-api/build-tailwind.mjs")).href
+  )
+  const utilities = await buildTailwindUtilities({
+    pluginId: repoManifest.id,
+    content: [
+      path.join(SRC_ROOT, "**/*.{ts,tsx}"),
+      "!" + path.join(SRC_ROOT, "**/*.test.{ts,tsx}"),
+    ],
+  })
   const sourceStyles = readFileSync(CREATIVE_STYLES, "utf8")
-  const combinedStyles = [sourceStyles, ...emittedCssParts]
-    .filter((part, idx) => idx === 0 || part.trim().length > 0)
+  const combinedStyles = [utilities, sourceStyles, ...emittedCssParts]
+    .filter((part) => part.trim().length > 0)
     .join("\n")
   files["styles.css"] = combinedStyles
 

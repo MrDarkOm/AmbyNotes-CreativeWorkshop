@@ -634,7 +634,7 @@ export function ProjectPage({
         {linkNotice && (
           <div
             role="alert"
-            className="mx-4 mt-3 flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/10 p-2 text-xs text-destructive sm:mx-8"
+            className="mt-3 flex items-start gap-2 max-sm:mx-4 rounded-md border border-destructive/30 bg-destructive/10 p-2 text-xs text-destructive sm:mx-8"
           >
             <span className="min-w-0 flex-1 break-words">{linkNotice}</span>
             <button
@@ -647,7 +647,7 @@ export function ProjectPage({
           </div>
         )}
         {activeSection && activeSection.state === "missing" ? (
-          <div className="m-4 flex flex-col gap-1 rounded-xl border border-dashed border-border p-6 text-sm sm:m-8">
+          <div className="flex flex-col gap-1 rounded-xl max-sm:m-4 border border-dashed border-border p-6 text-sm sm:m-8">
             <p className="font-medium">{t("creative.page.sectionMissing")}</p>
             <p className="text-muted-foreground">{t("creative.page.sectionMissingHint")}</p>
           </div>

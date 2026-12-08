@@ -2,7 +2,7 @@
 
 Official Creative Workshop plugin for [Amby Notes](https://github.com/MrDarkOm/amby-notes): novel and story writing workspace with manuscript hierarchy, character/location/universe dossiers, plot anchors and arcs, and a customizable story desk.
 
-This repository holds the plugin UI, styles (`src/styles.css`, packaged as `styles.css`), translations (`ru`, `en`), tests, and `.amby-pkg` package build. Durable vault format logic (`amby-workshop.json`, SQLite index, journaled creation/recovery, CLI/MCP tools) lives in `amby-notes` (`crates/amby-core/src/project/`).
+This repository holds the plugin UI, styles (`src/styles.css`, packaged as `styles.css`), translations (`ru`, `en`), tests, and `.amby-pkg` package build. The build compiles Workshop Tailwind utilities using the shared Amby preset, then appends the custom stylesheet. Durable vault format logic (`amby-workshop.json`, SQLite index, journaled creation/recovery, CLI/MCP tools) lives in `amby-notes` (`crates/amby-core/src/project/`).
 
 ## Host dependency (`@amby/plugin-api`)
 

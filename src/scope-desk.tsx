@@ -253,7 +253,7 @@ export function ScopeDesk({
               {loading ? "" : t("creative.plot.events.empty")}
             </p>
           ) : (
-            <ul className="mb-1 grid gap-0.5 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="mb-1 grid gap-0.5 sm:max-xl:grid-cols-2 xl:grid-cols-3">
               {data.events.map((event) => (
                 <li key={event.noteId} className="min-w-0">
                   <button type="button" onClick={() => onOpenNote(event.noteId)} className={ROW}>
