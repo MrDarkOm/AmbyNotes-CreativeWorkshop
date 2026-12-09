@@ -9,7 +9,6 @@ import {
   type DatabaseRow,
   type ProjectTextSummary,
 } from "@amby/plugin-api"
-import { formatRedoShortcut, formatShortcut } from "@amby/plugin-api/testing"
 import { setupCreativeTestI18n } from "./locales/test-setup.test-support"
 import { useCreativeNavStore } from "./creative-nav-store"
 import {
@@ -432,7 +431,7 @@ describe("the header buttons of a page", () => {
   it("enters focus mode from the page", () => {
     const toggle = vi.fn()
     mount("hills", { host: host({ onToggleFocusMode: toggle }) })
-    fireEvent.click(screen.getByTitle("Режим фокуса"))
+    fireEvent.click(screen.getByLabelText("Режим фокуса"))
     expect(toggle).toHaveBeenCalledTimes(1)
   })
 })
@@ -447,11 +446,11 @@ describe("the floating bar of a page", () => {
     mount("hills")
     await waitFor(() => expect(bar().getByText("1234 сл.")).toBeTruthy())
     expect(bar().getByText("Правка 2ч назад")).toBeTruthy()
-    expect(screen.getByTitle("Режим просмотра")).toBeTruthy()
-    expect(screen.getByTitle("Настроить стол")).toBeTruthy()
+    expect(screen.getByLabelText("Режим просмотра")).toBeTruthy()
+    expect(screen.getByLabelText("Настроить стол")).toBeTruthy()
     // No real undo for a page of the workshop.
-    expect(screen.queryByTitle(`Отменить (${formatShortcut("Mod+Z")})`)).toBeNull()
-    expect(screen.queryByTitle(`Повторить (${formatRedoShortcut()})`)).toBeNull()
+    expect(screen.queryByLabelText(/^Отменить/)).toBeNull()
+    expect(screen.queryByLabelText(/^Повторить/)).toBeNull()
   })
 
   it("gives the workshop's and a universe's page the change and words only", async () => {
@@ -463,13 +462,13 @@ describe("the floating bar of a page", () => {
     mount("w")
     await waitFor(() => expect(bar().getByText("500 сл.")).toBeTruthy())
     expect(bar().getByText("Правка 2 мин назад")).toBeTruthy()
-    expect(screen.queryByTitle("Режим просмотра")).toBeNull()
-    expect(screen.queryByTitle("Настроить стол")).toBeNull()
-    expect(screen.queryByTitle(`Отменить (${formatShortcut("Mod+Z")})`)).toBeNull()
+    expect(screen.queryByLabelText("Режим просмотра")).toBeNull()
+    expect(screen.queryByLabelText("Настроить стол")).toBeNull()
+    expect(screen.queryByLabelText(/^Отменить/)).toBeNull()
     cleanup()
     mount("universe:u1")
     await waitFor(() => expect(bar().getByText("500 сл.")).toBeTruthy())
-    expect(screen.queryByTitle("Режим просмотра")).toBeNull()
+    expect(screen.queryByLabelText("Режим просмотра")).toBeNull()
   })
 
   it("is hidden where the author hid the bottom bar", () => {
@@ -481,21 +480,21 @@ describe("the floating bar of a page", () => {
       },
     })
     mount("hills")
-    expect(screen.queryByTitle("Режим просмотра")).toBeNull()
+    expect(screen.queryByLabelText("Режим просмотра")).toBeNull()
     expect(screen.queryByText(/сл\./)).toBeNull()
   })
 
   it("turns the layout mode on from the bar's settings button", async () => {
     mount("hills")
-    fireEvent.click(await screen.findByTitle("Настроить стол"))
+    fireEvent.click(await screen.findByLabelText("Настроить стол"))
     expect(screen.getByText(/Изменения сохраняются для этой истории/)).toBeTruthy()
-    fireEvent.click(screen.getByTitle("Готово"))
+    fireEvent.click(screen.getByLabelText("Готово"))
     expect(screen.queryByText(/Изменения сохраняются для этой истории/)).toBeNull()
   })
 
   it("has no layout button on a section tab", () => {
     mount("hills", { section: "chars" })
-    expect(screen.queryByTitle("Настроить стол")).toBeNull()
+    expect(screen.queryByLabelText("Настроить стол")).toBeNull()
   })
 })
 
@@ -507,35 +506,35 @@ describe("read mode of a story's page", () => {
     const region = await chapters()
     expect(within(region).getByRole("button", { name: "Новая: Глава" })).toBeTruthy()
 
-    fireEvent.click(screen.getByTitle("Режим просмотра"))
+    fireEvent.click(screen.getByLabelText("Режим просмотра"))
     expect(useViewStateStore.getState().lockedFileIds.has("creative:hills")).toBe(true)
     await waitFor(() =>
       expect(within(region).queryByRole("button", { name: "Новая: Глава" })).toBeNull(),
     )
     // The layout of the desk cannot be changed either: no button, no menu row.
-    expect(screen.queryByTitle("Настроить стол")).toBeNull()
+    expect(screen.queryByLabelText("Настроить стол")).toBeNull()
     openMenu()
     expect(menuRows()).not.toContain("Настроить стол")
     fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" })
     // Reading is still free: the page that was written opens.
     expect(within(region).getByText("Первая")).toBeTruthy()
 
-    fireEvent.click(screen.getByTitle("Режим редактирования"))
+    fireEvent.click(screen.getByLabelText("Режим редактирования"))
     expect(useViewStateStore.getState().lockedFileIds.has("creative:hills")).toBe(false)
     expect(await within(region).findByRole("button", { name: "Новая: Глава" })).toBeTruthy()
   })
 
   it("leaves the layout mode when the page is locked", async () => {
     mount("hills")
-    fireEvent.click(await screen.findByTitle("Настроить стол"))
+    fireEvent.click(await screen.findByLabelText("Настроить стол"))
     expect(screen.getByText(/Изменения сохраняются для этой истории/)).toBeTruthy()
-    fireEvent.click(screen.getByTitle("Режим просмотра"))
+    fireEvent.click(screen.getByLabelText("Режим просмотра"))
     expect(screen.queryByText(/Изменения сохраняются для этой истории/)).toBeNull()
   })
 
   it("keeps the lock of a story apart from the next one", async () => {
     useViewStateStore.setState({ lockedFileIds: new Set(["creative:hills"]) })
     mount("lone")
-    expect(await screen.findByTitle("Режим просмотра")).toBeTruthy()
+    expect(await screen.findByLabelText("Режим просмотра")).toBeTruthy()
   })
 })

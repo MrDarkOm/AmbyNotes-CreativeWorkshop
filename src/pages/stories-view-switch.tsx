@@ -30,7 +30,7 @@ export function StoriesViewSwitch({ view, onChange }: StoriesViewSwitchProps) {
           className={cn(
             "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs outline-hidden focus-visible:ring-1 focus-visible:ring-focus",
             view === id
-              ? "bg-surface font-semibold text-fg shadow-xs"
+              ? "bg-surface font-semibold text-fg shadow-1"
               : "text-fg-muted hover:text-fg",
           )}
         >

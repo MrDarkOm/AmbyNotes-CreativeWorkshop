@@ -330,7 +330,7 @@ export function ChaptersWidget({
               onClick={() => setView(mode)}
               className={cn(
                 "rounded-md px-2 py-0.5 outline-hidden focus-visible:ring-1 focus-visible:ring-focus",
-                view === mode ? "bg-surface text-fg shadow-xs" : "text-fg-muted hover:text-fg",
+                view === mode ? "bg-surface text-fg shadow-1" : "text-fg-muted hover:text-fg",
               )}
             >
               {t(`creative.board.${mode}`)}

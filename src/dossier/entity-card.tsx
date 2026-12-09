@@ -29,7 +29,7 @@ export function EntityCard({
   return createPortal(
     <div
       role="tooltip"
-      className="pointer-events-none fixed z-50 flex items-center gap-2.5 rounded-lg border border-line bg-surface-overlay px-3 py-2 text-fg shadow-md"
+      className="pointer-events-none fixed z-tooltip flex items-center gap-2.5 rounded-lg border border-line bg-surface-overlay px-3 py-2 text-fg shadow-2"
       style={{
         left,
         width: CARD_WIDTH,

@@ -119,7 +119,7 @@ export function PortraitControl({
   const badge = (
     <span
       aria-hidden="true"
-      className="absolute bottom-0 right-0 flex size-7 items-center justify-center rounded-full border border-line bg-surface text-fg-muted opacity-0 shadow-xs group-hover:opacity-100 group-focus-visible:opacity-100"
+      className="absolute bottom-0 right-0 flex size-7 items-center justify-center rounded-full border border-line bg-surface text-fg-muted opacity-0 shadow-1 group-hover:opacity-100 group-focus-visible:opacity-100"
     >
       <Camera className="size-3.5" />
     </span>
