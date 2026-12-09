@@ -5,7 +5,7 @@ function Numbers({ items }: { items: { label: string; value: number }[] }) {
     <dl className="mt-2 flex flex-wrap gap-x-7 gap-y-2">
       {items.map((item) => (
         <div key={item.label}>
-          <dt className="text-xs text-muted-foreground">{item.label}</dt>
+          <dt className="text-xs text-fg-muted">{item.label}</dt>
           <dd className="text-xl font-bold tabular-nums leading-tight">
             {item.value.toLocaleString()}
           </dd>

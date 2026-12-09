@@ -93,7 +93,7 @@ export function StoryDescription({
             value={draft.content}
             disabled={pending}
             onChange={(event) => setDraft({ ...draft, content: event.target.value })}
-            className="w-full rounded-md border border-input bg-background p-2 text-sm"
+            className="w-full rounded-md border border-line-strong bg-surface p-2 text-sm"
           />
           <div className="flex gap-2">
             <Button

@@ -26,7 +26,7 @@ export function EntityCard({
   return createPortal(
     <div
       role="tooltip"
-      className="pointer-events-none fixed z-50 flex items-center gap-2.5 rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground shadow-md"
+      className="pointer-events-none fixed z-50 flex items-center gap-2.5 rounded-lg border border-line bg-surface-overlay px-3 py-2 text-fg shadow-md"
       style={{
         left,
         width: CARD_WIDTH,
@@ -37,14 +37,14 @@ export function EntityCard({
     >
       <span
         aria-hidden="true"
-        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs text-muted-foreground"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-hover text-xs text-fg-muted"
       >
         {initialsOf(title)}
       </span>
       <span className="flex min-w-0 flex-col">
         <span className="truncate text-sm font-medium">{title}</span>
-        <span className="truncate text-[11px] text-muted-foreground">{kind}</span>
-        <span className="text-[11px] leading-snug text-muted-foreground">
+        <span className="truncate text-[11px] text-fg-muted">{kind}</span>
+        <span className="text-[11px] leading-snug text-fg-muted">
           {t("creative.dossier.entityCardOpen")}
         </span>
       </span>

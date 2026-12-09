@@ -50,7 +50,7 @@ function NewFieldInput({ onCreate }: { onCreate: (name: string) => Promise<void>
       disabled={busy}
       aria-label={t("creative.template.newField")}
       placeholder={t("creative.template.newFieldHint")}
-      className="h-7 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1.5 text-xs outline-hidden hover:border-border focus:border-ring"
+      className="h-7 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1.5 text-xs outline-hidden hover:border-line focus:border-focus"
       onChange={(event) => setName(event.target.value)}
       onKeyDown={(event) => {
         if (!isEnterKey(event) || !name.trim()) return
@@ -193,14 +193,14 @@ export function DossierTemplateDialog({
                   key={section.id}
                   role="group"
                   aria-label={t("creative.template.section", { number: index + 1 })}
-                  className="flex flex-col gap-2 rounded-lg border border-border/60 p-3"
+                  className="flex flex-col gap-2 rounded-lg border border-line/60 p-3"
                 >
                   <div className="flex items-center gap-1">
                     <input
                       type="text"
                       value={section.title}
                       aria-label={t("creative.template.sectionTitle")}
-                      className="h-8 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-sm font-medium outline-hidden focus:border-ring"
+                      className="h-8 min-w-0 flex-1 rounded-md border border-line bg-surface px-2 text-sm font-medium outline-hidden focus:border-focus"
                       onChange={(event) =>
                         setDraft(updateSection(draft, section.id, { title: event.target.value }))
                       }
@@ -244,25 +244,25 @@ export function DossierTemplateDialog({
                     value={section.hint ?? ""}
                     aria-label={t("creative.template.hint")}
                     placeholder={t("creative.template.hintPlaceholder")}
-                    className="h-7 min-w-0 rounded-md border border-transparent bg-muted/40 px-2 text-xs outline-hidden focus:border-ring"
+                    className="h-7 min-w-0 rounded-md border border-transparent bg-surface-sunken/40 px-2 text-xs outline-hidden focus:border-focus"
                     onChange={(event) =>
                       setDraft(updateSection(draft, section.id, { hint: event.target.value }))
                     }
                   />
                   <div className="flex flex-wrap items-center gap-1">
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-[11px] text-fg-muted">
                       {t("creative.template.fields")}
                     </span>
                     {(section.fields ?? []).map((field) => (
                       <span
                         key={field}
-                        className="inline-flex items-center gap-0.5 rounded-full bg-accent px-2 py-0.5 text-xs"
+                        className="inline-flex items-center gap-0.5 rounded-full bg-surface-hover px-2 py-0.5 text-xs"
                       >
                         {nameOf(field)}
                         <button
                           type="button"
                           aria-label={t("creative.scene.remove", { name: nameOf(field) })}
-                          className="-mr-1 rounded-full p-0.5 text-muted-foreground hover:text-foreground"
+                          className="-mr-1 rounded-full p-0.5 text-fg-muted hover:text-fg"
                           onClick={() => setDraft(removeField(draft, section.id, field))}
                         >
                           <X aria-hidden="true" className="size-3" />
@@ -317,9 +317,7 @@ export function DossierTemplateDialog({
           </div>
         )}
         {problem && (
-          <p className="text-xs text-muted-foreground">
-            {t(`creative.template.problem.${problem}`)}
-          </p>
+          <p className="text-xs text-fg-muted">{t(`creative.template.problem.${problem}`)}</p>
         )}
         {error && <NoticeLine text={error} role="status" />}
         <DialogFooter>

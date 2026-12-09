@@ -38,21 +38,19 @@ function PageLink({
   const { t } = useCreativeT()
   if (reference.title === null) {
     return (
-      <span className="px-2 py-1 text-xs text-muted-foreground">
-        {t("creative.dossier.missingPage")}
-      </span>
+      <span className="px-2 py-1 text-xs text-fg-muted">{t("creative.dossier.missingPage")}</span>
     )
   }
   return (
     <button
       type="button"
-      className="flex min-w-0 items-baseline gap-1.5 rounded-md px-2 py-1 text-left text-xs hover:bg-accent/50"
+      className="flex min-w-0 items-baseline gap-1.5 rounded-md px-2 py-1 text-left text-xs hover:bg-surface-hover/50"
       title={reference.databaseName ?? undefined}
       onClick={() => onOpenNote?.(reference.noteId)}
     >
       <span className="truncate">{reference.title}</span>
       {hints.map((hint) => (
-        <span key={hint} className="shrink-0 text-[11px] text-muted-foreground">
+        <span key={hint} className="shrink-0 text-[11px] text-fg-muted">
           {hint}
         </span>
       ))}
@@ -155,7 +153,7 @@ export function DossierAside({
                   key={entry.index}
                   type="button"
                   className={cn(
-                    "truncate rounded-md px-2 py-1 text-left text-xs hover:bg-accent/50",
+                    "truncate rounded-md px-2 py-1 text-left text-xs hover:bg-surface-hover/50",
                     entry.level === 1 && "font-medium",
                   )}
                   style={{ paddingLeft: `${0.5 + (entry.level - 1) * 0.75}rem` }}
@@ -172,9 +170,7 @@ export function DossierAside({
       {hasText && (
         <Block title={t("creative.dossier.appearsIn")}>
           {split.appearsIn.length === 0 && !showsMentions ? (
-            <p className="px-2 text-xs text-muted-foreground">
-              {t("creative.dossier.appearsInEmpty")}
-            </p>
+            <p className="px-2 text-xs text-fg-muted">{t("creative.dossier.appearsInEmpty")}</p>
           ) : (
             <div className="flex flex-col">
               {appearsIn.map((reference) => (
@@ -207,13 +203,11 @@ export function DossierAside({
 
       <Block title={t("creative.dossier.connections")}>
         {split.connections.length === 0 ? (
-          <p className="px-2 text-xs text-muted-foreground">
-            {t("creative.dossier.connectionsEmpty")}
-          </p>
+          <p className="px-2 text-xs text-fg-muted">{t("creative.dossier.connectionsEmpty")}</p>
         ) : (
           split.connections.map((group) => (
             <div key={group.key} className="flex flex-col">
-              <span className="flex items-center gap-1 px-2 pt-1 text-[11px] text-muted-foreground">
+              <span className="flex items-center gap-1 px-2 pt-1 text-[11px] text-fg-muted">
                 {group.direction === "in" ? (
                   <ArrowLeft className="size-3" aria-label={t("creative.dossier.incoming")} />
                 ) : (

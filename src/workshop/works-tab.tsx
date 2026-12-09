@@ -297,12 +297,12 @@ function TreeRows({
                 onDrop={(event) => context.onDrop(event, node.noteId)}
                 onDragEnd={context.onDragEnd}
                 className={cn(
-                  "amby-tree-row group flex items-center gap-1.5 rounded border-y-2 border-transparent py-0 pr-1 text-[13px] hover:bg-accent",
-                  active && "bg-accent",
+                  "amby-tree-row group flex items-center gap-1.5 rounded border-y-2 border-transparent py-0 pr-1 text-[13px] hover:bg-surface-hover",
+                  active && "bg-surface-hover",
                   context.dragId === node.noteId && "opacity-50",
-                  hint === "before" && "border-t-primary",
-                  hint === "after" && "border-b-primary",
-                  hint === "inside" && "bg-primary/10",
+                  hint === "before" && "border-t-accent",
+                  hint === "after" && "border-b-accent",
+                  hint === "inside" && "bg-accent/10",
                 )}
                 style={{ paddingLeft: treeIndent(depth + 1) }}
               >
@@ -317,7 +317,7 @@ function TreeRows({
                   </span>
                 ) : (
                   <span className="amby-tree-folder-icon relative inline-flex size-4 shrink-0 items-center justify-center">
-                    <span className="amby-tree-main-icon flex text-muted-foreground">
+                    <span className="amby-tree-main-icon flex text-fg-muted">
                       <IconValue
                         value={level?.icon ?? undefined}
                         fallback={<FileText className="size-4" />}
@@ -326,7 +326,7 @@ function TreeRows({
                     </span>
                     <button
                       type="button"
-                      className="amby-tree-folder-toggle absolute inset-0 z-10 flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
+                      className="amby-tree-folder-toggle absolute inset-0 z-10 flex size-4 items-center justify-center rounded-sm text-fg-muted hover:text-fg focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-focus"
                       aria-label={open ? t("creative.panel.collapse") : t("creative.panel.expand")}
                       aria-expanded={open}
                       onClick={() => context.onToggle(node.noteId)}
@@ -354,7 +354,7 @@ function TreeRows({
                   {(leaf || words > 0) && (
                     <span
                       className={cn(
-                        "ml-auto shrink-0 pl-2 text-[11px] tabular-nums text-muted-foreground",
+                        "ml-auto shrink-0 pl-2 text-[11px] tabular-nums text-fg-muted",
                         words === 0 && "opacity-60",
                       )}
                       title={t("docEditor.wordCount", { count: words })}
@@ -368,7 +368,7 @@ function TreeRows({
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      className="size-5 text-muted-foreground opacity-50 hover:opacity-100 focus-visible:opacity-100 group-hover:opacity-100"
+                      className="size-5 text-fg-muted opacity-50 hover:opacity-100 focus-visible:opacity-100 group-hover:opacity-100"
                       disabled={!canAdd}
                       title={canAdd ? t("creative.workshop.addChildPage") : undefined}
                       aria-label={t(
@@ -848,18 +848,18 @@ function StoryWorks({
             onDragEnd={() => setAnchorDrag(null)}
             style={{ paddingLeft: treeIndent(1) }}
             className={cn(
-              "amby-tree-row flex w-full items-center gap-1.5 rounded border-y-2 border-transparent py-0.5 pr-3 text-left text-[13px] hover:bg-accent",
-              activeNoteId === row.noteId && "bg-accent",
+              "amby-tree-row flex w-full items-center gap-1.5 rounded border-y-2 border-transparent py-0.5 pr-3 text-left text-[13px] hover:bg-surface-hover",
+              activeNoteId === row.noteId && "bg-surface-hover",
               reorder && anchorDrag?.id === row.noteId && "opacity-50",
-              over === "before" && "border-t-primary",
-              over === "after" && "border-b-primary",
+              over === "before" && "border-t-accent",
+              over === "after" && "border-b-accent",
             )}
           >
-            <Anchor className="size-4 shrink-0 text-muted-foreground" />
+            <Anchor className="size-4 shrink-0 text-fg-muted" />
             <span className="min-w-0 truncate">{row.title}</span>
             {pageTitles.length > 0 && (
               <span
-                className="ml-auto max-w-[45%] shrink-0 truncate pl-2 text-[11px] text-muted-foreground"
+                className="ml-auto max-w-[45%] shrink-0 truncate pl-2 text-[11px] text-fg-muted"
                 title={pageTitles.join(", ")}
                 data-testid="anchor-place"
               >
@@ -876,7 +876,7 @@ function StoryWorks({
   }
   const hintText = (key: string, values?: Record<string, string>) => (
     <p
-      className="wrap-break-word py-1 pr-3 text-xs text-muted-foreground"
+      className="wrap-break-word py-1 pr-3 text-xs text-fg-muted"
       style={{ paddingLeft: treeIndent(1) }}
     >
       {values ? t(key, values) : t(key)}
@@ -960,7 +960,7 @@ function StoryWorks({
               {ordered.placed.map((entry) => anchorRow(entry.row, entry.pageIds))}
               {ordered.ahead.length > 0 && (
                 <h4
-                  className="pb-0.5 pr-3 pt-1 text-[11px] text-muted-foreground"
+                  className="pb-0.5 pr-3 pt-1 text-[11px] text-fg-muted"
                   style={{ paddingLeft: treeIndent(1) }}
                   title={t("creative.plot.aheadHint")}
                 >
@@ -987,9 +987,7 @@ function StoryWorks({
   return (
     <div ref={rootRef}>
       {moveError && <NoticeLine role="alert" text={moveError} className="px-2 py-1" />}
-      <h3 className="pb-0.5 pl-3.5 pt-1 text-[11px] text-muted-foreground">
-        {t("creative.groups.work")}
-      </h3>
+      <h3 className="pb-0.5 pl-3.5 pt-1 text-[11px] text-fg-muted">{t("creative.groups.work")}</h3>
       {WORKS_SECTIONS.map((section) => {
         const part = parts[section]
         return (
@@ -1106,7 +1104,7 @@ export function WorksTab({
       />
       <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-1.5 pb-3">
         {status === "error" && (
-          <p role="alert" className="px-2 py-3 text-xs text-destructive">
+          <p role="alert" className="px-2 py-3 text-xs text-danger">
             {t("creative.workshop.loadFailed")}
             {error ? ` ${error}` : ""}
           </p>

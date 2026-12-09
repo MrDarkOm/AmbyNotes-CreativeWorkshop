@@ -7,7 +7,7 @@ export function OutsideStoryLink({ count, onShow }: { count: number; onShow: () 
     <button
       type="button"
       onClick={onShow}
-      className="w-fit rounded px-2 py-1 text-left text-xs text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
+      className="w-fit rounded px-2 py-1 text-left text-xs text-fg-muted hover:text-fg hover:underline focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-focus"
     >
       {t("creative.workshop.outsideStory", { count })}
     </button>

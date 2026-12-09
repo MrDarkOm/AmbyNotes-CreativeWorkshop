@@ -14,7 +14,7 @@ function Link({ title, color, onOpen }: { title: string; color?: string; onOpen:
   return (
     <button
       type="button"
-      className="flex min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-left text-xs hover:bg-accent/50"
+      className="flex min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-left text-xs hover:bg-surface-hover/50"
       onClick={onOpen}
     >
       {color && (
@@ -129,7 +129,7 @@ export function ArcBlocks({
   if (!view.loaded) return null
   const named = (storyId: string, name: string, many: boolean) =>
     many ? (
-      <span key={`h:${storyId}`} className="px-2 pt-1 text-[11px] text-muted-foreground">
+      <span key={`h:${storyId}`} className="px-2 pt-1 text-[11px] text-fg-muted">
         {name}
       </span>
     ) : null
@@ -155,7 +155,7 @@ export function ArcBlocks({
                 </React.Fragment>
               ))}
               {view.anchors.unbound.length > 0 && view.anchors.byStory.length > 0 && (
-                <span className="px-2 pt-1 text-[11px] text-muted-foreground">
+                <span className="px-2 pt-1 text-[11px] text-fg-muted">
                   {t("creative.plot.arc.unbound")}
                 </span>
               )}
@@ -180,7 +180,7 @@ export function ArcBlocks({
                 <React.Fragment key={story.storyId}>
                   {named(story.storyId, story.storyName, view.chapters.length > 1)}
                   {story.span && (
-                    <span className="px-2 pb-0.5 text-[11px] text-muted-foreground">
+                    <span className="px-2 pb-0.5 text-[11px] text-fg-muted">
                       {t("creative.plot.arc.span", {
                         from: view.titles.get(story.span.from) ?? "",
                         to: view.titles.get(story.span.to) ?? "",

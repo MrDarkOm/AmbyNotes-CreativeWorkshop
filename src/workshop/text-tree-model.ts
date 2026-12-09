@@ -36,11 +36,11 @@ export function pageStatusDotClass(
 ): string {
   if (statusOptions && statusOptions.length > 0) {
     const option = resolvePageStatus(statusOptions, statusOptionId)
-    if (option?.group === "done") return "bg-emerald-500"
-    if (option?.group === "inProgress") return "bg-amber-500"
-    return "border border-muted-foreground/50"
+    if (option?.group === "done") return "bg-success"
+    if (option?.group === "inProgress") return "bg-warning"
+    return "border border-fg-muted/50"
   }
-  return words > 0 ? "bg-primary" : "border border-muted-foreground/50"
+  return words > 0 ? "bg-accent" : "border border-fg-muted/50"
 }
 
 function parse(valuesJson: string): Record<string, unknown> {

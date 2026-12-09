@@ -156,16 +156,16 @@ export function NotesPart({
             onDragEnd={endDrag}
             style={{ paddingLeft: treeIndent(depth) }}
             className={cn(
-              "amby-tree-row flex w-full items-center gap-1.5 rounded py-0.5 pr-3 text-left text-[13px] hover:bg-accent",
-              activeNoteId === note.noteId && "bg-accent",
+              "amby-tree-row flex w-full items-center gap-1.5 rounded py-0.5 pr-3 text-left text-[13px] hover:bg-surface-hover",
+              activeNoteId === note.noteId && "bg-surface-hover",
               dragId === note.noteId && "opacity-50",
             )}
           >
-            <FileText className="size-4 shrink-0 text-muted-foreground" />
+            <FileText className="size-4 shrink-0 text-fg-muted" />
             <span className="min-w-0 flex-1 truncate">{note.title}</span>
             {labels && labels.names.length > 0 && (
               <span
-                className="ml-auto max-w-[45%] shrink-0 truncate pl-2 text-[11px] text-muted-foreground"
+                className="ml-auto max-w-[45%] shrink-0 truncate pl-2 text-[11px] text-fg-muted"
                 title={labels.names.join(", ")}
               >
                 {labels.names.join(", ")}
@@ -212,8 +212,8 @@ export function NotesPart({
           data-muted={muted ? "true" : undefined}
           {...dropTarget(`${scope}:${node.key}`, node.segments)}
           className={cn(
-            "amby-tree-row group flex items-center gap-1.5 rounded border-y-2 border-transparent py-0 pr-1 text-[13px] hover:bg-accent",
-            hot && "bg-primary/10 ring-1 ring-primary/50",
+            "amby-tree-row group flex items-center gap-1.5 rounded border-y-2 border-transparent py-0 pr-1 text-[13px] hover:bg-surface-hover",
+            hot && "bg-accent/10 ring-1 ring-accent/50",
           )}
           style={{ paddingLeft: treeIndent(depth) }}
         >
@@ -222,19 +222,19 @@ export function NotesPart({
             aria-expanded={open}
             onClick={() => onToggle(foldKey)}
             className={cn(
-              "flex min-w-0 flex-1 items-center gap-1.5 py-0.5 text-left focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
-              muted && "text-muted-foreground",
+              "flex min-w-0 flex-1 items-center gap-1.5 py-0.5 text-left focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-focus",
+              muted && "text-fg-muted",
             )}
           >
             <motion.span
-              className="flex size-3 shrink-0 items-center justify-center text-muted-foreground"
+              className="flex size-3 shrink-0 items-center justify-center text-fg-muted"
               initial={false}
               animate={{ rotate: open ? 90 : 0 }}
               transition={motionTransitions.default}
             >
               <ChevronRight className="size-3" />
             </motion.span>
-            <Folder className="size-4 shrink-0 text-muted-foreground" />
+            <Folder className="size-4 shrink-0 text-fg-muted" />
             <span className="min-w-0 truncate">{node.name}</span>
             <span
               title={
@@ -243,7 +243,7 @@ export function NotesPart({
                   : undefined
               }
               className={cn(
-                "shrink-0 text-[11px] tabular-nums text-muted-foreground",
+                "shrink-0 text-[11px] tabular-nums text-fg-muted",
                 muted && "opacity-60",
               )}
             >
@@ -254,7 +254,7 @@ export function NotesPart({
             <Button
               variant="ghost"
               size="icon-sm"
-              className="size-5 text-muted-foreground opacity-50 hover:opacity-100 focus-visible:opacity-100 group-hover:opacity-100"
+              className="size-5 text-fg-muted opacity-50 hover:opacity-100 focus-visible:opacity-100 group-hover:opacity-100"
               title={t("creative.notebooks.addNoteHere")}
               aria-label={t("creative.notebooks.addNoteHereNamed", { name: node.name })}
               onClick={() => onAddNote(node.segments)}
@@ -274,19 +274,19 @@ export function NotesPart({
               >
                 {row}
               </ContextMenuTrigger>
-              <ContextMenuContent className="w-60 border-border bg-popover text-foreground">
+              <ContextMenuContent className="w-60 border-line bg-surface-overlay text-fg">
                 <ContextMenuItem
                   className="gap-2 text-[13px]"
                   onSelect={() => onAddNote(node.segments)}
                 >
-                  <FileText className="size-3.5 text-muted-foreground" />
+                  <FileText className="size-3.5 text-fg-muted" />
                   {t("creative.notebooks.addNoteHere")}
                 </ContextMenuItem>
                 <ContextMenuItem
                   className="gap-2 text-[13px]"
                   onSelect={() => onAddNotebook(node.segments)}
                 >
-                  <FolderPlus className="size-3.5 text-muted-foreground" />
+                  <FolderPlus className="size-3.5 text-fg-muted" />
                   {t("creative.notebooks.addInside")}
                 </ContextMenuItem>
                 <ContextMenuItem
@@ -294,12 +294,12 @@ export function NotesPart({
                   // The menu has to close before the field takes the focus.
                   onSelect={() => window.setTimeout(() => setRenaming(foldKey), 80)}
                 >
-                  <Pencil className="size-3.5 text-muted-foreground" />
+                  <Pencil className="size-3.5 text-fg-muted" />
                   {t("creative.notebooks.rename")}
                 </ContextMenuItem>
                 <ContextMenuSeparator />
                 <ContextMenuItem
-                  className="gap-2 text-[13px] text-destructive focus:text-destructive"
+                  className="gap-2 text-[13px] text-danger focus:text-danger"
                   onSelect={() =>
                     void actions.deleteNotebook(node).catch((caught: unknown) => {
                       actions.report(reportOperationError(caught))
@@ -351,8 +351,8 @@ export function NotesPart({
       data-notebook-root={scope}
       {...(asTarget ? dropTarget(`${scope}:${ROOT}`, null) : {})}
       className={cn(
-        "flex items-center gap-1.5 rounded pb-0.5 pr-3 pt-1 text-[11px] text-muted-foreground",
-        asTarget && dropKey === `${scope}:${ROOT}` && "bg-primary/10 ring-1 ring-primary/50",
+        "flex items-center gap-1.5 rounded pb-0.5 pr-3 pt-1 text-[11px] text-fg-muted",
+        asTarget && dropKey === `${scope}:${ROOT}` && "bg-accent/10 ring-1 ring-accent/50",
         count === 0 && "opacity-60",
       )}
       style={{ paddingLeft: treeIndent(1) }}
@@ -387,13 +387,13 @@ export function NotesPart({
       {actions.error && (
         <div
           role="alert"
-          className="flex items-start gap-1 py-1 pr-2 text-[11px] text-destructive"
+          className="flex items-start gap-1 py-1 pr-2 text-[11px] text-danger"
           style={{ paddingLeft: treeIndent(1) }}
         >
           <span className="min-w-0 flex-1 wrap-break-word">{actions.error}</span>
           <button
             type="button"
-            className="shrink-0 rounded p-0.5 hover:bg-accent"
+            className="shrink-0 rounded p-0.5 hover:bg-surface-hover"
             aria-label={t("creative.notebooks.dismiss")}
             onClick={actions.clearError}
           >
@@ -406,10 +406,7 @@ export function NotesPart({
         (canWrite ? (
           <EmptyAction label={t("creative.workshop.addFirstNote")} onClick={() => onAddNote([])} />
         ) : (
-          <p
-            className="py-1 pr-3 text-xs text-muted-foreground"
-            style={{ paddingLeft: treeIndent(1) }}
-          >
+          <p className="py-1 pr-3 text-xs text-fg-muted" style={{ paddingLeft: treeIndent(1) }}>
             {noNotes}
           </p>
         ))}
@@ -438,7 +435,7 @@ export function NotesPart({
       {withoutStory && withoutStory.count > 0 && (
         <div data-testid="notes-without-story">
           <h4
-            className="flex items-center gap-1.5 pb-0.5 pr-3 pt-2 text-[11px] text-muted-foreground"
+            className="flex items-center gap-1.5 pb-0.5 pr-3 pt-2 text-[11px] text-fg-muted"
             style={{ paddingLeft: treeIndent(1) }}
           >
             <span className="truncate">{t("creative.workshop.noStory")}</span>
@@ -456,7 +453,7 @@ export function NotesPart({
           type="button"
           onClick={() => onAddNotebook([])}
           style={{ paddingLeft: treeIndent(1) }}
-          className="amby-tree-row flex w-full items-center gap-1.5 rounded py-1 pr-3 text-left text-[12px] text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
+          className="amby-tree-row flex w-full items-center gap-1.5 rounded py-1 pr-3 text-left text-[12px] text-fg-muted hover:bg-surface-hover hover:text-fg focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-focus"
         >
           <FolderPlus aria-hidden="true" className="size-3.5 shrink-0" />
           <span className="min-w-0 truncate">{t("creative.notebooks.add")}</span>

@@ -63,9 +63,9 @@ export function DossierFields({
       key={key}
       role="group"
       aria-label={name}
-      className="flex min-w-0 flex-col gap-0.5 rounded-lg bg-muted/40 px-2.5 py-1.5"
+      className="flex min-w-0 flex-col gap-0.5 rounded-lg bg-surface-sunken/40 px-2.5 py-1.5"
     >
-      <span className="truncate text-[11px] text-muted-foreground" title={name}>
+      <span className="truncate text-[11px] text-fg-muted" title={name}>
         {name}
       </span>
       <div className="min-w-0 text-sm">{value}</div>
@@ -101,9 +101,7 @@ export function DossierFields({
           card(
             property.propertyId,
             property.name,
-            <span className="text-xs text-muted-foreground/70">
-              {t("creative.dossier.notSet")}
-            </span>,
+            <span className="text-xs text-fg-muted/70">{t("creative.dossier.notSet")}</span>,
           ),
         ),
       ]

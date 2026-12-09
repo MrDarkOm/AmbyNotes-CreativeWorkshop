@@ -188,8 +188,8 @@ export function ChaptersWidget({
               void binding.bind(node.noteId, drag.kind, drag.id)
             }}
             className={cn(
-              "group flex min-h-9 items-center gap-2 rounded-lg pr-1 hover:bg-accent/50",
-              over === node.noteId && "bg-primary/10 ring-1 ring-primary",
+              "group flex min-h-9 items-center gap-2 rounded-lg pr-1 hover:bg-surface-hover/50",
+              over === node.noteId && "bg-accent/10 ring-1 ring-accent",
             )}
             style={{ paddingLeft: 4 + depth * 18 }}
           >
@@ -199,7 +199,7 @@ export function ChaptersWidget({
                 aria-label={open ? t("creative.panel.collapse") : t("creative.panel.expand")}
                 aria-expanded={open}
                 onClick={() => toggle(`page:${node.noteId}`)}
-                className="flex size-5 shrink-0 items-center justify-center rounded text-muted-foreground outline-hidden hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+                className="flex size-5 shrink-0 items-center justify-center rounded text-fg-muted outline-hidden hover:text-fg focus-visible:ring-1 focus-visible:ring-focus"
               >
                 <ChevronRight className={cn("size-3.5", open && "rotate-90")} />
               </button>
@@ -218,7 +218,7 @@ export function ChaptersWidget({
             <span
               aria-hidden="true"
               title={level?.name ?? undefined}
-              className="flex size-4 shrink-0 items-center justify-center text-muted-foreground"
+              className="flex size-4 shrink-0 items-center justify-center text-fg-muted"
             >
               <IconValue
                 value={level?.icon ?? undefined}
@@ -237,7 +237,7 @@ export function ChaptersWidget({
             {marks && <PageMarksView marks={marks} />}
             <span
               className={cn(
-                "min-w-10 shrink-0 text-right text-xs tabular-nums text-muted-foreground",
+                "min-w-10 shrink-0 text-right text-xs tabular-nums text-fg-muted",
                 words === 0 && "opacity-60",
               )}
               title={t("docEditor.wordCount", { count: words })}
@@ -250,7 +250,7 @@ export function ChaptersWidget({
                   <button
                     type="button"
                     aria-label={t("creative.desk.pageActions", { name: node.title })}
-                    className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+                    className="flex size-7 shrink-0 items-center justify-center rounded-md text-fg-muted outline-hidden hover:bg-surface-hover hover:text-fg focus-visible:ring-1 focus-visible:ring-focus"
                   >
                     <MoreHorizontal className="size-4" />
                   </button>
@@ -266,7 +266,7 @@ export function ChaptersWidget({
                         if (plan) onMovePage(node.noteId, plan)
                       }}
                     >
-                      <Icon className="size-3.5 text-muted-foreground" />
+                      <Icon className="size-3.5 text-fg-muted" />
                       {t(`creative.arrange.${key}`)}
                     </DropdownMenuItem>
                   ))}
@@ -294,7 +294,7 @@ export function ChaptersWidget({
                         className="gap-2 text-[13px]"
                         onSelect={() => setDraft({ parentId: node.noteId })}
                       >
-                        <Plus className="size-3.5 text-muted-foreground" />
+                        <Plus className="size-3.5 text-fg-muted" />
                         {t("creative.workshop.newPageAtLevel", { level: childLevelName })}
                       </DropdownMenuItem>
                     </>
@@ -319,7 +319,7 @@ export function ChaptersWidget({
         <div
           role="radiogroup"
           aria-label={t("creative.board.view")}
-          className="flex w-fit gap-0.5 rounded-lg bg-muted p-0.5 text-xs"
+          className="flex w-fit gap-0.5 rounded-lg bg-surface-sunken p-0.5 text-xs"
         >
           {(["list", "cards"] as const).map((mode) => (
             <button
@@ -329,10 +329,8 @@ export function ChaptersWidget({
               aria-checked={view === mode}
               onClick={() => setView(mode)}
               className={cn(
-                "rounded-md px-2 py-0.5 outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
-                view === mode
-                  ? "bg-background text-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground",
+                "rounded-md px-2 py-0.5 outline-hidden focus-visible:ring-1 focus-visible:ring-focus",
+                view === mode ? "bg-surface text-fg shadow-xs" : "text-fg-muted hover:text-fg",
               )}
             >
               {t(`creative.board.${mode}`)}
@@ -355,9 +353,7 @@ export function ChaptersWidget({
       ) : (
         <div className="flex flex-col gap-0.5">
           {roots.length === 0 && (
-            <p className="text-sm text-muted-foreground">
-              {loading ? "" : t("creative.workshop.noPages")}
-            </p>
+            <p className="text-sm text-fg-muted">{loading ? "" : t("creative.workshop.noPages")}</p>
           )}
           {renderRows(roots, 0)}
           {draft?.parentId === null && draftRow(null, 0)}
@@ -365,7 +361,7 @@ export function ChaptersWidget({
             <button
               type="button"
               onClick={() => setDraft({ parentId: null })}
-              className="mt-1 inline-flex min-h-8 w-fit items-center gap-1.5 rounded-md px-2 text-[13px] text-muted-foreground outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+              className="mt-1 inline-flex min-h-8 w-fit items-center gap-1.5 rounded-md px-2 text-[13px] text-fg-muted outline-hidden hover:bg-surface-hover hover:text-fg focus-visible:ring-1 focus-visible:ring-focus"
             >
               <Plus className="size-3.5" />
               {t("creative.workshop.newPageAtLevel", { level: firstLevelName })}
@@ -375,11 +371,11 @@ export function ChaptersWidget({
       )}
       {moveError && <NoticeLine role="alert" text={moveError} className="wrap-break-word" />}
       {hasAnchors && (
-        <div className="flex flex-col gap-2 rounded-xl bg-accent/40 px-3 py-2.5">
+        <div className="flex flex-col gap-2 rounded-xl bg-surface-hover/40 px-3 py-2.5">
           <div className="flex flex-wrap items-center gap-2">
             <span
               title={t("creative.plot.aheadHint")}
-              className="text-xs font-semibold text-muted-foreground"
+              className="text-xs font-semibold text-fg-muted"
             >
               {t("creative.plot.ahead")}
             </span>
@@ -394,14 +390,14 @@ export function ChaptersWidget({
                   )
                   event.dataTransfer.effectAllowed = "link"
                 }}
-                className="inline-flex max-w-full items-center rounded-lg border border-border bg-background text-[13px]"
+                className="inline-flex max-w-full items-center rounded-lg border border-line bg-surface text-[13px]"
               >
                 <button
                   type="button"
                   onClick={() => onOpenNote(anchor.noteId)}
-                  className="inline-flex min-h-7 min-w-0 items-center gap-1.5 rounded-l-lg px-2.5 outline-hidden hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring"
+                  className="inline-flex min-h-7 min-w-0 items-center gap-1.5 rounded-l-lg px-2.5 outline-hidden hover:bg-surface-hover focus-visible:ring-1 focus-visible:ring-focus"
                 >
-                  <Anchor aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />
+                  <Anchor aria-hidden="true" className="size-3.5 shrink-0 text-fg-muted" />
                   <span className="min-w-0 truncate">{anchor.title}</span>
                 </button>
                 {canBind && (
@@ -411,7 +407,7 @@ export function ChaptersWidget({
                         type="button"
                         aria-label={t("creative.desk.bindTo", { name: anchor.title })}
                         title={t("creative.desk.bindTo", { name: anchor.title })}
-                        className="flex size-7 shrink-0 items-center justify-center rounded-r-lg text-muted-foreground outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+                        className="flex size-7 shrink-0 items-center justify-center rounded-r-lg text-fg-muted outline-hidden hover:bg-surface-hover hover:text-fg focus-visible:ring-1 focus-visible:ring-focus"
                       >
                         <Link2 className="size-3.5" />
                       </button>
@@ -432,7 +428,7 @@ export function ChaptersWidget({
               </span>
             ))}
             {ahead.length === 0 && !loading && (
-              <span className="text-xs text-muted-foreground">{t("creative.desk.aheadEmpty")}</span>
+              <span className="text-xs text-fg-muted">{t("creative.desk.aheadEmpty")}</span>
             )}
             {onCreateAnchor && (
               <QuickCreate

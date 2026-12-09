@@ -92,17 +92,15 @@ export function ImportedWorkshopNotes({
               ) : (
                 <>
                   <p className="wrap-break-word text-sm">{entry.title}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {t("creative.import.sourceMissing")}
-                  </p>
+                  <p className="text-xs text-fg-muted">{t("creative.import.sourceMissing")}</p>
                 </>
               )}
               {entry.fields.length > 0 && (
-                <dl className="grid gap-1 px-2 text-xs text-muted-foreground">
+                <dl className="grid gap-1 px-2 text-xs text-fg-muted">
                   {entry.fields.map((field, index) => (
                     <div key={index} className="flex flex-wrap gap-x-2">
                       <dt>{field.name}</dt>
-                      <dd className="min-w-0 wrap-break-word text-foreground">{field.value}</dd>
+                      <dd className="min-w-0 wrap-break-word text-fg">{field.value}</dd>
                     </div>
                   ))}
                 </dl>

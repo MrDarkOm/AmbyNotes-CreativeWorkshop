@@ -108,15 +108,15 @@ export function DossierHeader({
           notSet={notSet}
         />
         {(fill.total > 1 || (editable && (onOpenTemplate || onAddMissingSections))) && (
-          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-fg-muted">
             {fill.total > 1 && (
               <>
                 <span
                   aria-hidden="true"
-                  className="h-1 w-24 overflow-hidden rounded-full bg-accent"
+                  className="h-1 w-24 overflow-hidden rounded-full bg-surface-hover"
                 >
                   <span
-                    className="block h-full bg-primary/60"
+                    className="block h-full bg-accent/60"
                     style={{ width: `${Math.round((fill.filled / fill.total) * 100)}%` }}
                   />
                 </span>
@@ -146,7 +146,7 @@ export function DossierHeader({
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="ml-auto h-7 text-xs text-muted-foreground"
+                className="ml-auto h-7 text-xs text-fg-muted"
                 onClick={onOpenTemplate}
               >
                 <LayoutTemplate aria-hidden="true" className="size-3.5" />

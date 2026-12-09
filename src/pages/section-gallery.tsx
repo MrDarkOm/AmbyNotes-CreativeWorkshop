@@ -120,7 +120,7 @@ export function SectionGallery({
     return (
       <div className="flex min-w-0 flex-col gap-1.5">
         {rows.length === 0 && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-fg-muted">
             {loading ? "" : t("creative.workshop.world.noItems")}
           </p>
         )}
@@ -132,7 +132,7 @@ export function SectionGallery({
                 <button
                   type="button"
                   onClick={() => onOpenNote(row.noteId)}
-                  className="flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left text-[13px] outline-hidden hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring"
+                  className="flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left text-[13px] outline-hidden hover:bg-surface-hover focus-visible:ring-1 focus-visible:ring-focus"
                 >
                   {people ? (
                     <PortraitDot
@@ -142,7 +142,7 @@ export function SectionGallery({
                       className="size-7 text-[10px]"
                     />
                   ) : (
-                    <Icon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />
+                    <Icon aria-hidden="true" className="size-3.5 shrink-0 text-fg-muted" />
                   )}
                   <span className="min-w-0 wrap-break-word">{row.title}</span>
                 </button>
@@ -157,7 +157,7 @@ export function SectionGallery({
           })}
         </ul>
         {rows.length > COMPACT_LIMIT && (
-          <p className="px-1.5 text-xs text-muted-foreground">
+          <p className="px-1.5 text-xs text-fg-muted">
             {t("creative.page.desk.more", { count: rows.length - COMPACT_LIMIT })}
           </p>
         )}
@@ -172,14 +172,14 @@ export function SectionGallery({
   return (
     <section aria-label={name} className="flex w-full min-w-0 flex-col gap-3">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <Icon className="size-4 shrink-0 text-muted-foreground" />
+        <Icon className="size-4 shrink-0 text-fg-muted" />
         <h2 className="min-w-0 wrap-break-word text-sm font-semibold">{name}</h2>
-        <span className="text-xs tabular-nums text-muted-foreground">{rows.length || null}</span>
+        <span className="text-xs tabular-nums text-fg-muted">{rows.length || null}</span>
         {onOpenAsBase && (
           <button
             type="button"
             onClick={onOpenAsBase}
-            className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-xs text-fg-muted hover:bg-surface-hover hover:text-fg"
           >
             <FolderOpen className="size-3.5" />
             {openLabel ?? t("creative.gallery.openAsBase")}
@@ -187,19 +187,19 @@ export function SectionGallery({
         )}
       </div>
       {showPurpose && quickCreate && (
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-fg-muted">
           {t(`creative.gallery.purpose.${section.role ?? "custom"}`, {
             defaultValue: t("creative.gallery.purpose.custom", { name }),
           })}
         </p>
       )}
       {rows.length === 0 && !quickCreate && !loading && (
-        <p className="text-xs text-muted-foreground">{t("creative.workshop.world.noItems")}</p>
+        <p className="text-xs text-fg-muted">{t("creative.workshop.world.noItems")}</p>
       )}
       {cardGroups.map((group, index) => (
         <div key={group.key} className="flex flex-col gap-2">
           {group.label !== null && (
-            <h3 className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+            <h3 className="flex items-center gap-2 text-xs font-medium text-fg-muted">
               {group.color && (
                 <span
                   aria-hidden="true"
@@ -239,7 +239,7 @@ export function SectionGallery({
                       ) : (
                         <span
                           aria-hidden="true"
-                          className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-muted-foreground"
+                          className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-hover text-fg-muted"
                         >
                           <Icon className="size-4" />
                         </span>
@@ -249,7 +249,7 @@ export function SectionGallery({
                           {row.title}
                         </span>
                         {sharedNoteIds?.has(row.noteId) && (
-                          <span className="w-fit rounded-full bg-accent px-1.5 py-0.5 text-[11px] text-muted-foreground">
+                          <span className="w-fit rounded-full bg-surface-hover px-1.5 py-0.5 text-[11px] text-fg-muted">
                             {t("creative.scope.sharedRow")}
                           </span>
                         )}
@@ -258,13 +258,13 @@ export function SectionGallery({
                             {labels.names.map((storyName) => (
                               <span
                                 key={storyName}
-                                className="max-w-full truncate rounded-full bg-accent px-1.5 py-0.5 text-[11px] text-muted-foreground"
+                                className="max-w-full truncate rounded-full bg-surface-hover px-1.5 py-0.5 text-[11px] text-fg-muted"
                               >
                                 {storyName}
                               </span>
                             ))}
                             {labels.more > 0 && (
-                              <span className="rounded-full bg-accent px-1.5 py-0.5 text-[11px] text-muted-foreground">
+                              <span className="rounded-full bg-surface-hover px-1.5 py-0.5 text-[11px] text-fg-muted">
                                 {`+${labels.more}`}
                               </span>
                             )}

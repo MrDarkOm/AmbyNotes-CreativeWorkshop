@@ -29,21 +29,19 @@ export function StoryCard({ entry, onOpen, onOpenNote, onToggleFavorite }: Story
       ? t("creative.page.desk.doneOf", { done: entry.donePages, total: entry.pages })
       : t("creative.workshop.pagesShort", { count: entry.pages })
   return (
-    <div className="relative rounded-2xl border border-border bg-card hover:border-primary/40">
+    <div className="relative rounded-2xl border border-line bg-surface-raised hover:border-accent/40">
       <StoryNoteMenu noteId={cardNoteId} title={entry.name} onOpenNote={onOpenNote}>
         <button
           type="button"
           onClick={() => onOpen(entry.storyId)}
-          className="flex w-full flex-col gap-3.5 rounded-2xl p-4 text-left outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
+          className="flex w-full flex-col gap-3.5 rounded-2xl p-4 text-left outline-hidden focus-visible:ring-1 focus-visible:ring-focus"
         >
           <span className="flex items-center gap-3 pr-9">
             <span
               aria-hidden="true"
               className={cn(
                 "flex h-14 w-11 shrink-0 items-center justify-center rounded-md",
-                entry.finished
-                  ? "bg-teal-500/15 text-teal-700 dark:text-teal-400"
-                  : "bg-primary/10 text-primary",
+                entry.finished ? "bg-success-soft text-success-fg" : "bg-accent/10 text-accent",
               )}
             >
               <BookOpen className="size-5" />
@@ -52,15 +50,15 @@ export function StoryCard({ entry, onOpen, onOpenNote, onToggleFavorite }: Story
               <span className="wrap-break-word text-base font-semibold leading-snug">
                 {entry.name}
               </span>
-              <span className="wrap-break-word text-xs text-muted-foreground">
+              <span className="wrap-break-word text-xs text-fg-muted">
                 {entry.universeName ?? t("creative.storyCard.standalone")}
               </span>
             </span>
           </span>
           <span className="flex flex-col gap-1.5">
-            <span className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span className="flex items-center justify-between gap-2 text-xs text-fg-muted">
               {entry.finished ? (
-                <span className="rounded-full bg-teal-500/15 px-2 py-0.5 font-semibold text-teal-700 dark:text-teal-400">
+                <span className="rounded-full bg-success-soft px-2 py-0.5 font-semibold text-success-fg">
                   {t("creative.storyCard.finished")}
                 </span>
               ) : (
@@ -76,19 +74,19 @@ export function StoryCard({ entry, onOpen, onOpenNote, onToggleFavorite }: Story
               aria-valuemax={100}
               aria-valuenow={progress}
               aria-label={t("creative.storyCard.progress")}
-              className="block h-1.5 w-full overflow-hidden rounded-full bg-accent"
+              className="block h-1.5 w-full overflow-hidden rounded-full bg-surface-hover"
             >
               <span
                 className={cn(
                   "block h-full rounded-full",
-                  entry.finished ? "bg-teal-500" : "bg-primary",
+                  entry.finished ? "bg-success" : "bg-accent",
                 )}
                 style={{ width: `${Math.max(progress, 2)}%` }}
               />
             </span>
           </span>
           {entry.lastModified !== null && (
-            <span className="text-xs text-muted-foreground">
+            <span className="text-xs text-fg-muted">
               {t("creative.storyCard.edited", { when: formatModified(entry.lastModified) })}
             </span>
           )}
@@ -102,8 +100,8 @@ export function StoryCard({ entry, onOpen, onOpenNote, onToggleFavorite }: Story
           title={favoriteLabel}
           onClick={() => onToggleFavorite(cardNoteId)}
           className={cn(
-            "absolute right-2.5 top-2.5 flex size-8 items-center justify-center rounded-md outline-hidden hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring",
-            entry.favorite ? "text-amber-600 dark:text-amber-500" : "text-muted-foreground",
+            "absolute right-2.5 top-2.5 flex size-8 items-center justify-center rounded-md outline-hidden hover:bg-surface-hover focus-visible:ring-1 focus-visible:ring-focus",
+            entry.favorite ? "text-warning-fg" : "text-fg-muted",
           )}
         >
           <Star className={cn("size-[18px]", entry.favorite && "fill-current")} />

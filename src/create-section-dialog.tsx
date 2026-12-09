@@ -112,7 +112,7 @@ function CreateSectionForm({
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && !pending && onClose()}>
-      <DialogContent className="w-[calc(100vw-2rem)] max-w-md border-border bg-background text-foreground">
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-md border-line bg-surface text-fg">
         <form onSubmit={submit} className="flex flex-col gap-4">
           <DialogHeader>
             <DialogTitle>{t("creative.createSection.title")}</DialogTitle>

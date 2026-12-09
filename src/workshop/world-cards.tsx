@@ -66,7 +66,7 @@ export function WorldCards({
 }) {
   const { t } = useCreativeT()
   const resolverFor = usePortraitResolvers(vaultGeneration)
-  const card = "rounded-2xl border border-border bg-card p-5"
+  const card = "rounded-2xl border border-line bg-surface-raised p-5"
   const heading = "text-sm font-semibold"
   return (
     <>
@@ -83,21 +83,21 @@ export function WorldCards({
             className={card}
           >
             <div className="mb-2 flex items-center gap-2">
-              <Icon className="size-4 shrink-0 text-muted-foreground" />
+              <Icon className="size-4 shrink-0 text-fg-muted" />
               <h2 className={cn(heading, "min-w-0 wrap-break-word")}>{name}</h2>
-              <span className="text-xs text-muted-foreground">{items.length || null}</span>
+              <span className="text-xs text-fg-muted">{items.length || null}</span>
               {onOpenSection && !entry.title && (
                 <button
                   type="button"
                   onClick={() => onOpenSection(owner.workshopId, section.id)}
-                  className="ml-auto shrink-0 rounded-md px-2 py-0.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+                  className="ml-auto shrink-0 rounded-md px-2 py-0.5 text-xs text-fg-muted hover:bg-surface-hover hover:text-fg"
                 >
                   {openLabel ?? t("creative.page.desk.openSection")}
                 </button>
               )}
             </div>
             {items.length === 0 ? (
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-fg-muted">
                 {loading ? "" : t("creative.workshop.world.noItems")}
               </p>
             ) : (
@@ -109,7 +109,7 @@ export function WorldCards({
                       <button
                         type="button"
                         onClick={() => onOpenNote(row.noteId)}
-                        className="flex w-full items-center gap-2 rounded-md px-2 py-1 text-left text-[13px] hover:bg-accent"
+                        className="flex w-full items-center gap-2 rounded-md px-2 py-1 text-left text-[13px] hover:bg-surface-hover"
                       >
                         {people && (
                           <PortraitDot
@@ -127,7 +127,7 @@ export function WorldCards({
               </ul>
             )}
             {items.length > limit && (
-              <p className="px-2 pt-1 text-xs text-muted-foreground">
+              <p className="px-2 pt-1 text-xs text-fg-muted">
                 {t("creative.page.desk.more", { count: items.length - limit })}
               </p>
             )}

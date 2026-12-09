@@ -83,7 +83,7 @@ function ArrangeItems({ arrange }: { arrange: () => ArrangeMenu | null }) {
             className="gap-2 text-[13px]"
             onSelect={() => run?.()}
           >
-            <Icon className="size-3.5 text-muted-foreground" />
+            <Icon className="size-3.5 text-fg-muted" />
             {t(`creative.arrange.${key}`)}
           </ContextMenuItem>
         )
@@ -188,7 +188,7 @@ export function InlineRename({
           }
           event.stopPropagation()
         }}
-        className="w-full rounded border border-primary/50 bg-background px-1.5 py-0.5 text-[13px] outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
+        className="w-full rounded border border-accent/50 bg-surface px-1.5 py-0.5 text-[13px] outline-hidden focus-visible:ring-1 focus-visible:ring-focus"
       />
     </div>
   )
@@ -279,9 +279,9 @@ export function ItemMenu({
     <>
       <ContextMenu>
         <ContextMenuTrigger asChild>{row}</ContextMenuTrigger>
-        <ContextMenuContent className="w-60 border-border bg-popover text-foreground">
+        <ContextMenuContent className="w-60 border-line bg-surface-overlay text-fg">
           <ContextMenuItem className="gap-2 text-[13px]" onSelect={() => actions.onOpen(noteId)}>
-            <FileText className="size-3.5 text-muted-foreground" />
+            <FileText className="size-3.5 text-fg-muted" />
             {openLabel ?? t("creative.workshop.menu.open")}
           </ContextMenuItem>
           {actions.onOpenInNewTab && (
@@ -289,7 +289,7 @@ export function ItemMenu({
               className="gap-2 text-[13px]"
               onSelect={() => actions.onOpenInNewTab?.(noteId)}
             >
-              <ExternalLink className="size-3.5 text-muted-foreground" />
+              <ExternalLink className="size-3.5 text-fg-muted" />
               {t("creative.workshop.menu.openInNewTab")}
             </ContextMenuItem>
           )}
@@ -299,17 +299,17 @@ export function ItemMenu({
               // The menu has to close before the field takes the focus.
               onSelect={() => window.setTimeout(() => setRenaming(true), 80)}
             >
-              <Pencil className="size-3.5 text-muted-foreground" />
+              <Pencil className="size-3.5 text-fg-muted" />
               {t("creative.workshop.menu.rename")}
             </ContextMenuItem>
           )}
           {move && (
             <ContextMenuSub>
               <ContextMenuSubTrigger className="gap-2 text-[13px]">
-                <FolderInput className="size-3.5 text-muted-foreground" />
+                <FolderInput className="size-3.5 text-fg-muted" />
                 {t("creative.notebooks.moveTo")}
               </ContextMenuSubTrigger>
-              <ContextMenuSubContent className="max-h-72 w-60 overflow-y-auto border-border bg-popover text-foreground">
+              <ContextMenuSubContent className="max-h-72 w-60 overflow-y-auto border-line bg-surface-overlay text-fg">
                 {move.targets.map((target) => {
                   const here =
                     target.segments !== null &&
@@ -326,7 +326,7 @@ export function ItemMenu({
                         {target.segments?.[target.segments.length - 1]}
                       </span>
                       {target.depth > 0 && (
-                        <span className="ml-auto truncate pl-2 text-[11px] text-muted-foreground">
+                        <span className="ml-auto truncate pl-2 text-[11px] text-fg-muted">
                           {target.segments?.slice(0, -1).join(" / ")}
                         </span>
                       )}
@@ -347,14 +347,14 @@ export function ItemMenu({
           {plot?.bind && (
             <>
               <PlotChoices
-                icon={<Anchor className="size-3.5 text-muted-foreground" />}
+                icon={<Anchor className="size-3.5 text-fg-muted" />}
                 label={t("creative.plot.menu.anchors")}
                 empty={t("creative.plot.menu.noAnchors")}
                 choices={plot.bind.anchors}
                 onToggle={(id, bound) => plot.bind?.onToggle("anchor", id, bound)}
               />
               <PlotChoices
-                icon={<GitBranch className="size-3.5 text-muted-foreground" />}
+                icon={<GitBranch className="size-3.5 text-fg-muted" />}
                 label={t("creative.plot.menu.arcs")}
                 empty={t("creative.plot.menu.noArcs")}
                 choices={plot.bind.arcs}
@@ -365,10 +365,10 @@ export function ItemMenu({
           {plot?.unbind && plot.unbind.pages.length > 0 && (
             <ContextMenuSub>
               <ContextMenuSubTrigger className="gap-2 text-[13px]">
-                <Link2Off className="size-3.5 text-muted-foreground" />
+                <Link2Off className="size-3.5 text-fg-muted" />
                 {t("creative.plot.menu.unbind")}
               </ContextMenuSubTrigger>
-              <ContextMenuSubContent className="max-h-72 w-60 overflow-y-auto border-border bg-popover text-foreground">
+              <ContextMenuSubContent className="max-h-72 w-60 overflow-y-auto border-line bg-surface-overlay text-fg">
                 {plot.unbind.pages.map((page) => (
                   <ContextMenuItem
                     key={page.id}
@@ -387,7 +387,7 @@ export function ItemMenu({
           {changeLevel && changeLevel.choices.length > 0 && (
             <ContextMenuSub>
               <ContextMenuSubTrigger className="gap-2 text-[13px]">
-                <Layers className="size-3.5 text-muted-foreground" />
+                <Layers className="size-3.5 text-fg-muted" />
                 {t("creative.workshop.changeLevel")}
               </ContextMenuSubTrigger>
               <ContextMenuSubContent className="w-52">
@@ -406,10 +406,10 @@ export function ItemMenu({
                 const active = statusOptionId === option.id
                 const dotClass =
                   option.group === "done"
-                    ? "bg-emerald-500"
+                    ? "bg-success"
                     : option.group === "inProgress"
-                      ? "bg-amber-500"
-                      : "border border-muted-foreground/60"
+                      ? "bg-warning"
+                      : "border border-fg-muted/60"
                 return (
                   <ContextMenuItem
                     key={option.id}
@@ -418,7 +418,7 @@ export function ItemMenu({
                   >
                     <span aria-hidden="true" className={cn("size-2 rounded-full", dotClass)} />
                     <span className="flex-1 truncate">{option.name}</span>
-                    {active && <Check className="size-3.5 text-primary" />}
+                    {active && <Check className="size-3.5 text-accent" />}
                   </ContextMenuItem>
                 )
               })}
@@ -428,7 +428,7 @@ export function ItemMenu({
             <>
               <ContextMenuSeparator />
               <ContextMenuItem
-                className="gap-2 text-[13px] text-destructive focus:text-destructive"
+                className="gap-2 text-[13px] text-danger focus:text-danger"
                 onSelect={remove}
               >
                 <Trash2 className="size-3.5" />
@@ -464,7 +464,7 @@ function PlotChoices({
         {icon}
         {label}
       </ContextMenuSubTrigger>
-      <ContextMenuSubContent className="max-h-72 w-60 overflow-y-auto border-border bg-popover text-foreground">
+      <ContextMenuSubContent className="max-h-72 w-60 overflow-y-auto border-line bg-surface-overlay text-fg">
         {choices.length === 0 && (
           <ContextMenuItem disabled className="text-[13px]">
             {empty}

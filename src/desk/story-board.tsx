@@ -119,7 +119,7 @@ export function StoryBoard({
   }
 
   if (columns.length === 0) {
-    return <p className="px-1 text-xs text-muted-foreground">{t("creative.workshop.noPages")}</p>
+    return <p className="px-1 text-xs text-fg-muted">{t("creative.workshop.noPages")}</p>
   }
 
   return (
@@ -137,15 +137,13 @@ export function StoryBoard({
               onDragLeave={() => setOver((current) => (current === marker ? null : current))}
               onDrop={(event) => drop(event, { column: column.id }, marker)}
               className={cn(
-                "flex w-56 shrink-0 flex-col gap-2 rounded-xl bg-muted/40 p-2",
-                over === marker && "ring-1 ring-primary",
+                "flex w-56 shrink-0 flex-col gap-2 rounded-xl bg-surface-sunken/40 p-2",
+                over === marker && "ring-1 ring-accent",
               )}
             >
               <div className="flex items-baseline justify-between gap-2 px-1">
                 <span className="truncate text-xs font-medium">{title}</span>
-                <span className="shrink-0 text-[11px] text-muted-foreground">
-                  {column.cards.length}
-                </span>
+                <span className="shrink-0 text-[11px] text-fg-muted">{column.cards.length}</span>
               </div>
               {column.cards.map((card) => {
                 const cardMarker = `card:${card.noteId}`
@@ -174,8 +172,8 @@ export function StoryBoard({
                       if (isEnterKey(event)) onOpenNote(card.noteId)
                     }}
                     className={cn(
-                      "flex cursor-pointer flex-col gap-1 rounded-lg border border-border/60 bg-background p-2 text-left outline-hidden hover:border-border focus-visible:ring-1 focus-visible:ring-ring",
-                      over === cardMarker && "border-t-2 border-t-primary",
+                      "flex cursor-pointer flex-col gap-1 rounded-lg border border-line/60 bg-surface p-2 text-left outline-hidden hover:border-line focus-visible:ring-1 focus-visible:ring-focus",
+                      over === cardMarker && "border-t-2 border-t-accent",
                     )}
                   >
                     <span className="flex min-w-0 items-center gap-1.5">
@@ -189,14 +187,12 @@ export function StoryBoard({
                       <span className="truncate text-xs font-medium">{card.title}</span>
                     </span>
                     {synopsis && (
-                      <span className="line-clamp-3 text-[11px] text-muted-foreground">
-                        {synopsis}
-                      </span>
+                      <span className="line-clamp-3 text-[11px] text-fg-muted">{synopsis}</span>
                     )}
                     {(hints.length > 0 || card.children.length > 0 || words > 0) && (
-                      <span className="flex flex-wrap items-center gap-1 text-[10px] text-muted-foreground">
+                      <span className="flex flex-wrap items-center gap-1 text-[10px] text-fg-muted">
                         {hints.map((hint) => (
-                          <span key={hint} className="rounded-full bg-accent px-1.5 py-px">
+                          <span key={hint} className="rounded-full bg-surface-hover px-1.5 py-px">
                             {hint}
                           </span>
                         ))}
@@ -218,7 +214,7 @@ export function StoryBoard({
         })}
       </div>
       {refusal && (
-        <p role="status" className="px-1 text-xs text-muted-foreground">
+        <p role="status" className="px-1 text-xs text-fg-muted">
           {refusal}
         </p>
       )}

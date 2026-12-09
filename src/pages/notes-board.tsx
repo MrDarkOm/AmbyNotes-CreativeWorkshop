@@ -85,7 +85,7 @@ export function NotesBoard({
       <div
         role="tablist"
         aria-label={t("creative.notesBoard.notebooks")}
-        className={cn("flex flex-wrap gap-0.5", !embedded && "border-b border-border")}
+        className={cn("flex flex-wrap gap-0.5", !embedded && "border-b border-line")}
       >
         {tabs.map((item) => {
           const active = item.key === tab?.key
@@ -97,27 +97,27 @@ export function NotesBoard({
               aria-selected={active}
               onClick={() => setSelected(item.key)}
               className={cn(
-                "inline-flex items-center gap-1.5 outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
+                "inline-flex items-center gap-1.5 outline-hidden focus-visible:ring-1 focus-visible:ring-focus",
                 embedded
                   ? "h-7 rounded-md px-2.5 text-[13px]"
                   : "-mb-px h-9 border-b-2 px-3 text-sm",
                 embedded
                   ? active
-                    ? "bg-accent font-semibold text-foreground"
-                    : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
+                    ? "bg-surface-hover font-semibold text-fg"
+                    : "text-fg-muted hover:bg-surface-hover/50 hover:text-fg"
                   : active
-                    ? "border-primary font-semibold text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground",
+                    ? "border-accent font-semibold text-fg"
+                    : "border-transparent text-fg-muted hover:text-fg",
               )}
             >
               {tabLabel(item)}
-              <span className="text-xs tabular-nums text-muted-foreground">{item.count}</span>
+              <span className="text-xs tabular-nums text-fg-muted">{item.count}</span>
             </button>
           )
         })}
       </div>
       {notes !== undefined && shown.length === 0 && (
-        <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-fg-muted">
           {t("creative.notesBoard.empty")}
         </p>
       )}
@@ -147,10 +147,10 @@ export function NotesBoard({
                 type="button"
                 onClick={() => onOpenNote(row.noteId)}
                 className={cn(
-                  "flex w-full flex-col items-start text-left outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
+                  "flex w-full flex-col items-start text-left outline-hidden focus-visible:ring-1 focus-visible:ring-focus",
                   embedded
-                    ? "gap-0.5 rounded-md px-1.5 py-1 hover:bg-accent"
-                    : "h-full min-h-20 gap-1.5 rounded-xl border border-border bg-card px-4 py-3 hover:border-primary/40 hover:bg-accent/30",
+                    ? "gap-0.5 rounded-md px-1.5 py-1 hover:bg-surface-hover"
+                    : "h-full min-h-20 gap-1.5 rounded-xl border border-line bg-surface-raised px-4 py-3 hover:border-accent/40 hover:bg-surface-hover/30",
                 )}
               >
                 <span
@@ -163,10 +163,7 @@ export function NotesBoard({
                 </span>
                 {meta && (
                   <span
-                    className={cn(
-                      "wrap-break-word text-xs text-muted-foreground",
-                      !embedded && "mt-auto",
-                    )}
+                    className={cn("wrap-break-word text-xs text-fg-muted", !embedded && "mt-auto")}
                   >
                     {meta}
                   </span>

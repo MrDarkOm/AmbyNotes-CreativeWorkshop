@@ -39,7 +39,7 @@ export function StoryTimeline({
     setOver(null)
   }
   return (
-    <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border p-4">
+    <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-line p-4">
       <div className="max-w-full overflow-x-auto pb-1">
         <ol className="flex min-w-max gap-4">
           {entries.map((entry, index) => {
@@ -69,23 +69,23 @@ export function StoryTimeline({
                 className={cn(
                   "flex w-52 shrink-0 flex-col gap-2.5 rounded-xl",
                   dragging === entry.storyId && "opacity-50",
-                  over === index && dragging !== entry.storyId && "ring-1 ring-primary",
+                  over === index && dragging !== entry.storyId && "ring-1 ring-accent",
                 )}
               >
                 <div aria-hidden="true" className="flex items-center gap-2">
                   <span
                     className={cn(
                       "size-3 shrink-0 rounded-full",
-                      entry.finished ? "bg-teal-500" : "bg-primary",
+                      entry.finished ? "bg-success" : "bg-accent",
                     )}
                   />
-                  <span className="h-0.5 flex-1 bg-border" />
+                  <span className="h-0.5 flex-1 bg-line" />
                 </div>
                 <StoryNoteMenu noteId={entry.cardNoteId} title={entry.name} onOpenNote={onOpenNote}>
                   <button
                     type="button"
                     onClick={() => onOpen(entry.storyId)}
-                    className="flex flex-col gap-2 rounded-xl border border-border bg-card px-3.5 py-3 text-left outline-hidden hover:border-primary/40 focus-visible:ring-1 focus-visible:ring-ring"
+                    className="flex flex-col gap-2 rounded-xl border border-line bg-surface-raised px-3.5 py-3 text-left outline-hidden hover:border-accent/40 focus-visible:ring-1 focus-visible:ring-focus"
                   >
                     <span className="wrap-break-word text-sm font-semibold leading-snug">
                       {entry.name}
@@ -96,17 +96,17 @@ export function StoryTimeline({
                       aria-valuemax={100}
                       aria-valuenow={progress}
                       aria-label={t("creative.storyCard.progress")}
-                      className="block h-1 w-full overflow-hidden rounded-full bg-accent"
+                      className="block h-1 w-full overflow-hidden rounded-full bg-surface-hover"
                     >
                       <span
                         className={cn(
                           "block h-full rounded-full",
-                          entry.finished ? "bg-teal-500" : "bg-primary",
+                          entry.finished ? "bg-success" : "bg-accent",
                         )}
                         style={{ width: `${Math.max(progress, 2)}%` }}
                       />
                     </span>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs text-fg-muted">
                       {[
                         entry.finished
                           ? t("creative.storyCard.finished")
@@ -129,7 +129,7 @@ export function StoryTimeline({
                       aria-label={t("creative.timeline.earlier", { name: entry.name })}
                       title={t("creative.timeline.earlier", { name: entry.name })}
                       onClick={() => onMove(entry.storyId, index - 1)}
-                      className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-30"
+                      className="flex size-7 items-center justify-center rounded-md text-fg-muted outline-hidden hover:bg-surface-hover hover:text-fg focus-visible:ring-1 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-30"
                     >
                       <ChevronLeft className="size-4" />
                     </button>
@@ -139,7 +139,7 @@ export function StoryTimeline({
                       aria-label={t("creative.timeline.later", { name: entry.name })}
                       title={t("creative.timeline.later", { name: entry.name })}
                       onClick={() => onMove(entry.storyId, index + 1)}
-                      className="flex size-7 items-center justify-center rounded-md text-muted-foreground outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-30"
+                      className="flex size-7 items-center justify-center rounded-md text-fg-muted outline-hidden hover:bg-surface-hover hover:text-fg focus-visible:ring-1 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-30"
                     >
                       <ChevronRight className="size-4" />
                     </button>
@@ -151,12 +151,12 @@ export function StoryTimeline({
           {onNewStory && (
             <li className="flex w-32 shrink-0 flex-col gap-2.5">
               <div aria-hidden="true" className="flex h-3 items-center">
-                <span className="flex-1 border-t-2 border-dashed border-border" />
+                <span className="flex-1 border-t-2 border-dashed border-line" />
               </div>
               <button
                 type="button"
                 onClick={onNewStory}
-                className="flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border text-xs text-muted-foreground outline-hidden hover:border-primary/40 hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+                className="flex min-h-[4.5rem] flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line text-xs text-fg-muted outline-hidden hover:border-accent/40 hover:text-fg focus-visible:ring-1 focus-visible:ring-focus"
               >
                 <Plus className="size-4" />
                 {t("creative.timeline.newStory")}
@@ -166,7 +166,7 @@ export function StoryTimeline({
         </ol>
       </div>
       {error && <NoticeLine role="alert" text={error} className="wrap-break-word" />}
-      {onMove && <p className="text-xs text-muted-foreground">{t("creative.timeline.hint")}</p>}
+      {onMove && <p className="text-xs text-fg-muted">{t("creative.timeline.hint")}</p>}
     </div>
   )
 }

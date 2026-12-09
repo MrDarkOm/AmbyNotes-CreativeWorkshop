@@ -71,10 +71,10 @@ export function WorkshopInitScreen({
       data-testid="workshop-init"
       className="flex min-w-0 flex-1 flex-col items-center justify-center gap-3 px-4 text-center"
     >
-      <Feather className="size-7 text-muted-foreground" aria-hidden="true" />
+      <Feather className="size-7 text-fg-muted" aria-hidden="true" />
       <p className="text-xs font-medium">{t("creative.init.title")}</p>
-      <p className="wrap-break-word text-[11px] text-muted-foreground">{t("creative.init.hint")}</p>
-      <p className="max-w-full break-all rounded-md border border-border bg-card px-2 py-1 font-mono text-[11px]">
+      <p className="wrap-break-word text-[11px] text-fg-muted">{t("creative.init.hint")}</p>
+      <p className="max-w-full break-all rounded-md border border-line bg-surface-raised px-2 py-1 font-mono text-[11px]">
         {t("creative.init.folder", { path })}
       </p>
       <Button
@@ -87,15 +87,13 @@ export function WorkshopInitScreen({
       </Button>
       {error && <NoticeLine role="alert" text={error} className="wrap-break-word" />}
       {others.length > 0 && (
-        <p className="wrap-break-word text-[11px] text-muted-foreground">
+        <p className="wrap-break-word text-[11px] text-fg-muted">
           {t("creative.init.others", {
             paths: others.map((workshop) => workshop.path || "/").join(", "),
           })}
         </p>
       )}
-      <p className="wrap-break-word text-[11px] text-muted-foreground">
-        {t("creative.init.settingsHint")}
-      </p>
+      <p className="wrap-break-word text-[11px] text-fg-muted">{t("creative.init.settingsHint")}</p>
       {onOpenSettings && (
         <Button variant="ghost" size="sm" className="gap-1.5" onClick={onOpenSettings}>
           <Settings className="size-3.5" />

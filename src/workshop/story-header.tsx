@@ -166,14 +166,14 @@ export function StoryHeader({
         title={t("creative.workshop.resume", { name: resume.title })}
         aria-label={t("creative.workshop.resume", { name: resume.title })}
         className={cn(
-          "amby-tree-row flex w-full min-w-0 items-center gap-1.5 rounded py-1 pr-1 text-left text-[13px] hover:bg-accent focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
+          "amby-tree-row flex w-full min-w-0 items-center gap-1.5 rounded py-1 pr-1 text-left text-[13px] hover:bg-surface-hover focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-focus",
           resume.active && "invisible",
         )}
       >
-        <Play aria-hidden="true" className="size-4 shrink-0 text-primary" />
+        <Play aria-hidden="true" className="size-4 shrink-0 text-accent" />
         <span className="min-w-0 flex-1 truncate">{resume.title}</span>
         {resume.when && (
-          <span className="shrink-0 whitespace-nowrap text-[11px] text-muted-foreground">
+          <span className="shrink-0 whitespace-nowrap text-[11px] text-fg-muted">
             {resume.when}
           </span>
         )}

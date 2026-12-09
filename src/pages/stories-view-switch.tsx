@@ -19,7 +19,7 @@ export function StoriesViewSwitch({ view, onChange }: StoriesViewSwitchProps) {
     <div
       role="group"
       aria-label={t("creative.storiesView.label")}
-      className="flex gap-1 rounded-lg bg-accent/60 p-0.5"
+      className="flex gap-1 rounded-lg bg-surface-hover/60 p-0.5"
     >
       {options.map(({ id, Icon, label }) => (
         <button
@@ -28,10 +28,10 @@ export function StoriesViewSwitch({ view, onChange }: StoriesViewSwitchProps) {
           aria-pressed={view === id}
           onClick={() => onChange(id)}
           className={cn(
-            "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
+            "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs outline-hidden focus-visible:ring-1 focus-visible:ring-focus",
             view === id
-              ? "bg-background font-semibold text-foreground shadow-xs"
-              : "text-muted-foreground hover:text-foreground",
+              ? "bg-surface font-semibold text-fg shadow-xs"
+              : "text-fg-muted hover:text-fg",
           )}
         >
           <Icon className="size-3.5" />

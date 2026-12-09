@@ -57,7 +57,7 @@ export function QuickCreate({
         className={
           card
             ? "amby-creative-gallery-card amby-creative-gallery-create-card flex h-full w-full items-center justify-center gap-2 text-sm"
-            : "flex w-fit items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+            : "flex w-fit items-center gap-1.5 rounded-md px-2 py-1 text-xs text-fg-muted hover:bg-surface-hover hover:text-fg"
         }
       >
         <Plus aria-hidden="true" className={cn("shrink-0", card ? "size-4" : "size-3.5")} />

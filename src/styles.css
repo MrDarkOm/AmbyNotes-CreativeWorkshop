@@ -9,28 +9,28 @@
 
 .amby-creative-gallery-card {
   padding: 0.75rem;
-  border: 1px solid hsl(var(--border));
+  border: 1px solid var(--color-line);
   border-radius: 0.75rem;
-  background-color: hsl(var(--card));
+  background-color: var(--color-surface-raised);
 }
 
 button.amby-creative-gallery-card:hover {
-  border-color: hsl(var(--primary) / 0.4);
-  background-color: hsl(var(--accent) / 0.3);
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  background-color: color-mix(in srgb, var(--color-surface-hover) 30%, transparent);
 }
 
 button.amby-creative-gallery-card:focus-visible {
-  outline: 1px solid hsl(var(--ring));
+  outline: 1px solid var(--color-focus);
 }
 
 .amby-creative-gallery-create-card {
   border-style: dashed;
   background-color: transparent;
-  color: hsl(var(--muted-foreground));
+  color: var(--color-fg-muted);
 }
 
 button.amby-creative-gallery-create-card:hover {
-  color: hsl(var(--foreground));
+  color: var(--color-fg);
 }
 
 .amby-desk-packed {
@@ -42,7 +42,7 @@ button.amby-creative-gallery-create-card:hover {
 .ProseMirror .amby-entity-name {
   text-decoration-line: underline;
   text-decoration-style: dotted;
-  text-decoration-color: hsl(var(--muted-foreground) / 0.6);
+  text-decoration-color: color-mix(in srgb, var(--color-fg-muted) 60%, transparent);
   text-underline-offset: 0.2em;
 }
 

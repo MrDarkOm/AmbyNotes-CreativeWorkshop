@@ -25,7 +25,7 @@ export function LinkAction({
       disabled={pending}
       onClick={onClick}
       style={{ paddingLeft: treeIndent(indent) }}
-      className="amby-tree-row flex w-full items-center gap-1.5 rounded py-1 pr-3 text-left text-[12px] text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-60"
+      className="amby-tree-row flex w-full items-center gap-1.5 rounded py-1 pr-3 text-left text-[12px] text-fg-muted hover:bg-surface-hover hover:text-fg focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-focus disabled:opacity-60"
     >
       <Link2 aria-hidden="true" className="size-3.5 shrink-0" />
       <span className="min-w-0 truncate">{label}</span>

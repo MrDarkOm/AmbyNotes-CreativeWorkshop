@@ -62,7 +62,7 @@ export function CreativeSettings() {
   }
 
   return (
-    <div className="divide-y divide-border rounded-lg border border-border">
+    <div className="divide-y divide-line rounded-lg border border-line">
       <Row label={t("creative.settings.placement")} hint={t("creative.settings.placementHint")}>
         <AmbySelect
           aria-label={t("creative.settings.placement")}
@@ -82,7 +82,7 @@ export function CreativeSettings() {
         <div className="flex max-w-80 flex-col items-end gap-1.5">
           <div className="flex max-w-full items-center gap-1.5">
             <span
-              className="min-w-0 truncate rounded-md border border-border bg-card px-2 py-1 font-mono text-[12px]"
+              className="min-w-0 truncate rounded-md border border-line bg-surface-raised px-2 py-1 font-mono text-[12px]"
               title={shown}
               data-testid="workshop-folder"
             >
@@ -106,7 +106,7 @@ export function CreativeSettings() {
           {error && (
             <p
               role="alert"
-              className="max-w-full wrap-break-word text-right text-[11px] text-destructive"
+              className="max-w-full wrap-break-word text-right text-[11px] text-danger"
             >
               {error}
             </p>

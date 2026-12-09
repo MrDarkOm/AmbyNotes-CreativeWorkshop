@@ -982,16 +982,16 @@ export function WorkshopPane({
             </div>
           </ContextMenuTrigger>
           <ContextMenuContent
-            className="w-64 border-border bg-popover text-foreground"
+            className="w-64 border-line bg-surface-overlay text-fg"
             onCloseAutoFocus={(event) => event.preventDefault()}
           >
-            <ContextMenuLabel className="text-[11px] text-muted-foreground">
+            <ContextMenuLabel className="text-[11px] text-fg-muted">
               {t("creative.workshop.menu.create")}
             </ContextMenuLabel>
             {createGroups.map(({ group, options }, index) => (
               <React.Fragment key={group}>
                 {index > 0 && <ContextMenuSeparator />}
-                <ContextMenuLabel className="text-[11px] text-muted-foreground">
+                <ContextMenuLabel className="text-[11px] text-fg-muted">
                   {t(`creative.chooser.groups.${group}`)}
                 </ContextMenuLabel>
                 {options.map(({ value, icon: Icon, title }) => (
@@ -1000,7 +1000,7 @@ export function WorkshopPane({
                     className="gap-2 text-[13px]"
                     onSelect={() => onCreate(value)}
                   >
-                    <Icon className="size-3.5 text-muted-foreground" />
+                    <Icon className="size-3.5 text-fg-muted" />
                     <span className="truncate">{title}</span>
                   </ContextMenuItem>
                 ))}

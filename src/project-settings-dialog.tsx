@@ -353,21 +353,19 @@ export function ProjectSettingsDialog({
   const tabButtonClass = (active: boolean) =>
     cn(
       "rounded-md px-3 py-1.5 text-xs font-medium",
-      active
-        ? "bg-accent text-foreground"
-        : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
+      active ? "bg-surface-hover text-fg" : "text-fg-muted hover:bg-surface-hover/50 hover:text-fg",
     )
 
   if (!resolvedWorkshop) return null
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && !pending && onClose()}>
-      <DialogContent className="w-[calc(100vw-2rem)] max-w-lg border-border bg-background text-foreground">
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-lg border-line bg-surface text-fg">
         <DialogHeader>
           <DialogTitle>{t("creative.projectSettings.title")}</DialogTitle>
         </DialogHeader>
 
-        <div className="flex items-center gap-1 border-b border-border pb-2" role="tablist">
+        <div className="flex items-center gap-1 border-b border-line pb-2" role="tablist">
           <button
             type="button"
             role="tab"
@@ -419,7 +417,7 @@ export function ProjectSettingsDialog({
                   label={t("creative.projectSettings.changeIcon")}
                   onChange={(next) => setIcon(next)}
                   disabled={pending}
-                  className="size-9 border border-border bg-card"
+                  className="size-9 border border-line bg-surface-raised"
                   iconClassName="size-5"
                 />
               </div>
@@ -449,13 +447,13 @@ export function ProjectSettingsDialog({
                   setError(null)
                 }}
               />
-              <span className="text-[11px] font-normal text-muted-foreground">
+              <span className="text-[11px] font-normal text-fg-muted">
                 {t("creative.projectSettings.tagsHint")}
               </span>
             </label>
 
             {error && (
-              <p role="alert" className="text-xs text-destructive">
+              <p role="alert" className="text-xs text-danger">
                 {error}
               </p>
             )}
@@ -475,9 +473,7 @@ export function ProjectSettingsDialog({
 
         {tab === "sections" && (
           <div className="flex flex-col gap-3">
-            <p className="text-xs text-muted-foreground">
-              {t("creative.projectSettings.sectionsHint")}
-            </p>
+            <p className="text-xs text-fg-muted">{t("creative.projectSettings.sectionsHint")}</p>
 
             <div className="flex max-h-72 flex-col gap-2 overflow-y-auto pr-1">
               {sections.map((section, index) => {
@@ -490,10 +486,10 @@ export function ProjectSettingsDialog({
                 return (
                   <div
                     key={section.id}
-                    className="flex flex-col gap-2 rounded-lg border border-border bg-card/50 p-2"
+                    className="flex flex-col gap-2 rounded-lg border border-line bg-surface-raised/50 p-2"
                   >
                     <div className="flex items-center gap-1.5">
-                      <Icon className="size-4 shrink-0 text-muted-foreground" />
+                      <Icon className="size-4 shrink-0 text-fg-muted" />
                       <Input
                         aria-label={currentName}
                         value={draftName}
@@ -544,7 +540,7 @@ export function ProjectSettingsDialog({
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="size-7 shrink-0 text-muted-foreground hover:text-destructive"
+                        className="size-7 shrink-0 text-fg-muted hover:text-danger"
                         aria-label={t("creative.projectSettings.unlinkSection")}
                         title={
                           isTextSection
@@ -559,8 +555,8 @@ export function ProjectSettingsDialog({
                     </div>
 
                     {isConfirming && (
-                      <div className="flex items-center justify-between gap-2 rounded-md bg-accent/60 px-2.5 py-1.5 text-xs">
-                        <span className="text-muted-foreground">
+                      <div className="flex items-center justify-between gap-2 rounded-md bg-surface-hover/60 px-2.5 py-1.5 text-xs">
+                        <span className="text-fg-muted">
                           {t("creative.projectSettings.unlinkConfirm", { name: currentName })}
                         </span>
                         <div className="flex shrink-0 items-center gap-1.5">
@@ -611,7 +607,7 @@ export function ProjectSettingsDialog({
             )}
 
             {error && (
-              <p role="alert" className="text-xs text-destructive">
+              <p role="alert" className="text-xs text-danger">
                 {error}
               </p>
             )}
@@ -627,7 +623,7 @@ export function ProjectSettingsDialog({
         {tab === "levels" && hasLevelsTab && resolvedStory?.text && (
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-2.5">
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-fg-muted">
                 {t("creative.projectSettings.levelsHint", { max: MAX_TEXT_LEVELS })}
               </p>
 
@@ -636,7 +632,7 @@ export function ProjectSettingsDialog({
                   <div key={level.key} className="flex items-center gap-1.5">
                     <IconPickerButton
                       value={level.icon ?? undefined}
-                      fallback={<FileText className="size-4 text-muted-foreground" />}
+                      fallback={<FileText className="size-4 text-fg-muted" />}
                       label={t("creative.projectSettings.levelIcon", { number: index + 1 })}
                       onChange={(next) =>
                         setLevels((prev) =>
@@ -646,7 +642,7 @@ export function ProjectSettingsDialog({
                         )
                       }
                       disabled={pending}
-                      className="size-8 border border-border bg-card"
+                      className="size-8 border border-line bg-surface-raised"
                       iconClassName="size-4"
                     />
                     <Input
@@ -696,7 +692,7 @@ export function ProjectSettingsDialog({
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="size-7 shrink-0 text-muted-foreground hover:text-destructive"
+                        className="size-7 shrink-0 text-fg-muted hover:text-danger"
                         aria-label={t("creative.createProject.textSchema.removeLevel", {
                           number: index + 1,
                         })}
@@ -711,7 +707,7 @@ export function ProjectSettingsDialog({
               </div>
 
               {levelProblem && (
-                <p className="text-xs text-destructive">
+                <p className="text-xs text-danger">
                   {t(`creative.createProject.textSchema.problem.${levelProblem}`, {
                     max: MAX_TEXT_LEVELS,
                   })}
@@ -759,15 +755,15 @@ export function ProjectSettingsDialog({
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 border-t border-border pt-3">
+            <div className="flex flex-col gap-2 border-t border-line pt-3">
               <h3 className="text-xs font-semibold">{t("creative.projectSettings.statusTitle")}</h3>
               {resolvedStory.text.properties.status ? (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-fg-muted">
                   {t("creative.projectSettings.statusConfigured")}
                 </p>
               ) : (
                 <div className="flex flex-col items-start gap-2">
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-fg-muted">
                     {t("creative.projectSettings.statusNotConfigured")}
                   </p>
                   <Button
@@ -786,7 +782,7 @@ export function ProjectSettingsDialog({
             </div>
 
             {error && (
-              <p role="alert" className="text-xs text-destructive">
+              <p role="alert" className="text-xs text-danger">
                 {error}
               </p>
             )}

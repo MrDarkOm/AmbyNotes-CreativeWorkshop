@@ -29,7 +29,7 @@ export function SearchResults({
       {status === "error" && (
         <p
           role="alert"
-          className="py-1 pr-2 text-[12px] text-destructive"
+          className="py-1 pr-2 text-[12px] text-danger"
           style={{ paddingLeft: treeIndent(0) }}
         >
           {t("creative.workshop.loadFailed")}
@@ -37,17 +37,14 @@ export function SearchResults({
         </p>
       )}
       {status !== "error" && status !== "loading" && groups.length === 0 && (
-        <p
-          className="py-1 pr-2 text-[12px] text-muted-foreground"
-          style={{ paddingLeft: treeIndent(0) }}
-        >
+        <p className="py-1 pr-2 text-[12px] text-fg-muted" style={{ paddingLeft: treeIndent(0) }}>
           {t("creative.workshop.nothingFound")}
         </p>
       )}
       {groups.map((group) => (
         <section key={group.key}>
           <h3
-            className="flex items-center gap-1.5 py-1 pr-2 text-[12px] font-medium text-muted-foreground"
+            className="flex items-center gap-1.5 py-1 pr-2 text-[12px] font-medium text-fg-muted"
             style={{ paddingLeft: treeIndent(0) }}
           >
             <span className="truncate">{group.label}</span>
@@ -66,11 +63,11 @@ export function SearchResults({
                   type="button"
                   onClick={() => (item.story ? onOpenStory(item.story.id) : onOpen(item.noteId))}
                   style={{ paddingLeft: treeIndent(1) }}
-                  className="amby-tree-row group flex w-full items-center gap-1.5 rounded py-1 pr-2 text-left text-[13px] hover:bg-accent focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
+                  className="amby-tree-row group flex w-full items-center gap-1.5 rounded py-1 pr-2 text-left text-[13px] hover:bg-surface-hover focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-focus"
                 >
-                  <Icon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+                  <Icon aria-hidden="true" className="size-4 shrink-0 text-fg-muted" />
                   <span className="min-w-0 flex-1 truncate">{item.title}</span>
-                  <span className="max-w-24 shrink-0 truncate text-[11px] text-muted-foreground">
+                  <span className="max-w-24 shrink-0 truncate text-[11px] text-fg-muted">
                     {projectName(item.workshopId) || t("creative.workshop.shared")}
                   </span>
                 </button>

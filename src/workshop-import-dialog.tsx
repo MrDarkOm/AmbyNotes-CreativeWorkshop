@@ -160,7 +160,7 @@ export function WorkshopImportDialog({
             />
           ) : preview ? (
             <>
-              <p className="wrap-break-word text-xs text-muted-foreground">
+              <p className="wrap-break-word text-xs text-fg-muted">
                 {t("creative.import.writePath", { path: preview.writePath })}
               </p>
               {preview.sources.map((source, index) => {
@@ -182,7 +182,7 @@ export function WorkshopImportDialog({
                       })}
                     </legend>
                     {source.candidates.length === 0 && (
-                      <p className="text-xs text-muted-foreground">{t("creative.import.empty")}</p>
+                      <p className="text-xs text-fg-muted">{t("creative.import.empty")}</p>
                     )}
                     {source.candidates.some((note) => note.noteId && !note.alreadyLinked) && (
                       <div className="flex flex-wrap gap-1">
@@ -217,7 +217,7 @@ export function WorkshopImportDialog({
                       <label key={note.path} className="flex items-start gap-2 text-sm">
                         <input
                           type="checkbox"
-                          className="mt-1 accent-primary"
+                          className="mt-1 accent-accent"
                           disabled={!note.noteId || note.alreadyLinked}
                           checked={Boolean(note.noteId && chosen.noteIds.includes(note.noteId))}
                           onChange={(event) => {
@@ -234,9 +234,9 @@ export function WorkshopImportDialog({
                         />
                         <span className="min-w-0 wrap-break-word">
                           {note.title}
-                          <span className="block text-xs text-muted-foreground">{note.path}</span>
+                          <span className="block text-xs text-fg-muted">{note.path}</span>
                           {(!note.noteId || note.alreadyLinked) && (
-                            <span className="block text-xs text-muted-foreground">
+                            <span className="block text-xs text-fg-muted">
                               {t(
                                 note.alreadyLinked
                                   ? "creative.import.alreadyLinked"

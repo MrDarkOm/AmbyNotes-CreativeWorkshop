@@ -62,7 +62,7 @@ export function FoundByName({
 
   return (
     <>
-      <span className="px-2 pt-1 text-[11px] text-muted-foreground">
+      <span className="px-2 pt-1 text-[11px] text-fg-muted">
         {t("creative.dossier.foundByName")}
       </span>
       {mentions.map((mention) => (
@@ -70,15 +70,13 @@ export function FoundByName({
           <div className="group flex min-w-0 items-center gap-1">
             <button
               type="button"
-              className="flex min-w-0 flex-1 items-baseline gap-1.5 rounded-md px-2 py-1 text-left text-xs hover:bg-accent/50"
+              className="flex min-w-0 flex-1 items-baseline gap-1.5 rounded-md px-2 py-1 text-left text-xs hover:bg-surface-hover/50"
               title={`${mention.storyName} · …${mention.snippet}…`}
               onClick={() => onOpenNote?.(mention.noteId)}
             >
               <span className="truncate">{mention.title}</span>
               {showStory && (
-                <span className="shrink-0 text-[11px] text-muted-foreground">
-                  {mention.storyName}
-                </span>
+                <span className="shrink-0 text-[11px] text-fg-muted">{mention.storyName}</span>
               )}
             </button>
             {canBind && (
@@ -91,7 +89,7 @@ export function FoundByName({
                     : "creative.dossier.bindCharacterHint",
                 )}
                 disabled={busy !== null}
-                className="flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[11px] text-muted-foreground hover:bg-accent/50 hover:text-foreground disabled:opacity-50"
+                className="flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[11px] text-fg-muted hover:bg-surface-hover/50 hover:text-fg disabled:opacity-50"
                 onClick={() => void bind(mention.noteId)}
               >
                 <Link2 aria-hidden="true" className="size-3" />

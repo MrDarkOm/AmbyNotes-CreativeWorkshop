@@ -48,11 +48,11 @@ export function ProgressWidget({
             aria-valuemax={100}
             aria-valuenow={percent(groups.done)}
             aria-label={t("creative.storyCard.progress")}
-            className="flex h-2 w-full overflow-hidden rounded-full bg-accent"
+            className="flex h-2 w-full overflow-hidden rounded-full bg-surface-hover"
           >
-            <span className="h-full bg-teal-500" style={{ width: `${percent(groups.done)}%` }} />
+            <span className="h-full bg-success" style={{ width: `${percent(groups.done)}%` }} />
             <span
-              className="h-full bg-primary/40"
+              className="h-full bg-accent/40"
               style={{ width: `${percent(groups.inProgress)}%` }}
             />
           </div>
@@ -60,16 +60,16 @@ export function ProgressWidget({
       ) : (
         <p className="text-2xl font-bold">{t("creative.page.desk.pagesOf", { count: pages })}</p>
       )}
-      <p className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
+      <p className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-fg-muted">
         {groups && (
           <span>
             {t("creative.desk.inProgress")}:{" "}
-            <b className="font-semibold text-foreground">{groups.inProgress}</b>
+            <b className="font-semibold text-fg">{groups.inProgress}</b>
           </span>
         )}
         <span>
           {t("creative.page.desk.words")}:{" "}
-          <b className="font-semibold text-foreground">{words.toLocaleString()}</b>
+          <b className="font-semibold text-fg">{words.toLocaleString()}</b>
         </span>
       </p>
       {goal}
@@ -89,7 +89,7 @@ export function ProgressWidget({
         </Button>
       )}
       {compile.status === "done" && (
-        <p role="status" className="wrap-break-word text-xs text-muted-foreground">
+        <p role="status" className="wrap-break-word text-xs text-fg-muted">
           {t("creative.page.desk.compiled", { pages: compile.pages, path: compile.path })}
         </p>
       )}

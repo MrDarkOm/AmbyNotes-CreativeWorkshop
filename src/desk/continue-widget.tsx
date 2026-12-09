@@ -16,7 +16,7 @@ export function ContinueWidget({ page, levelName, loading, onOpen }: ContinueWid
   const { t } = useCreativeT()
   if (!page) {
     return (
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-fg-muted">
         {loading ? "" : t("creative.page.desk.continueEmpty")}
       </p>
     )
@@ -25,7 +25,7 @@ export function ContinueWidget({ page, levelName, loading, onOpen }: ContinueWid
     <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
       <div className="min-w-0 flex-1 basis-48">
         <p className="wrap-break-word text-xl font-semibold leading-snug">{page.title}</p>
-        <p className="mt-0.5 wrap-break-word text-[13px] text-muted-foreground">
+        <p className="mt-0.5 wrap-break-word text-[13px] text-fg-muted">
           {[
             levelName,
             page.modified !== null

@@ -59,7 +59,7 @@ export function PortraitDot({ relativePath, resolver, initials, className }: Por
       ref={ref}
       aria-hidden="true"
       className={cn(
-        "flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted font-medium uppercase text-muted-foreground",
+        "flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-sunken font-medium uppercase text-fg-muted",
         className ?? "size-5 text-[9px]",
       )}
     >

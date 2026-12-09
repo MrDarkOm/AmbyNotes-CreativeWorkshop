@@ -73,12 +73,12 @@ export function InlineCreateRow({
   return (
     <div className="py-0.5 pr-1" style={{ paddingLeft: treeIndent(depth + 1) - 6 }}>
       {label && (
-        <div id={labelId} className="pb-0.5 text-xs text-muted-foreground">
+        <div id={labelId} className="pb-0.5 text-xs text-fg-muted">
           {label}
         </div>
       )}
-      <div className="flex items-center gap-1.5 rounded-md border border-primary/50 bg-background px-1.5">
-        <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground">
+      <div className="flex items-center gap-1.5 rounded-md border border-accent/50 bg-surface px-1.5">
+        <span className="flex size-4 shrink-0 items-center justify-center text-fg-muted">
           {icon}
         </span>
         <input
@@ -117,7 +117,7 @@ export function InlineCreateRow({
             }
             event.stopPropagation()
           }}
-          className="min-w-0 flex-1 bg-transparent py-1 text-[13px] outline-hidden placeholder:text-muted-foreground"
+          className="min-w-0 flex-1 bg-transparent py-1 text-[13px] outline-hidden placeholder:text-fg-muted"
         />
       </div>
       {error && (

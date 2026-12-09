@@ -37,7 +37,7 @@ function OpenButton({ open }: { open: NonNullable<ScopeSegment["open"]> }) {
       title={open.label}
       aria-label={open.label}
       onClick={open.onOpen}
-      className="flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground opacity-0 outline-hidden hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-ring group-hover:opacity-100"
+      className="flex size-6 shrink-0 items-center justify-center rounded text-fg-muted opacity-0 outline-hidden hover:bg-surface-hover hover:text-fg focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-focus group-hover:opacity-100"
     >
       <ArrowRight className="size-3.5" />
     </button>
@@ -47,7 +47,7 @@ function OpenButton({ open }: { open: NonNullable<ScopeSegment["open"]> }) {
 function Segment({ segment, story = false }: { segment: ScopeSegment; story?: boolean }) {
   return (
     <div
-      className="amby-tree-row group flex min-w-0 items-center rounded pr-1 text-[13px] hover:bg-accent"
+      className="amby-tree-row group flex min-w-0 items-center rounded pr-1 text-[13px] hover:bg-surface-hover"
       style={{ paddingLeft: treeIndent(0) }}
     >
       <AmbySelect
@@ -62,14 +62,14 @@ function Segment({ segment, story = false }: { segment: ScopeSegment; story?: bo
         className="h-auto min-w-0 flex-1 justify-start rounded px-0 py-1 text-[13px] hover:bg-transparent"
         renderValue={() => (
           <>
-            <span className="mr-1.5 flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4">
+            <span className="mr-1.5 flex size-4 shrink-0 items-center justify-center text-fg-muted [&_svg]:size-4">
               {segment.icon}
             </span>
             <span className={story ? "min-w-0 truncate font-medium" : "min-w-0 truncate"}>
               {segment.name}
             </span>
             {segment.meta ? (
-              <span className="ml-1.5 min-w-0 truncate text-[11px] font-normal text-muted-foreground">
+              <span className="ml-1.5 min-w-0 truncate text-[11px] font-normal text-fg-muted">
                 {segment.meta}
               </span>
             ) : null}
@@ -92,7 +92,7 @@ export function ScopeBar({ universe, story, prompt, footer }: ScopeBarProps) {
         <button
           type="button"
           onClick={prompt.onClick}
-          className="amby-tree-row flex w-full min-w-0 items-center gap-1.5 rounded py-1 pr-1 text-left text-[13px] text-muted-foreground outline-hidden hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring"
+          className="amby-tree-row flex w-full min-w-0 items-center gap-1.5 rounded py-1 pr-1 text-left text-[13px] text-fg-muted outline-hidden hover:bg-surface-hover focus-visible:ring-1 focus-visible:ring-focus"
           style={{ paddingLeft: treeIndent(0) }}
         >
           <Plus className="size-4 shrink-0" />

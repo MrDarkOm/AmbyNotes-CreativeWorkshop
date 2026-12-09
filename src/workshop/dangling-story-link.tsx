@@ -83,7 +83,7 @@ function DanglingStoryAction({
 
   if (completed) return null
   return (
-    <div className="flex flex-col gap-1 px-2 text-xs text-muted-foreground">
+    <div className="flex flex-col gap-1 px-2 text-xs text-fg-muted">
       <div className="flex flex-wrap items-center gap-2">
         <span>{t("creative.danglingStory.deleted")}</span>
         {!locked && generation !== null && (
@@ -91,7 +91,7 @@ function DanglingStoryAction({
             type="button"
             disabled={pending}
             onClick={() => void remove()}
-            className="rounded underline hover:text-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
+            className="rounded underline hover:text-fg focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-focus"
           >
             {t("creative.danglingStory.remove")}
           </button>

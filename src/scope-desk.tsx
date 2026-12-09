@@ -67,7 +67,7 @@ interface ScopeDeskProps {
 }
 
 const ROW =
-  "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] hover:bg-accent"
+  "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] hover:bg-surface-hover"
 
 /**
  * The overview of a universe or of the standalone stories: the stories that belong here (cards,
@@ -209,7 +209,7 @@ export function ScopeDesk({
             <h2 className="text-lg font-semibold">{t("creative.page.stories")}</h2>
             {switcher}
           </div>
-          {ordered.length === 0 && <p className="text-sm text-muted-foreground">{emptyText}</p>}
+          {ordered.length === 0 && <p className="text-sm text-fg-muted">{emptyText}</p>}
           <StoryTimeline
             entries={ordered}
             onOpen={onOpenStory}
@@ -245,11 +245,11 @@ export function ScopeDesk({
       {isUniverse && anchorsSection && (
         <section
           aria-label={t("creative.plot.events.group")}
-          className="rounded-2xl border border-border bg-card p-5"
+          className="rounded-2xl border border-line bg-surface-raised p-5"
         >
           <h2 className="mb-2 text-sm font-semibold">{t("creative.plot.events.group")}</h2>
           {data.events.length === 0 ? (
-            <p className="mb-1 text-xs text-muted-foreground">
+            <p className="mb-1 text-xs text-fg-muted">
               {loading ? "" : t("creative.plot.events.empty")}
             </p>
           ) : (
@@ -257,7 +257,7 @@ export function ScopeDesk({
               {data.events.map((event) => (
                 <li key={event.noteId} className="min-w-0">
                   <button type="button" onClick={() => onOpenNote(event.noteId)} className={ROW}>
-                    <Anchor className="size-4 shrink-0 text-muted-foreground" />
+                    <Anchor className="size-4 shrink-0 text-fg-muted" />
                     <span className="min-w-0 wrap-break-word">{event.title}</span>
                   </button>
                 </li>
@@ -281,7 +281,7 @@ export function ScopeDesk({
           <div
             role="tablist"
             aria-label={t("creative.scope.worldTabs")}
-            className="flex flex-wrap gap-0.5 border-b border-border"
+            className="flex flex-wrap gap-0.5 border-b border-line"
           >
             {worldLists.map((list) => {
               const active = list.section.id === activeList.section.id
@@ -296,10 +296,10 @@ export function ScopeDesk({
                     remember({ tab: list.section.id })
                   }}
                   className={cn(
-                    "-mb-px inline-flex h-9 items-center border-b-2 px-3 text-sm outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
+                    "-mb-px inline-flex h-9 items-center border-b-2 px-3 text-sm outline-hidden focus-visible:ring-1 focus-visible:ring-focus",
                     active
-                      ? "border-primary font-semibold text-foreground"
-                      : "border-transparent text-muted-foreground hover:text-foreground",
+                      ? "border-accent font-semibold text-fg"
+                      : "border-transparent text-fg-muted hover:text-fg",
                   )}
                 >
                   {sectionDisplayName(list.section, t("creative.sections.arcs"))}

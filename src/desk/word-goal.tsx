@@ -34,7 +34,7 @@ export function WordGoal({
 
   if (editing) {
     return (
-      <label className="flex items-center gap-2 text-xs text-muted-foreground">
+      <label className="flex items-center gap-2 text-xs text-fg-muted">
         <span>{t("creative.goal.perDay")}</span>
         <input
           type="number"
@@ -43,7 +43,7 @@ export function WordGoal({
           autoFocus
           value={draft}
           aria-label={t("creative.goal.perDay")}
-          className="w-24 rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground outline-hidden focus:border-ring"
+          className="w-24 rounded-md border border-line bg-surface px-2 py-1 text-xs text-fg outline-hidden focus:border-focus"
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={(event) => {
             if (isEnterKey(event)) submit()
@@ -60,7 +60,7 @@ export function WordGoal({
       <Button
         variant="ghost"
         size="sm"
-        className="w-fit text-xs text-muted-foreground"
+        className="w-fit text-xs text-fg-muted"
         onClick={() => {
           setDraft("500")
           setEditing(true)
@@ -76,7 +76,7 @@ export function WordGoal({
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center gap-2 text-xs">
-        <Target aria-hidden="true" className="size-3.5 text-muted-foreground" />
+        <Target aria-hidden="true" className="size-3.5 text-fg-muted" />
         <span className="font-medium">
           {t("creative.goal.today", {
             written: written.toLocaleString(),
@@ -84,16 +84,14 @@ export function WordGoal({
           })}
         </span>
         {streak > 0 && (
-          <span className="text-muted-foreground">
-            {t("creative.goal.streak", { count: streak })}
-          </span>
+          <span className="text-fg-muted">{t("creative.goal.streak", { count: streak })}</span>
         )}
         {canEdit && (
           <button
             type="button"
             aria-label={t("creative.goal.remove")}
             title={t("creative.goal.remove")}
-            className="ml-auto rounded p-0.5 text-muted-foreground hover:text-foreground"
+            className="ml-auto rounded p-0.5 text-fg-muted hover:text-fg"
             onClick={() => onSetGoal(null)}
           >
             <X aria-hidden="true" className="size-3" />
@@ -106,10 +104,10 @@ export function WordGoal({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent}
-        className="h-1.5 w-full overflow-hidden rounded-full bg-accent"
+        className="h-1.5 w-full overflow-hidden rounded-full bg-surface-hover"
       >
         <span
-          className={percent >= 100 ? "block h-full bg-primary" : "block h-full bg-primary/50"}
+          className={percent >= 100 ? "block h-full bg-accent" : "block h-full bg-accent/50"}
           style={{ width: `${percent}%` }}
         />
       </div>

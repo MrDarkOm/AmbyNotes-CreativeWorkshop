@@ -175,18 +175,18 @@ export function WorkshopOverview({
       {latest && (
         <section
           aria-label={t("creative.workshopPage.continue")}
-          className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl bg-primary/10 px-5 py-4"
+          className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl bg-accent/10 px-5 py-4"
         >
           <div className="min-w-0 flex-1 basis-56">
-            <p className="text-xs font-semibold text-primary">
+            <p className="text-xs font-semibold text-accent">
               {t("creative.workshopPage.continue")}
             </p>
             <p className="mt-1 wrap-break-word text-xl font-semibold leading-snug">
               {latest.story.name}
-              <span className="font-normal text-muted-foreground"> › </span>
+              <span className="font-normal text-fg-muted"> › </span>
               {latest.pageTitle}
             </p>
-            <p className="mt-0.5 wrap-break-word text-xs text-muted-foreground">
+            <p className="mt-0.5 wrap-break-word text-xs text-fg-muted">
               {[
                 t("creative.storyCard.edited", {
                   when: formatModified(latest.stat.lastModified ?? 0),

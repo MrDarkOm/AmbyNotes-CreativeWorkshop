@@ -79,7 +79,7 @@ export function StoryList({
         <div
           role="group"
           aria-label={t("creative.storyList.filterLabel")}
-          className="flex flex-wrap gap-1 rounded-lg bg-accent/60 p-0.5"
+          className="flex flex-wrap gap-1 rounded-lg bg-surface-hover/60 p-0.5"
         >
           {STORY_FILTERS.map((option) => (
             <button
@@ -88,20 +88,20 @@ export function StoryList({
               aria-pressed={filter === option}
               onClick={() => onFilterChange(option)}
               className={cn(
-                "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs outline-hidden focus-visible:ring-1 focus-visible:ring-ring",
+                "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-xs outline-hidden focus-visible:ring-1 focus-visible:ring-focus",
                 filter === option
-                  ? "bg-background font-semibold text-foreground shadow-xs"
-                  : "text-muted-foreground hover:text-foreground",
+                  ? "bg-surface font-semibold text-fg shadow-xs"
+                  : "text-fg-muted hover:text-fg",
               )}
             >
               {t(`creative.storyList.filters.${option}`)}
-              <span className="tabular-nums text-muted-foreground">{counts[option]}</span>
+              <span className="tabular-nums text-fg-muted">{counts[option]}</span>
             </button>
           ))}
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-2">
           {worlds.length > 0 && onWorldChange && (
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <div className="flex items-center gap-2 text-xs text-fg-muted">
               {t("creative.storyList.world")}
               <AmbySelect
                 size="sm"
@@ -117,7 +117,7 @@ export function StoryList({
               />
             </div>
           )}
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <div className="flex items-center gap-2 text-xs text-fg-muted">
             {t("creative.storyList.sort")}
             <AmbySelect
               size="sm"
@@ -134,12 +134,10 @@ export function StoryList({
         </div>
       </div>
       {entries.length === 0 && (
-        <p className="text-sm text-muted-foreground">
-          {emptyText ?? t("creative.storyList.empty")}
-        </p>
+        <p className="text-sm text-fg-muted">{emptyText ?? t("creative.storyList.empty")}</p>
       )}
       {shown.length === 0 && entries.length > 0 && (
-        <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-fg-muted">
           {t("creative.storyList.noMatch")}
         </p>
       )}
@@ -157,7 +155,7 @@ export function StoryList({
           <button
             type="button"
             onClick={onNewStory}
-            className="flex min-h-36 flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-border text-sm text-muted-foreground outline-hidden hover:border-primary/40 hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring"
+            className="flex min-h-36 flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-line text-sm text-fg-muted outline-hidden hover:border-accent/40 hover:text-fg focus-visible:ring-1 focus-visible:ring-focus"
           >
             <Plus className="size-5" />
             {t("creative.panel.newStory")}

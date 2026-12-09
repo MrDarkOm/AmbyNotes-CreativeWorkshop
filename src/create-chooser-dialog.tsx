@@ -18,9 +18,9 @@ export function CreateChooserDialog({ open, onClose, options, onPick }: CreateCh
       aria-label={title}
       title={hint}
       onClick={() => onPick(value)}
-      className="flex items-center gap-2 rounded-lg border border-border bg-card/60 px-2.5 py-2 text-left text-xs font-medium hover:border-primary/40 hover:bg-accent/50"
+      className="flex items-center gap-2 rounded-lg border border-line bg-surface-raised/60 px-2.5 py-2 text-left text-xs font-medium hover:border-accent/40 hover:bg-surface-hover/50"
     >
-      <Icon className="size-3.5 shrink-0 text-muted-foreground" />
+      <Icon className="size-3.5 shrink-0 text-fg-muted" />
       <span className="min-w-0 wrap-break-word">{title}</span>
     </button>
   )
@@ -28,7 +28,7 @@ export function CreateChooserDialog({ open, onClose, options, onPick }: CreateCh
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
       {/* What is picked often goes on in the lists, in a field that must keep focus. */}
       <DialogContent
-        className="w-[calc(100vw-2rem)] max-w-xs gap-2.5 border-border bg-background p-3.5 text-foreground"
+        className="w-[calc(100vw-2rem)] max-w-xs gap-2.5 border-line bg-surface p-3.5 text-fg"
         onCloseAutoFocus={(event) => event.preventDefault()}
       >
         <DialogHeader>
@@ -39,7 +39,7 @@ export function CreateChooserDialog({ open, onClose, options, onPick }: CreateCh
             const label = t(`creative.chooser.groups.${group}`)
             return (
               <section key={group} aria-label={label} className="flex flex-col gap-1.5">
-                <h3 className="text-xs font-medium text-muted-foreground">{label}</h3>
+                <h3 className="text-xs font-medium text-fg-muted">{label}</h3>
                 <div className="grid grid-cols-2 gap-1.5">{options.map(tile)}</div>
               </section>
             )

@@ -13,7 +13,7 @@ export function PageMarksView({ marks }: { marks: PageMarks }) {
     <span className="ml-1 inline-flex shrink-0 items-center gap-1.5" data-testid="page-marks">
       {marks.anchorCount > 0 && (
         <span
-          className="inline-flex items-center gap-0.5 text-muted-foreground"
+          className="inline-flex items-center gap-0.5 text-fg-muted"
           title={t("creative.plot.marks.anchors", { names: marks.anchorTitles.join(", ") })}
           data-testid="page-anchor-mark"
         >
@@ -39,7 +39,7 @@ export function PageMarksView({ marks }: { marks: PageMarks }) {
             />
           ))}
           {marks.more > 0 && (
-            <span className="text-[10px] leading-none text-muted-foreground">+{marks.more}</span>
+            <span className="text-[10px] leading-none text-fg-muted">+{marks.more}</span>
           )}
         </span>
       )}
@@ -50,11 +50,7 @@ export function PageMarksView({ marks }: { marks: PageMarks }) {
 /** A failed binding, on the row it belongs to. */
 export function RowError({ message, indent }: { message: string; indent: number }) {
   return (
-    <p
-      role="alert"
-      className="py-0.5 pr-3 text-[11px] text-destructive"
-      style={{ paddingLeft: indent }}
-    >
+    <p role="alert" className="py-0.5 pr-3 text-[11px] text-danger" style={{ paddingLeft: indent }}>
       {message}
     </p>
   )

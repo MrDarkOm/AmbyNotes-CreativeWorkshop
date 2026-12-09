@@ -69,7 +69,7 @@ function DiagnosticsNotice({ diagnostics }: { diagnostics: ProjectDiagnostic[] }
   const [open, setOpen] = React.useState(false)
   if (diagnostics.length === 0) return null
   return (
-    <div className="mx-3 mb-2 min-w-0 rounded-md border border-amber-500/30 bg-amber-500/10 p-2 text-[10px] text-amber-800 dark:text-amber-200">
+    <div className="mx-3 mb-2 min-w-0 rounded-md border border-warning-line/40 bg-warning-soft p-2 text-[10px] text-warning-fg">
       <button
         type="button"
         className="flex w-full items-start gap-2 text-left"
@@ -84,7 +84,7 @@ function DiagnosticsNotice({ diagnostics }: { diagnostics: ProjectDiagnostic[] }
           {diagnostics.map((entry, index) => (
             <li key={`${entry.code}:${entry.path}:${index}`} className="wrap-break-word">
               {t(`creative.diagnostic.${entry.code}`, { defaultValue: entry.code })}
-              <span className="block break-all text-muted-foreground">{entry.path}</span>
+              <span className="block break-all text-fg-muted">{entry.path}</span>
             </li>
           ))}
         </ul>
@@ -409,7 +409,7 @@ function CreativePanelView({
     pickCreate(choiceRequest)
   }, [catalog, choiceRequest, pickCreate, workshop])
 
-  const actionClassName = "size-6 text-muted-foreground hover:bg-accent hover:text-foreground"
+  const actionClassName = "size-6 text-fg-muted hover:bg-surface-hover hover:text-fg"
   // The workshop fills its panel, in the dock or in the file panel: its heading holds the actions.
   const header = (
     <PanelSectionHeading
@@ -464,17 +464,17 @@ function CreativePanelView({
   if (!databaseRuntimeEnabled || status === "disabled") {
     body = (
       <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 text-center">
-        <Feather className="size-7 text-muted-foreground" />
+        <Feather className="size-7 text-fg-muted" />
         <p className="text-xs font-medium">{t("creative.panel.disabledTitle")}</p>
-        <p className="text-[11px] text-muted-foreground">{t("creative.panel.disabledHint")}</p>
+        <p className="text-[11px] text-fg-muted">{t("creative.panel.disabledHint")}</p>
       </div>
     )
   } else if (status === "error" && !catalog) {
     body = (
       <div className="flex flex-1 flex-col items-center justify-center gap-3 px-5 text-center">
-        <AlertTriangle className="size-7 text-amber-600 dark:text-amber-500" />
+        <AlertTriangle className="size-7 text-warning-fg" />
         <p className="text-xs font-medium">{t("creative.panel.loadFailed")}</p>
-        <p className="wrap-break-word text-[11px] text-muted-foreground">{error}</p>
+        <p className="wrap-break-word text-[11px] text-fg-muted">{error}</p>
         <Button
           variant="outline"
           size="sm"
@@ -486,7 +486,7 @@ function CreativePanelView({
     )
   } else if (!catalog) {
     body = (
-      <div className="flex flex-1 items-center justify-center text-muted-foreground">
+      <div className="flex flex-1 items-center justify-center text-fg-muted">
         <MotionSpinner>
           <Loader2 className="size-4" />
         </MotionSpinner>
@@ -517,7 +517,7 @@ function CreativePanelView({
         {linkNotice && (
           <div
             role="alert"
-            className="mx-3 mb-2 flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/10 p-2 text-[11px] text-destructive"
+            className="mx-3 mb-2 flex items-start gap-2 rounded-md border border-danger/30 bg-danger/10 p-2 text-[11px] text-danger"
           >
             <span className="min-w-0 flex-1 wrap-break-word">{linkNotice}</span>
             <button

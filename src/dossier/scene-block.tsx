@@ -33,14 +33,14 @@ function Chip({
   onRemove?: () => void
 }) {
   return (
-    <span className="inline-flex max-w-full items-center gap-0.5 rounded-full bg-accent px-2 py-0.5 text-xs">
+    <span className="inline-flex max-w-full items-center gap-0.5 rounded-full bg-surface-hover px-2 py-0.5 text-xs">
       <span className="truncate">{title}</span>
       {onRemove && (
         <button
           type="button"
           aria-label={removeLabel}
           title={removeLabel}
-          className="-mr-1 rounded-full p-0.5 text-muted-foreground hover:text-foreground"
+          className="-mr-1 rounded-full p-0.5 text-fg-muted hover:text-fg"
           onClick={onRemove}
         >
           <X aria-hidden="true" className="size-3" />
@@ -189,14 +189,14 @@ export function SceneBlock({
 
   const line = (label: string, content: React.ReactNode) => (
     <div className="flex flex-col gap-1">
-      <span className="text-[11px] text-muted-foreground">{label}</span>
+      <span className="text-[11px] text-fg-muted">{label}</span>
       <div className="flex flex-wrap items-center gap-1">{content}</div>
     </div>
   )
 
   return (
     <section aria-label={t("creative.scene.title")} className="flex flex-col gap-2">
-      <span className="px-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <span className="px-2 text-xs font-medium uppercase tracking-wide text-fg-muted">
         {t("creative.scene.title")}
       </span>
       <div className="flex flex-col gap-2 px-2">
@@ -246,7 +246,7 @@ export function SceneBlock({
             </>,
           )}
         <label className="flex flex-col gap-1">
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-[11px] text-fg-muted">
             {t("creative.scene.properties.storyTime")}
           </span>
           <input
@@ -254,7 +254,7 @@ export function SceneBlock({
             value={time}
             readOnly={!editable}
             placeholder={editable ? t("creative.scene.storyTimeHint") : undefined}
-            className="rounded-md border border-transparent bg-transparent px-1.5 py-0.5 text-xs outline-hidden hover:[&:read-write]:border-border focus:border-ring read-only:hover:border-transparent"
+            className="rounded-md border border-transparent bg-transparent px-1.5 py-0.5 text-xs outline-hidden hover:[&:read-write]:border-line focus:border-focus read-only:hover:border-transparent"
             onFocus={() => {
               focused.current = true
             }}

@@ -31,15 +31,13 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
-      <span className="flex size-9 shrink-0 items-center justify-center text-muted-foreground">
-        {icon}
-      </span>
+      <span className="flex size-9 shrink-0 items-center justify-center text-fg-muted">{icon}</span>
       <div className="min-w-0 flex-1 basis-48">
         <h1 className="wrap-break-word text-2xl font-semibold tracking-tight">{title}</h1>
-        <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+        <p className="flex flex-wrap items-center gap-x-2 text-xs text-fg-muted">
           <span>{[kind, meta].filter(Boolean).join(" · ")}</span>
           {tags.map((tag) => (
-            <span key={tag} className="rounded-full bg-accent px-2 py-0.5">
+            <span key={tag} className="rounded-full bg-surface-hover px-2 py-0.5">
               {tag}
             </span>
           ))}

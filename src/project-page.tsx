@@ -252,16 +252,16 @@ export function ProjectPage({
 
   if (!target || !workshop) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-(--note-surface) p-8">
+      <div className="flex h-full w-full items-center justify-center bg-editor-bg p-8">
         <div className="flex max-w-sm flex-col items-center gap-3 text-center">
-          <Feather className="size-7 text-muted-foreground" />
+          <Feather className="size-7 text-fg-muted" />
           <h2 className="text-base font-semibold">
             {status === "ready" || status === "error"
               ? t("creative.page.notFoundTitle")
               : t("common.loading")}
           </h2>
           {(status === "ready" || status === "error") && (
-            <p className="text-sm text-muted-foreground">{t("creative.page.notFoundHint")}</p>
+            <p className="text-sm text-fg-muted">{t("creative.page.notFoundHint")}</p>
           )}
         </div>
       </div>
@@ -343,7 +343,7 @@ export function ProjectPage({
         : null
   const isFavorite = pageNoteId ? favorites.has(pageNoteId) : false
   const icon16 = (Icon: React.ComponentType<{ className?: string }>) => (
-    <Icon className="size-3.5 text-muted-foreground" />
+    <Icon className="size-3.5 text-fg-muted" />
   )
   const folderPath = story ? story.folderPath : workshop.path
   const canCompile = target.kind === "story" && canCustomizeDesk && Boolean(vaultPath)
@@ -390,7 +390,7 @@ export function ProjectPage({
               id: "favorite",
               label: isFavorite ? t("tree.removeBookmark") : t("tree.addBookmark"),
               icon: isFavorite ? (
-                <Star className="size-3.5 fill-current text-primary" />
+                <Star className="size-3.5 fill-current text-accent" />
               ) : (
                 icon16(Star)
               ),
@@ -491,8 +491,8 @@ export function ProjectPage({
     cn(
       "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium",
       isActive
-        ? "bg-slate-100 text-slate-900 dark:bg-accent dark:text-foreground"
-        : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
+        ? "bg-surface-hover text-fg"
+        : "text-fg-muted hover:bg-surface-hover/50 hover:text-fg",
     )
 
   const storyCreated = (created: CreatedItemResult) => {
@@ -520,7 +520,7 @@ export function ProjectPage({
   }
 
   return (
-    <div className="relative flex h-full min-h-0 w-full flex-col bg-(--note-surface)">
+    <div className="relative flex h-full min-h-0 w-full flex-col bg-editor-bg">
       {importing && canImport && vaultGeneration !== null && (
         <WorkshopImportDialog
           key={workshop.workshopId}
@@ -581,7 +581,7 @@ export function ProjectPage({
           }
         />
         {workshop.readOnly && (
-          <p className="flex items-center gap-2 rounded-md border border-border bg-accent/40 px-3 py-2 text-xs text-muted-foreground">
+          <p className="flex items-center gap-2 rounded-md border border-line bg-surface-hover/40 px-3 py-2 text-xs text-fg-muted">
             <Lock className="size-3.5 shrink-0" />
             {t("creative.page.readOnlyBanner", { version: workshop.formatVersion })}
           </p>
@@ -604,7 +604,7 @@ export function ProjectPage({
                 <span
                   aria-hidden="true"
                   title={group.id === "custom" ? undefined : t(`creative.page.groups.${group.id}`)}
-                  className="mx-1.5 h-4 w-px shrink-0 self-center bg-border"
+                  className="mx-1.5 h-4 w-px shrink-0 self-center bg-line"
                 />
                 {group.sections.map((section) => {
                   const Icon = sectionRoleIcon(section.role)
@@ -619,7 +619,7 @@ export function ProjectPage({
                       <Icon className="size-3.5" />
                       {section.name}
                       {section.state === "missing" && (
-                        <AlertTriangle className="size-3 text-amber-600 dark:text-amber-500" />
+                        <AlertTriangle className="size-3 text-warning-fg" />
                       )}
                     </button>
                   )
@@ -634,7 +634,7 @@ export function ProjectPage({
         {linkNotice && (
           <div
             role="alert"
-            className="mt-3 flex items-start gap-2 max-sm:mx-4 rounded-md border border-destructive/30 bg-destructive/10 p-2 text-xs text-destructive sm:mx-8"
+            className="mt-3 flex items-start gap-2 max-sm:mx-4 rounded-md border border-danger/30 bg-danger/10 p-2 text-xs text-danger sm:mx-8"
           >
             <span className="min-w-0 flex-1 wrap-break-word">{linkNotice}</span>
             <button
@@ -647,9 +647,9 @@ export function ProjectPage({
           </div>
         )}
         {activeSection && activeSection.state === "missing" ? (
-          <div className="flex flex-col gap-1 rounded-xl max-sm:m-4 border border-dashed border-border p-6 text-sm sm:m-8">
+          <div className="flex flex-col gap-1 rounded-xl max-sm:m-4 border border-dashed border-line p-6 text-sm sm:m-8">
             <p className="font-medium">{t("creative.page.sectionMissing")}</p>
-            <p className="text-muted-foreground">{t("creative.page.sectionMissingHint")}</p>
+            <p className="text-fg-muted">{t("creative.page.sectionMissingHint")}</p>
           </div>
         ) : (
           <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">

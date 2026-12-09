@@ -162,7 +162,7 @@ export function CreateProjectDialog({
 
   return (
     <Dialog open={open} onOpenChange={(next) => !next && !pending && onClose()}>
-      <DialogContent className="w-[calc(100vw-2rem)] max-w-md border-border bg-background text-foreground">
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-md border-line bg-surface text-fg">
         <form onSubmit={submit} className="flex flex-col gap-4">
           <DialogHeader>
             <DialogTitle>{t(titleKey, t("creative.createProject.title"))}</DialogTitle>
@@ -207,14 +207,14 @@ export function CreateProjectDialog({
                     className={cn(
                       "flex items-start gap-3 rounded-lg border p-3 text-left",
                       selected
-                        ? "border-primary bg-accent/60"
-                        : "border-border hover:border-primary/40 hover:bg-accent/30",
+                        ? "border-accent bg-surface-hover/60"
+                        : "border-line hover:border-accent/40 hover:bg-surface-hover/30",
                     )}
                   >
-                    <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                    <Icon className="mt-0.5 size-4 shrink-0 text-fg-muted" />
                     <span className="flex flex-col gap-0.5">
                       <span className="text-sm font-medium">{t(`creative.kind.${option}`)}</span>
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-xs text-fg-muted">
                         {t(`creative.kind.${option}Hint`)}
                       </span>
                     </span>
@@ -244,8 +244,8 @@ export function CreateProjectDialog({
                     className={cn(
                       "rounded-lg border px-3 py-2 text-sm",
                       option === schema
-                        ? "border-primary bg-accent/60"
-                        : "border-border hover:border-primary/40 hover:bg-accent/30",
+                        ? "border-accent bg-surface-hover/60"
+                        : "border-line hover:border-accent/40 hover:bg-surface-hover/30",
                     )}
                   >
                     {t(`creative.schema.presets.${option}`)}
@@ -273,7 +273,7 @@ export function CreateProjectDialog({
                         type="button"
                         variant="ghost"
                         size="icon-sm"
-                        className="shrink-0 text-muted-foreground"
+                        className="shrink-0 text-fg-muted"
                         disabled={customLevels.length <= 1}
                         aria-label={t("creative.createProject.textSchema.removeLevel", {
                           number: index + 1,
@@ -317,13 +317,13 @@ export function CreateProjectDialog({
                 </Button>
               )}
 
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-fg-muted">
                 {t("creative.createProject.textSchema.chain", {
                   chain: levelChain(levelNames) || "—",
                 })}
               </p>
               {problem && (
-                <p className="text-xs text-destructive">
+                <p className="text-xs text-danger">
                   {t(`creative.createProject.textSchema.problem.${problem}`, {
                     max: MAX_TEXT_LEVELS,
                   })}

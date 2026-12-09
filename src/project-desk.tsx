@@ -484,7 +484,7 @@ export function ProjectDesk({
     return (
       <div className="mb-8 flex flex-col gap-4">
         {description}
-        <p className="text-sm text-muted-foreground">{t("creative.workshop.noText")}</p>
+        <p className="text-sm text-fg-muted">{t("creative.workshop.noText")}</p>
       </div>
     )
   }
@@ -675,13 +675,13 @@ export function ProjectDesk({
     <div ref={deskRef} className="mb-8 flex w-full min-w-0 flex-col gap-4">
       {description}
       {editing && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-primary/10 px-3.5 py-2.5 text-[13px] text-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-accent/10 px-3.5 py-2.5 text-[13px] text-fg">
           <p>{t("creative.desk.editHint")}</p>
           {onApplyLayoutToAll && (
             <button
               type="button"
               onClick={() => onApplyLayoutToAll(items)}
-              className="rounded-md px-2 py-1 font-medium hover:bg-accent focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring"
+              className="rounded-md px-2 py-1 font-medium hover:bg-surface-hover focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-focus"
             >
               {t("creative.desk.applyToAll")}
             </button>
@@ -694,7 +694,7 @@ export function ProjectDesk({
       {editing && (
         <section
           aria-label={t("creative.desk.hiddenTitle")}
-          className="flex flex-col gap-2.5 rounded-2xl border border-dashed border-border px-[18px] py-4"
+          className="flex flex-col gap-2.5 rounded-2xl border border-dashed border-line px-[18px] py-4"
         >
           <h2 className="text-sm font-semibold">{t("creative.desk.hiddenTitle")}</h2>
           <div className="flex flex-wrap gap-2">
@@ -704,14 +704,14 @@ export function ProjectDesk({
                 type="button"
                 aria-label={t("creative.desk.show", { name: widgetTitle(item.id) })}
                 onClick={() => change(setWidgetHidden(items, item.id, false))}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-sm outline-hidden hover:bg-accent focus-visible:ring-1 focus-visible:ring-ring"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-sm outline-hidden hover:bg-surface-hover focus-visible:ring-1 focus-visible:ring-focus"
               >
                 <Plus className="size-3.5" />
                 {widgetTitle(item.id)}
               </button>
             ))}
             {hidden.length === 0 && (
-              <span className="text-sm text-muted-foreground">{t("creative.desk.noHidden")}</span>
+              <span className="text-sm text-fg-muted">{t("creative.desk.noHidden")}</span>
             )}
           </div>
         </section>

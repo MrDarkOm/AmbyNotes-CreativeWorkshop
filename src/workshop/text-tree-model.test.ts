@@ -269,14 +269,12 @@ describe("page status", () => {
   })
 
   it("colors the dot by status group when status is configured, or by words when not", () => {
-    expect(pageStatusDotClass(statusOptions, "st_done", 0)).toBe("bg-emerald-500")
-    expect(pageStatusDotClass(statusOptions, "st_wip", 0)).toBe("bg-amber-500")
-    expect(pageStatusDotClass(statusOptions, "st_draft", 500)).toBe(
-      "border border-muted-foreground/50",
-    )
-    expect(pageStatusDotClass(statusOptions, null, 500)).toBe("border border-muted-foreground/50")
-    expect(pageStatusDotClass([], null, 500)).toBe("bg-primary")
-    expect(pageStatusDotClass([], null, 0)).toBe("border border-muted-foreground/50")
+    expect(pageStatusDotClass(statusOptions, "st_done", 0)).toBe("bg-success")
+    expect(pageStatusDotClass(statusOptions, "st_wip", 0)).toBe("bg-warning")
+    expect(pageStatusDotClass(statusOptions, "st_draft", 500)).toBe("border border-fg-muted/50")
+    expect(pageStatusDotClass(statusOptions, null, 500)).toBe("border border-fg-muted/50")
+    expect(pageStatusDotClass([], null, 500)).toBe("bg-accent")
+    expect(pageStatusDotClass([], null, 0)).toBe("border border-fg-muted/50")
   })
 })
 

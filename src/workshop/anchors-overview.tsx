@@ -52,7 +52,7 @@ export function AnchorsOverview({
     // The base is made by the panel's "Create the missing sections", not from here.
     return (
       <p
-        className="wrap-break-word py-1 pr-3 text-xs text-muted-foreground"
+        className="wrap-break-word py-1 pr-3 text-xs text-fg-muted"
         style={{ paddingLeft: indent }}
       >
         {t("creative.complete.part", { name: t("creative.sections.anchors") })}
@@ -70,15 +70,15 @@ export function AnchorsOverview({
           onClick={() => onOpenNote(anchor.noteId)}
           style={{ paddingLeft: indent }}
           className={cn(
-            "amby-tree-row flex w-full items-center gap-1.5 rounded py-0.5 pr-3 text-left text-[13px] hover:bg-accent",
-            activeNoteId === anchor.noteId && "bg-accent",
+            "amby-tree-row flex w-full items-center gap-1.5 rounded py-0.5 pr-3 text-left text-[13px] hover:bg-surface-hover",
+            activeNoteId === anchor.noteId && "bg-surface-hover",
           )}
         >
-          <Anchor className="size-4 shrink-0 text-muted-foreground" />
+          <Anchor className="size-4 shrink-0 text-fg-muted" />
           <span className="min-w-0 truncate">{anchor.title}</span>
           {labels && labels.names.length > 0 && (
             <span
-              className="ml-auto max-w-[45%] shrink-0 truncate pl-2 text-[11px] text-muted-foreground"
+              className="ml-auto max-w-[45%] shrink-0 truncate pl-2 text-[11px] text-fg-muted"
               title={labels.names.join(", ")}
             >
               {labels.names.join(", ")}
@@ -92,7 +92,7 @@ export function AnchorsOverview({
   }
   const heading = (text: string, count?: number) => (
     <h4
-      className="flex items-center gap-1 pb-0.5 pr-3 pt-1 text-[11px] text-muted-foreground"
+      className="flex items-center gap-1 pb-0.5 pr-3 pt-1 text-[11px] text-fg-muted"
       style={{ paddingLeft: indent }}
     >
       <span className="truncate">{text}</span>
@@ -100,7 +100,7 @@ export function AnchorsOverview({
     </h4>
   )
   const quiet = (text: string) => (
-    <p className="py-1 pr-3 text-xs text-muted-foreground" style={{ paddingLeft: indent }}>
+    <p className="py-1 pr-3 text-xs text-fg-muted" style={{ paddingLeft: indent }}>
       {text}
     </p>
   )

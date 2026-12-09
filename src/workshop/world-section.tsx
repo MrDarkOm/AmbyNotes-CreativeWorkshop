@@ -122,7 +122,7 @@ export function WorldSection({
   return (
     <section aria-label={t("creative.workshop.world.title")} className="mt-3">
       <div className="flex items-center justify-between gap-2 pb-1 pl-3.5 pr-2">
-        <h3 className="text-[11px] text-muted-foreground">{t("creative.groups.world")}</h3>
+        <h3 className="text-[11px] text-fg-muted">{t("creative.groups.world")}</h3>
       </div>
       {onLinkUniverses && (
         <LinkAction
@@ -134,7 +134,7 @@ export function WorldSection({
       )}
       {linkError && <NoticeLine role="alert" text={linkError} className="px-2 py-1" />}
       {categories.length === 0 && (
-        <p className="px-2 py-1.5 text-[11px] text-muted-foreground">
+        <p className="px-2 py-1.5 text-[11px] text-fg-muted">
           {t("creative.workshop.world.noCategories")}
         </p>
       )}
@@ -169,8 +169,8 @@ export function WorldSection({
                   onClick={() => onOpen(item.noteId)}
                   style={{ paddingLeft: treeIndent(1) }}
                   className={cn(
-                    "amby-tree-row flex w-full items-center gap-1.5 rounded py-1 pr-3 text-left text-[13px] hover:bg-accent",
-                    activeNoteId === item.noteId && "bg-accent",
+                    "amby-tree-row flex w-full items-center gap-1.5 rounded py-1 pr-3 text-left text-[13px] hover:bg-surface-hover",
+                    activeNoteId === item.noteId && "bg-surface-hover",
                   )}
                 >
                   {showFaces && (
@@ -237,7 +237,7 @@ export function WorldSection({
                 />
               ) : (
                 <p
-                  className="py-1 pr-3 text-xs text-muted-foreground"
+                  className="py-1 pr-3 text-xs text-fg-muted"
                   style={{ paddingLeft: treeIndent(1) }}
                 >
                   {t("creative.workshop.world.noItems", "Нет записей")}
@@ -247,7 +247,7 @@ export function WorldSection({
               <div key={group.key}>
                 {group.label && (
                   <h4
-                    className="flex items-center gap-1.5 pb-0.5 pr-3 pt-1 text-[11px] text-muted-foreground"
+                    className="flex items-center gap-1.5 pb-0.5 pr-3 pt-1 text-[11px] text-fg-muted"
                     style={{ paddingLeft: treeIndent(1) }}
                   >
                     {group.color && (
@@ -267,7 +267,7 @@ export function WorldSection({
             {withoutStory.length > 0 && (
               <div data-testid={`without-story:${tab.key}`}>
                 <h4
-                  className="flex items-center gap-1.5 pb-0.5 pr-3 pt-1 text-[11px] text-muted-foreground"
+                  className="flex items-center gap-1.5 pb-0.5 pr-3 pt-1 text-[11px] text-fg-muted"
                   style={{ paddingLeft: treeIndent(1) }}
                 >
                   <span className="truncate">{t("creative.workshop.noStory")}</span>
@@ -285,7 +285,7 @@ export function WorldSection({
         )
       })}
       {truncated && (
-        <p className="px-2 py-1.5 text-[11px] text-muted-foreground">
+        <p className="px-2 py-1.5 text-[11px] text-fg-muted">
           {t("creative.workshop.truncated", "Список обрезан")}
         </p>
       )}
@@ -298,7 +298,7 @@ function RowStories({ labels }: { labels: StoryLabels }) {
   if (labels.names.length === 0) return null
   return (
     <span
-      className="ml-auto max-w-[45%] shrink-0 truncate pl-2 text-[11px] text-muted-foreground"
+      className="ml-auto max-w-[45%] shrink-0 truncate pl-2 text-[11px] text-fg-muted"
       title={labels.names.join(", ")}
     >
       {labels.names.join(", ")}

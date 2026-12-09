@@ -55,7 +55,7 @@ function NoteButton({
   return (
     <button
       type="button"
-      className="flex min-w-0 flex-col rounded-md px-2 py-1 text-left hover:bg-accent/50"
+      className="flex min-w-0 flex-col rounded-md px-2 py-1 text-left hover:bg-surface-hover/50"
       onClick={onOpen}
     >
       <span className="flex min-w-0 items-center gap-1.5 text-xs">
@@ -68,7 +68,7 @@ function NoteButton({
         )}
         <span className="truncate">{title}</span>
       </span>
-      {hint && <span className="truncate text-[11px] text-muted-foreground">{hint}</span>}
+      {hint && <span className="truncate text-[11px] text-fg-muted">{hint}</span>}
     </button>
   )
 }
@@ -247,7 +247,7 @@ export function TextPageAside({
     >
       {compact ? (
         <div className="flex flex-wrap items-center gap-x-1">
-          <span className="text-xs text-muted-foreground">{t("creative.plot.side.empty")}</span>
+          <span className="text-xs text-fg-muted">{t("creative.plot.side.empty")}</span>
           {picker}
           {fold}
         </div>
