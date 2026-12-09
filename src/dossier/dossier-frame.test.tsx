@@ -6,6 +6,7 @@ import {
   HeadingHintsContext,
   NotePageAboveContext,
   NotePagesDossierContext,
+  PluginRoot,
   useDatabaseStore,
   type DatabaseNoteContext,
   type DatabasePropertySummary,
@@ -867,17 +868,19 @@ describe("DossierFrame", () => {
     }
     const onOpenNote = vi.fn()
     render(
-      <CreativeNoteProvider noteId="n1">
-        <DossierFrame
-          noteId="n1"
-          content=""
-          canJump
-          scrollToHeading={vi.fn()}
-          onOpenNote={onOpenNote}
-        >
-          <Probe />
-        </DossierFrame>
-      </CreativeNoteProvider>,
+      <PluginRoot pluginId="amby.creative">
+        <CreativeNoteProvider noteId="n1">
+          <DossierFrame
+            noteId="n1"
+            content=""
+            canJump
+            scrollToHeading={vi.fn()}
+            onOpenNote={onOpenNote}
+          >
+            <Probe />
+          </DossierFrame>
+        </CreativeNoteProvider>
+      </PluginRoot>,
     )
     await settle()
     await settle()
@@ -895,6 +898,7 @@ describe("DossierFrame", () => {
     document.body.append(mark)
     act(() => given.onHover("evan", mark))
     const card = screen.getByRole("tooltip")
+    expect(card.closest('[data-amby-plugin="amby.creative"][data-amby-plugin-portal]')).toBeTruthy()
     expect(within(card).getByText("Evan Key")).toBeTruthy()
     expect(within(card).getByText("Персонажи")).toBeTruthy()
     act(() => given.onHover(null, null))

@@ -1,3 +1,4 @@
+import { usePluginPortalContainer } from "@amby/plugin-api"
 import { createPortal } from "react-dom"
 import { useCreativeT } from "../locales/i18n"
 import { initialsOf } from "../workshop/workshop-model"
@@ -21,6 +22,8 @@ export function EntityCard({
   anchor: DOMRect
 }) {
   const { t } = useCreativeT()
+  const portal = usePluginPortalContainer()
+  if (!portal) return null
   const below = anchor.bottom + GAP + 72 < window.innerHeight
   const left = Math.max(8, Math.min(anchor.left, window.innerWidth - CARD_WIDTH - 8))
   return createPortal(
@@ -49,6 +52,6 @@ export function EntityCard({
         </span>
       </span>
     </div>,
-    document.body,
+    portal,
   )
 }

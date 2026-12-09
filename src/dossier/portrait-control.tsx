@@ -111,7 +111,7 @@ export function PortraitControl({
       className="size-24 text-2xl"
     />
   ) : hasPicture ? (
-    <div className="max-sm:w-full overflow-hidden rounded-xl border border-line/60 sm:w-48">
+    <div className="w-full overflow-hidden rounded-xl border border-line/60 sm:w-48">
       <GalleryCover preview={preview} resolver={resolver} size="large" />
     </div>
   ) : null
@@ -144,7 +144,7 @@ export function PortraitControl({
         type="button"
         disabled={busy}
         onClick={() => void choose()}
-        className="flex h-24 max-sm:w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-dashed border-line text-xs text-fg-muted outline-hidden hover:bg-surface-hover/40 focus-visible:ring-2 focus-visible:ring-focus sm:w-48"
+        className="flex h-24 w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-dashed border-line text-xs text-fg-muted outline-hidden hover:bg-surface-hover/40 focus-visible:ring-2 focus-visible:ring-focus sm:w-48"
       >
         <Camera aria-hidden="true" className="size-4" />
         {t(`creative.dossier.${word}.add`)}
@@ -160,7 +160,7 @@ export function PortraitControl({
             aria-label={t(`creative.dossier.${word}.label`)}
             className={cn(
               "group relative shrink-0 outline-hidden focus-visible:ring-2 focus-visible:ring-focus",
-              round ? "rounded-full" : "rounded-xl max-sm:w-full sm:w-48",
+              round ? "rounded-full" : "rounded-xl w-full sm:w-48",
             )}
           >
             {picture}

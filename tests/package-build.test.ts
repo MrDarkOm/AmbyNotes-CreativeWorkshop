@@ -111,8 +111,12 @@ describe("Creative Workshop package build", () => {
     expect(manifest.style).toBe("styles.css")
     expect(typeof raw.files["styles.css"]).toBe("string")
     expect(raw.files["styles.css"]).toContain("@layer plugins.amby-creative")
-    expect(raw.files["styles.css"]).toContain(".sm\\:grid-cols-4")
-    expect(raw.files["styles.css"]).toContain("repeat(auto-fill,minmax(min(100%, 260px),1fr))")
+    expect(raw.files["styles.css"]).toContain(
+      '.sm\\:grid-cols-4:where([data-amby-plugin="amby.creative"], [data-amby-plugin="amby.creative"] *)',
+    )
+    expect(raw.files["styles.css"].replace(/\s+/gu, "")).toContain(
+      "repeat(auto-fill,minmax(min(100%,260px),1fr))",
+    )
     expect(raw.files["styles.css"]).toContain(".amby-creative-gallery-card")
     expect(raw.files["styles.css"]).toContain(".amby-desk-packed")
     expect(raw.files["styles.css"]).toContain(".amby-entity-name")
