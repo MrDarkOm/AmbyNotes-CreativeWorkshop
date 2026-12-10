@@ -10,7 +10,7 @@ const ru = {
   },
   filesPanel: {
     sectionWorkshop: "Творческая мастерская",
-    viewWorkshop: "Открыть творческую мастерскую",
+    searchWorkshop: "Поиск в мастерской",
   },
   newItem: {
     referenceItem: "Элемент справочника",
@@ -165,11 +165,6 @@ const ru = {
       skipped: "Не тронуто: {{items}}. Папка занята или база заблокирована.",
     },
     settings: {
-      placement: "Где показывать Мастерскую",
-      placementDock: "Отдельная панель в доке",
-      placementButton: "Кнопка в панели файлов",
-      placementHint:
-        "Списки Мастерской открываются в панели файлов или в отдельной панели «Дерево Мастерской» в доке.",
       showInTree: "Показывать творческие папки в дереве файлов",
       showInTreeHint:
         "Выключите, чтобы вселенные, истории и их разделы показывались только в панели «Мастерская». Файлы на диске не меняются.",
@@ -791,7 +786,7 @@ const en = {
   },
   filesPanel: {
     sectionWorkshop: "Creative Studio",
-    viewWorkshop: "Open the Creative Studio",
+    searchWorkshop: "Search the Creative Studio",
   },
   newItem: {
     referenceItem: "Reference item",
@@ -942,11 +937,6 @@ const en = {
       skipped: "Left alone: {{items}}. The folder is taken or the database is locked.",
     },
     settings: {
-      placement: "Where to show the Studio",
-      placementDock: "Separate panel in the dock",
-      placementButton: "Button in the file panel",
-      placementHint:
-        'Studio lists open in the file panel or in a separate "Studio tree" panel in the dock.',
       showInTree: "Show creative folders in the file tree",
       showInTreeHint:
         "Turn off to list universes, stories and their sections only in the Studio panel. Files on disk are not changed.",

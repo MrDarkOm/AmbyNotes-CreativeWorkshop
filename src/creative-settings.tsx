@@ -1,6 +1,5 @@
 import * as React from "react"
 import {
-  AmbySelect,
   Button,
   openVault,
   projectErrorText,
@@ -10,7 +9,6 @@ import {
 } from "@amby/plugin-api"
 import { useCreativeT } from "./locales/i18n"
 import { useCreativeSettingsStore } from "./creative-settings-store"
-import { useWorkshopPlacementStore } from "./creative-placement-store"
 
 /** The creative module's page in Settings → Modules. */
 export function CreativeSettings() {
@@ -20,8 +18,6 @@ export function CreativeSettings() {
   const workshopPath = useCreativeSettingsStore((state) => state.workshopPath)
   const setWorkshopPath = useCreativeSettingsStore((state) => state.setWorkshopPath)
   const load = useCreativeSettingsStore((state) => state.load)
-  const placement = useWorkshopPlacementStore((state) => state.placement)
-  const setPlacement = useWorkshopPlacementStore((state) => state.setPlacement)
   const [error, setError] = React.useState<string | null>(null)
   const [busy, setBusy] = React.useState(false)
   // The settings window has a store of its own: read what the vault has saved.
@@ -63,18 +59,6 @@ export function CreativeSettings() {
 
   return (
     <div className="divide-y divide-line rounded-lg border border-line">
-      <Row label={t("creative.settings.placement")} hint={t("creative.settings.placementHint")}>
-        <AmbySelect
-          aria-label={t("creative.settings.placement")}
-          value={placement}
-          className="w-56"
-          onValueChange={(value) => setPlacement(value === "dock" ? "dock" : "button")}
-          options={[
-            { value: "button", label: t("creative.settings.placementButton") },
-            { value: "dock", label: t("creative.settings.placementDock") },
-          ]}
-        />
-      </Row>
       <Row
         label={t("creative.settings.workshopFolder")}
         hint={t("creative.settings.workshopFolderHint")}

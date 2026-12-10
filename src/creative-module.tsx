@@ -1,4 +1,4 @@
-import { BookMarked, BookOpen, Feather, Globe2, ListTree } from "lucide-react"
+import { BookMarked, BookOpen, Feather, Globe2 } from "lucide-react"
 import { PLUGIN_API_VERSION, type ModuleDefinition, type PanelId } from "@amby/plugin-api"
 import pluginManifest from "../manifest.json"
 import { creativeKey, creativeT, registerCreativeResources } from "./locales/i18n"
@@ -10,7 +10,6 @@ import {
   CreativeTabSurface,
 } from "./creative-module-surfaces"
 import { showWorkshopSection, useCreativeNavStore } from "./creative-nav-store"
-import { useWorkshopPlacementStore, workshopPlacement } from "./creative-placement-store"
 import { CreativeSettings } from "./creative-settings"
 import { useCreativeSettingsStore } from "./creative-settings-store"
 import { applyCreativeTree, collectionForFolder } from "./creative-tree-model"
@@ -73,7 +72,6 @@ export const CREATIVE_MODULE_DEFINITION: ModuleDefinition = {
       "vault.write",
     ],
     contributions: {
-      commands: ["creative"],
       panels: ["creativeTree"],
     },
   },
@@ -82,46 +80,12 @@ export const CREATIVE_MODULE_DEFINITION: ModuleDefinition = {
   activate: (api) => {
     registerCreativeResources(api)
 
-    api.commands.register({
-      id: "creative",
-      labelKey: creativeKey("panels.creative"),
-      icon: Feather,
-      kind: "action",
-      invoke: (context) => {
-        if (context.openWorkshop) {
-          context.openWorkshop()
-          return
-        }
-        openWorkshopDesk(context.activatePanel, context.openTab)
-      },
-    })
-
     api.panels.register({
       id: "creativeTree",
       labelKey: creativeKey("panels.creativeTree"),
-      icon: ListTree,
+      icon: Feather,
       kind: "view",
       legacyIds: ["creative"],
-      isDockVisible: () => workshopPlacement() === "dock",
-      subscribeVisibility: (listener) => useWorkshopPlacementStore.subscribe(listener),
-      render: (props) => <CreativePanelBridge {...props} />,
-    })
-
-    api.panels.registerFilesView({
-      id: "workshop",
-      titleKey: creativeKey("filesPanel.sectionWorkshop"),
-      openLabelKey: creativeKey("filesPanel.viewWorkshop"),
-      icon: Feather,
-      isVisible: () => workshopPlacement() === "button",
-      subscribe: combineSubscriptions(
-        (listener) => useWorkshopPlacementStore.subscribe(listener),
-        (listener) =>
-          useCreativeNavStore.subscribe((state, prev) => {
-            if (state.search !== prev.search) listener()
-          }),
-      ),
-      onSearchChange: (value) => useCreativeNavStore.getState().setSearch(value),
-      getSearch: () => useCreativeNavStore.getState().search,
       render: (props) => <CreativePanelBridge {...props} />,
     })
 

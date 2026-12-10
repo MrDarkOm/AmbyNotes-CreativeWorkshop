@@ -205,9 +205,9 @@ describe("Creative Workshop package build", () => {
     expect(i18n.hasResourceBundle("en", "amby.creative")).toBe(true)
     expect(i18n.t("amby.creative:panels.creative")).not.toBe("panels.creative")
 
-    expect(host.commands.getCommand("creative")).toBeDefined()
+    expect(host.commands.getCommand("creative")).toBeUndefined()
     expect(host.panels.getPanel("creativeTree")).toBeDefined()
-    expect(host.panels.getFilesViews().map((v) => v.id)).toContain("workshop")
+    expect(host.panels.getFilesViews()).toEqual([])
     expect(host.panels.getCreateSections().length).toBeGreaterThan(0)
     expect(host.panels.getEmptyTabSections().length).toBeGreaterThan(0)
     expect(host.treeDecorations.getProviders().length).toBeGreaterThan(0)

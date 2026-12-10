@@ -418,6 +418,43 @@ describe("CreativePanel", () => {
     expect(onOpenSettings).toHaveBeenCalledWith({ section: "plugins", moduleId: "creative" })
   })
 
+  const inWorkshop = () => {
+    const named = workshopSummary("w", { name: "Мастерская", path: "Мастерская" })
+    named.sections = [section("stories", { role: "stories", name: "Истории", databaseId: "db_s" })]
+    return catalog([named])
+  }
+
+  it("has the panel header and a search under it, like the other side panels", () => {
+    act(() => useProjectStore.getState().setCatalog(inWorkshop()))
+    render(<CreativePanel {...props()} />)
+    expect(screen.getByRole("heading", { level: 2, name: "Творческая мастерская" })).toBeTruthy()
+    expect(screen.getByRole("textbox", { name: "Поиск в мастерской" })).toBeTruthy()
+  })
+
+  it("uses the host panels' classes for the header buttons and the search field", () => {
+    act(() => useProjectStore.getState().setCatalog(inWorkshop()))
+    render(<CreativePanel {...props({ onOpenSettings: vi.fn() })} />)
+    // History's markup: ghost icon-sm buttons with size-4 icons and no colour override.
+    for (const name of ["Настройки мастерской", "Открыть страницу мастерской"]) {
+      const button = screen.getByRole("button", { name })
+      expect(button.className).toContain("size-8")
+      expect(button.className).not.toContain("text-fg-muted")
+      expect(button.querySelector("svg")?.getAttribute("class")).toContain("size-4")
+    }
+    const input = screen.getByRole("textbox", { name: "Поиск в мастерской" })
+    expect(input.className).toContain("amby-inset-icon-input")
+    expect(input.className).toContain("amby-panel-search-input")
+  })
+
+  it("writes the search into the one workshop search", () => {
+    act(() => useProjectStore.getState().setCatalog(inWorkshop()))
+    render(<CreativePanel {...props()} />)
+    fireEvent.change(screen.getByRole("textbox", { name: "Поиск в мастерской" }), {
+      target: { value: "холм" },
+    })
+    expect(useCreativeNavStore.getState().search).toBe("холм")
+  })
+
   describe("works tab", () => {
     beforeEach(() => {
       act(() => useProjectStore.getState().setCatalog(world()))

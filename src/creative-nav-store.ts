@@ -1,7 +1,6 @@
 import { create } from "zustand"
 import type { ChooserOption, CreateChoice } from "./chooser-options"
-import { usePanelSectionsStore, type PanelId } from "@amby/plugin-api"
-import { workshopPlacement } from "./creative-placement-store"
+import type { PanelId } from "@amby/plugin-api"
 import type { WorksSection } from "./workshop/workshop-model"
 
 export const OVERVIEW_SECTION = "overview"
@@ -132,15 +131,7 @@ export const useCreativeNavStore = create<CreativeNavState>((set) => ({
     set((state) => ({ collapsed: { ...state.collapsed, [key]: !state.collapsed[key] } })),
 }))
 
-/**
- * Shows the workshop where it lives: its own panel in the dock, or the file panel in its workshop
- * view when the workshop is a button of that panel. The workshop is never part of the tree.
- */
+/** Shows the workshop: its own panel in the dock. */
 export function showWorkshopSection(activatePanelAnywhere: (panelId: PanelId) => void) {
-  if (workshopPlacement() === "dock") {
-    activatePanelAnywhere("creativeTree")
-    return
-  }
-  activatePanelAnywhere("files")
-  usePanelSectionsStore.getState().revealWorkshop()
+  activatePanelAnywhere("creativeTree")
 }

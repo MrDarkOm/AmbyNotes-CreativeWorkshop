@@ -14,7 +14,8 @@ import {
   Button,
   createWorkshopEntity,
   MotionSpinner,
-  PanelSectionHeading,
+  PanelHeader,
+  PanelSearch,
   projectErrorText,
   useDatabaseStore,
   type PanelRenderProps,
@@ -409,53 +410,60 @@ function CreativePanelView({
     pickCreate(choiceRequest)
   }, [catalog, choiceRequest, pickCreate, workshop])
 
-  const actionClassName = "size-6 text-fg-muted hover:bg-surface-hover hover:text-fg"
-  // The workshop fills its panel, in the dock or in the file panel: its heading holds the actions.
+  const search = useCreativeNavStore((state) => state.search)
+  const setSearch = useCreativeNavStore((state) => state.setSearch)
+  // The same chrome as the other side panels: the title row with the actions, then the one
+  // search over every list of the workshop.
   const header = (
-    <PanelSectionHeading
-      title={t("filesPanel.sectionWorkshop")}
-      open
-      actions={
-        <>
-          {workshop && !workshop.readOnly && (
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className={actionClassName}
-              title={t("creative.panel.create")}
-              aria-label={t("creative.panel.create")}
-              onClick={() => setChooserOpen(true)}
-            >
-              <Plus className="size-3.5" />
-            </Button>
-          )}
-          {workshop && (
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className={actionClassName}
-              title={t("creative.workshop.openWorkshop")}
-              aria-label={t("creative.workshop.openWorkshop")}
-              onClick={() => openProject(workshop.workshopId)}
-            >
-              <ExternalLink className="size-3.5" />
-            </Button>
-          )}
-          {onOpenSettings && (
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              className={actionClassName}
-              title={t("activityBar.creativeSettings")}
-              aria-label={t("activityBar.creativeSettings")}
-              onClick={() => onOpenSettings({ section: "plugins", moduleId: "creative" })}
-            >
-              <Settings className="size-3.5" />
-            </Button>
-          )}
-        </>
-      }
-    />
+    <>
+      <PanelHeader
+        title={t("filesPanel.sectionWorkshop")}
+        actions={
+          <>
+            {workshop && !workshop.readOnly && (
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                title={t("creative.panel.create")}
+                aria-label={t("creative.panel.create")}
+                onClick={() => setChooserOpen(true)}
+              >
+                <Plus className="size-4" />
+              </Button>
+            )}
+            {workshop && (
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                title={t("creative.workshop.openWorkshop")}
+                aria-label={t("creative.workshop.openWorkshop")}
+                onClick={() => openProject(workshop.workshopId)}
+              >
+                <ExternalLink className="size-4" />
+              </Button>
+            )}
+            {onOpenSettings && (
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                title={t("activityBar.creativeSettings")}
+                aria-label={t("activityBar.creativeSettings")}
+                onClick={() => onOpenSettings({ section: "plugins", moduleId: "creative" })}
+              >
+                <Settings className="size-4" />
+              </Button>
+            )}
+          </>
+        }
+      />
+      {workshop && (
+        <PanelSearch
+          value={search}
+          onChange={setSearch}
+          placeholder={t("filesPanel.searchWorkshop")}
+        />
+      )}
+    </>
   )
 
   const attention = catalog?.diagnostics ?? []

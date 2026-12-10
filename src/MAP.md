@@ -57,7 +57,7 @@ author chose is kept. The orchestration hands the result to the file panel as `f
 vault's own tree passes through. With `showInTree` off the folders are left out of that tree only; nothing is written. The
 workshop's folder carries `statusIcon`; selecting it opens that workshop's page.
 
-**Buttons**: action `creative`; panel `creativeTree` (dock button only if docked) ([placement](creative-placement-store.ts)).
+**Buttons**: one dock view button, panel `creativeTree` (Feather), always shown; no action button, no file-panel view, no placement setting.
 Reveal: `showWorkshopSection`. Search feeds `useCreativeNavStore.search`
 (`search-results.tsx`). Top: tree rows, universe over story (`story-header.tsx`, `workshop/scope-bar.tsx`; the story is "All stories" or one, ending with "New story";
 `storyFilter`). Then "Story" with three folding
