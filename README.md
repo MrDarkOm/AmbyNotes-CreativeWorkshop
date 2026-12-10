@@ -54,8 +54,8 @@ Add the repository Actions secret **`AMBY_MODULE_SIGNING_KEY`** in GitHub (`Sett
 4. Tag the commit with the exact SemVer version (no `v` prefix) and push:
 
    ```bash
-   git tag 0.1.10
-   git push origin main 0.1.10
+   git tag 0.0.1
+   git push origin main 0.0.1
    ```
 
 The `Release` workflow verifies the tag against `manifest.json` / `versions.json`, runs `npm run verify`, builds and signs `dist/amby.creative-<version>.amby-pkg` using `AMBY_MODULE_SIGNING_KEY`, verifies the Ed25519 signature against the host's trusted public key, and creates the GitHub Release with the signed asset.

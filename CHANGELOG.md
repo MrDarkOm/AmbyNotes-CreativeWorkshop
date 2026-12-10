@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.1.10
+## 0.0.1
+
+- Plugin versions restart at 0.0.1 so they are not confused with Amby app versions. Remove 0.1.10 and install this version.
+- Requires Amby 0.1.10-beta.4 or newer (host `PanelHeader` and `PanelSearch`).
+- One dock button opens the Workshop panel; it carries the Feather icon. The separate Feather action button, the placement setting and the file-panel view are removed.
+- The Workshop panel has the standard header: title, search across Workshop lists, and the create, open and settings buttons.
+
+## 0.1.10 (withdrawn)
 
 - Requires Amby 0.1.10-beta.2 or newer, so the 0.1.10 betas can install it.
 - Build and ship layered Tailwind utilities with the shared Amby theme in package and development builds.

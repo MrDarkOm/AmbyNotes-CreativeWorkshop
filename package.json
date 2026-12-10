@@ -1,7 +1,7 @@
 {
   "name": "amby-creative-workshop",
   "private": true,
-  "version": "0.1.10",
+  "version": "0.0.1",
   "description": "Official Creative Workshop plugin (amby.creative) for Amby Notes",
   "type": "module",
   "license": "AGPL-3.0-only",
