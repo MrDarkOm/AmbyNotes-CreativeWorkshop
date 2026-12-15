@@ -144,7 +144,11 @@ describe("CreateProjectDialog", () => {
     type("Cosmos")
     submit()
     await waitFor(() =>
-      expect(onCreated).toHaveBeenCalledWith({ kind: "universe", id: "note_univ_1" }),
+      expect(onCreated).toHaveBeenCalledWith({
+        kind: "universe",
+        id: "note_univ_1",
+        title: "Cosmos",
+      }),
     )
     expect(createWorkshopEntity).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -166,7 +170,11 @@ describe("CreateProjectDialog", () => {
     type("Cosmos")
     submit()
     await waitFor(() =>
-      expect(onCreated).toHaveBeenCalledWith({ kind: "universe", id: "note_univ_2" }),
+      expect(onCreated).toHaveBeenCalledWith({
+        kind: "universe",
+        id: "note_univ_2",
+        title: "Cosmos",
+      }),
     )
     expect(createWorkshopSection).toHaveBeenCalledWith(
       expect.objectContaining({

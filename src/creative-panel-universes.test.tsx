@@ -30,7 +30,7 @@ const dialog = vi.hoisted(() => ({
     open: boolean
     initialKind?: string
     kinds?: string[]
-    onCreated: (created: { kind: string; id: string; cardNoteId?: string }) => void
+    onCreated: (created: { kind: string; id: string; cardNoteId?: string; title?: string }) => void
   },
 }))
 
@@ -444,6 +444,23 @@ describe("CreativePanel: the stories above the lists, the universes below them",
       // The new universe was not taken for a missing one in the meantime.
       expect(useCreativeNavStore.getState().universeFilter).toBe("u9")
       expect(prefs().universe).toBe("u9")
+    })
+
+    it("shows a universe just made even before the list has read it", async () => {
+      render(<CreativePanel {...props({ onCreativeChanged: async () => undefined })} />)
+      await waitFor(() => expect(screen.getByRole("combobox", { name: "Вселенная" })).toBeTruthy())
+      const options = await open("Вселенная")
+      fireEvent.click(options[options.length - 1])
+      await waitFor(() => expect(dialog.props?.open).toBe(true))
+
+      // The list is read again before the new page reaches it, and nothing reads it later.
+      await act(async () => {
+        dialog.props?.onCreated({ kind: "universe", id: "u9", title: "Paulooverse" })
+      })
+      act(() => useCreativeNavStore.getState().bumpData())
+      await waitFor(() => expect(selectedText("Вселенная")).toContain("Paulooverse"))
+      expect((await open("Вселенная")).map((option) => option.textContent)).toContain("Paulooverse")
+      expect(useCreativeNavStore.getState().universeFilter).toBe("u9")
     })
 
     it("opens the page of the universe, or of the standalone stories", async () => {

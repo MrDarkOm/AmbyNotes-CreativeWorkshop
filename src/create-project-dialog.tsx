@@ -38,6 +38,8 @@ export interface CreatedItemResult {
   id: string
   /** A story's card (its row in the stories base), as the creation answered it. */
   cardNoteId?: string
+  /** The name typed, so a universe can be shown before the list has read its page. */
+  title?: string
 }
 
 const KIND_ICONS = {
@@ -146,7 +148,7 @@ export function CreateProjectDialog({
           title: trimmed,
           storyId: null,
         })
-        onCreated({ kind: "universe", id: created.noteId })
+        onCreated({ kind: "universe", id: created.noteId, title: trimmed })
       }
       onClose()
     } catch (caught) {

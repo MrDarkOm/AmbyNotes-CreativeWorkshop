@@ -164,7 +164,28 @@ function CreativePanelView({
   const shownStoryId = useCreativeNavStore((state) => state.shownStoryId)
   const selectedStory = workshop?.stories.find((story) => story.storyId === shownStoryId) ?? null
   // The universes of the workshop: the card below and the lists above read the same rows.
-  const { universes, known: universesKnown } = useUniverses(workshop)
+  const { universes: readUniverses, known: universesKnown } = useUniverses(workshop)
+  // A universe made here is listed at once: the list may be read again before the new page
+  // reaches it, and the panel's own write does not make it read again later.
+  const [madeUniverses, setMadeUniverses] = React.useState<{ noteId: string; title: string }[]>([])
+  const universes = React.useMemo(
+    () => [
+      ...readUniverses,
+      ...madeUniverses.filter(
+        (made) => !readUniverses.some((universe) => universe.noteId === made.noteId),
+      ),
+    ],
+    [madeUniverses, readUniverses],
+  )
+  // Once the list has read a made universe, the list alone speaks for it: deleted later, it goes.
+  React.useEffect(() => {
+    setMadeUniverses((made) => {
+      const left = made.filter(
+        (item) => !readUniverses.some((universe) => universe.noteId === item.noteId),
+      )
+      return left.length === made.length ? made : left
+    })
+  }, [readUniverses])
   // The universe chosen stands until the list is read and shows it gone.
   const activeUniverseId =
     universeFilter !== null &&
@@ -592,6 +613,10 @@ function CreativePanelView({
           if (created.kind === "universe") {
             // The universe made is the one shown from now on.
             justCreatedUniverse.current = created.id
+            setMadeUniverses((made) => [
+              ...made,
+              { noteId: created.id, title: created.title ?? "" },
+            ])
             chooseUniverse(created.id)
           }
           const target = newProject?.workshop ?? workshop
