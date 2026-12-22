@@ -531,6 +531,29 @@ const ru = {
       danglingTextLevel: "Уровень текста удалён из базы: страницы с ним не меняются",
       danglingTextFormat: "Формат страницы удалён из базы: страницы с ним не меняются",
     },
+    restore: {
+      check: "Проверить, что можно вернуть",
+      run: "Восстановить файл",
+      failed: "Файл не восстановлен, ничего не изменилось. {{message}}",
+      source: {
+        history: "Основа — сохранённая версия файла, дополненная из базы текста.",
+        database: "Файл собран по базе текста. Проверьте названия: значки уровней не вернутся.",
+      },
+      levels: "Уровни: {{names}}",
+      formats: "Форматы по порядку (рукопись, сценарий, комикс, заметка): {{names}}",
+      properties: "Служебные свойства: {{names}}",
+      other: "Останутся обычными свойствами: {{names}}",
+      blocker: {
+        storyFileExists: "Файл настроек уже есть. Он не заменяется.",
+        storyFolderNotFound: "Папка истории изменилась. Обновите мастерскую.",
+        storyIdMissing: "В карточке истории нет её идентификатора, поэтому файл не восстановить.",
+        storyIdCollision: "Этой же историей называют себя и другие файлы. Сначала уберите лишнее:",
+        storyDatabaseUnreadable: "База текста не читается. Сначала верните её файл:",
+        storySchemaUnclear: "По базе текста нельзя точно понять, какие свойства служебные:",
+        storyLevelsUnclear:
+          "Порядок уровней в базе расходится со страницами. Верните порядок в базе:",
+      },
+    },
     chooser: {
       title: "Что создать?",
       story: "История",
@@ -1283,6 +1306,31 @@ const en = {
         "A text level was deleted from the database: pages that hold it are not changed",
       danglingTextFormat:
         "A page format was deleted from the database: pages that hold it are not changed",
+    },
+    restore: {
+      check: "Check what can be restored",
+      run: "Restore the file",
+      failed: "The file was not restored and nothing changed. {{message}}",
+      source: {
+        history: "Based on a saved version of the file, updated from the text database.",
+        database:
+          "Rebuilt from the text database. Check the names: level icons will not come back.",
+      },
+      levels: "Levels: {{names}}",
+      formats: "Formats in order (manuscript, screenplay, comic, note): {{names}}",
+      properties: "System properties: {{names}}",
+      other: "Will stay ordinary properties: {{names}}",
+      blocker: {
+        storyFileExists: "The settings file is already there. It is not replaced.",
+        storyFolderNotFound: "The story folder has changed. Refresh the workshop.",
+        storyIdMissing: "The story card has lost its story ID, so the file cannot be restored.",
+        storyIdCollision: "Other files say they are this story too. Remove the extra ones first:",
+        storyDatabaseUnreadable: "The text database cannot be read. Bring its file back first:",
+        storySchemaUnclear:
+          "The text database does not show for certain which properties are system ones:",
+        storyLevelsUnclear:
+          "The order of levels in the database does not match the pages. Fix the order there:",
+      },
     },
     chooser: {
       title: "What to create?",

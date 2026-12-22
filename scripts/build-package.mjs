@@ -91,7 +91,7 @@ export function validateRepoMetadata({
 }
 
 export function rustTrustedPublicKeyHex(hostDir = resolveHostDir()) {
-  const rustFile = path.join(hostDir, "src-tauri/src/package_manager.rs")
+  const rustFile = path.join(hostDir, "src-tauri/src/package_manager/verification.rs")
   const source = readFileSync(rustFile, "utf8")
   const match = /pub const OFFICIAL_ED25519_PUBLIC_KEY_HEX: &str =\s*"([0-9a-f]{64})"/.exec(source)
   if (!match) throw new Error(`Cannot read the trusted public key from ${rustFile}`)

@@ -52,6 +52,7 @@ import { WorkshopInitScreen } from "./workshop-init-screen"
 import { resolveWorkshopPlace } from "./workshop-location"
 import { entityTabs, storySection, worksSectionsFromPrefs } from "./workshop/workshop-model"
 import { usePlotEnsurer } from "./workshop/use-ensure-plot"
+import { StoryRestore } from "./story-restore"
 import { useUniverses } from "./workshop/use-universes"
 import { WorkshopPane } from "./workshop/workshop-pane"
 
@@ -86,6 +87,7 @@ function DiagnosticsNotice({ diagnostics }: { diagnostics: ProjectDiagnostic[] }
             <li key={`${entry.code}:${entry.path}:${index}`} className="wrap-break-word">
               {t(`creative.diagnostic.${entry.code}`, { defaultValue: entry.code })}
               <span className="block break-all text-fg-muted">{entry.path}</span>
+              {entry.code === "storyMissingConfigFile" && <StoryRestore folderPath={entry.path} />}
             </li>
           ))}
         </ul>

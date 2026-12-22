@@ -13,11 +13,11 @@ export default {
     alias: [
       {
         find: "@amby/plugin-api/testing",
-        replacement: path.join(hostDir, "src/lib/modules/host/plugin-api-testing.ts"),
+        replacement: path.join(hostDir, "src/components/workspace/plugins/plugin-api-testing.ts"),
       },
       {
         find: "@amby/plugin-api",
-        replacement: path.join(hostDir, "src/lib/modules/host/plugin-api-runtime.ts"),
+        replacement: path.join(hostDir, "src/components/workspace/plugins/plugin-api-runtime.ts"),
       },
       {
         find: "@",

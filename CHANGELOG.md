@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A story that lost `amby-story.json` can be checked and restored from the warnings of the Workshop panel. Needs Amby 0.1.11 (`previewStoryRestore`, `restoreStoryFile`): raise `minAppVersion` with the next version.
+
 ## 0.0.1
 
 - Plugin versions restart at 0.0.1 so they are not confused with Amby app versions. Remove 0.1.10 and install this version.
