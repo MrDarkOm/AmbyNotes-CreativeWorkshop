@@ -26,7 +26,7 @@ import {
   type NotebookTree,
 } from "./notebook-model"
 import type { NotebookActions } from "./use-notebook-actions"
-import { treeIndent } from "./tree-indent"
+import { BUTTON_PADS_ROW, treeIndent } from "./tree-indent"
 import type { StoryLabels, WorkshopDraft } from "./workshop-model"
 
 interface NotesPartProps {
@@ -215,7 +215,7 @@ export function NotesPart({
             "amby-tree-row group flex items-center gap-1.5 rounded border-y-2 border-transparent py-0 pr-1 text-[13px] hover:bg-surface-hover",
             hot && "bg-accent/10 ring-1 ring-accent/50",
           )}
-          style={{ paddingLeft: treeIndent(depth) }}
+          style={{ ...BUTTON_PADS_ROW, paddingLeft: treeIndent(depth) }}
         >
           <button
             type="button"

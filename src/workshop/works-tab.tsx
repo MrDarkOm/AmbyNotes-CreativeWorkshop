@@ -30,7 +30,7 @@ import {
 import { useCreativeT } from "../locales/i18n"
 import { motion } from "motion/react"
 import { Accordion } from "./accordion"
-import { treeIndent } from "./tree-indent"
+import { BUTTON_PADS_ROW, treeIndent } from "./tree-indent"
 import { EmptyAction } from "./empty-action"
 import { writeTextPageLevel } from "./write-text-page-level"
 import { InlineCreateRow } from "./inline-create-row"
@@ -304,7 +304,7 @@ function TreeRows({
                   hint === "after" && "border-b-accent",
                   hint === "inside" && "bg-accent/10",
                 )}
-                style={{ paddingLeft: treeIndent(depth + 1) }}
+                style={{ ...BUTTON_PADS_ROW, paddingLeft: treeIndent(depth + 1) }}
               >
                 {leaf ? (
                   <span className="flex size-4 shrink-0 items-center justify-center">

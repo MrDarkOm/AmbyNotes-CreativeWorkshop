@@ -1,7 +1,7 @@
 import * as React from "react"
 import { ArrowRight, Plus } from "lucide-react"
 import { AmbySelect, type AmbySelectAction, type AmbySelectOption } from "@amby/plugin-api"
-import { treeIndent } from "./tree-indent"
+import { BUTTON_PADS_ROW, treeIndent } from "./tree-indent"
 
 /** One drop-down of the bar: what it chooses among, and the choice made. */
 export interface ScopeSegment {
@@ -48,7 +48,7 @@ function Segment({ segment, story = false }: { segment: ScopeSegment; story?: bo
   return (
     <div
       className="amby-tree-row group flex min-w-0 items-center rounded pr-1 text-[13px] hover:bg-surface-hover"
-      style={{ paddingLeft: treeIndent(0) }}
+      style={{ ...BUTTON_PADS_ROW, paddingLeft: treeIndent(0) }}
     >
       <AmbySelect
         aria-label={segment.ariaLabel}

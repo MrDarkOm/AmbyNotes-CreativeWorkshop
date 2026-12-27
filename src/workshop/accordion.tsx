@@ -2,7 +2,7 @@ import * as React from "react"
 import { ChevronRight, Plus, type LucideIcon } from "lucide-react"
 import { Button, Fold } from "@amby/plugin-api"
 import { useCreativeT } from "../locales/i18n"
-import { treeIndent } from "./tree-indent"
+import { BUTTON_PADS_ROW, treeIndent } from "./tree-indent"
 
 interface AccordionProps {
   icon: LucideIcon
@@ -42,7 +42,10 @@ export function Accordion({
     <section>
       {/* The row is the file tree's own: the same classes, so the chevron takes the icon's place
           on hover and the density setting applies. */}
-      <div className="amby-tree-row group flex items-center rounded pr-1 text-[13px] hover:bg-surface-hover">
+      <div
+        className="amby-tree-row group flex items-center rounded pr-1 text-[13px] hover:bg-surface-hover"
+        style={BUTTON_PADS_ROW}
+      >
         <button
           type="button"
           aria-expanded={open}
