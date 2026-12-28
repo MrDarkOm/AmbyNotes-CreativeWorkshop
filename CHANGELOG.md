@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.0.2
 
-- A story that lost `amby-story.json` can be checked and restored from the warnings of the Workshop panel. Needs Amby 0.1.11 (`previewStoryRestore`, `restoreStoryFile`): raise `minAppVersion` with the next version.
+- Requires Amby 0.1.11, its beta and Dev builds included. Amby 0.1.10 keeps 0.0.1.
+- A story that lost `amby-story.json` can be checked and restored from the warnings of the Workshop panel.
 - In the compact density the rows of the Workshop panel that fold or choose a story are no longer taller than in the comfortable one.
+- A universe appears in the list as soon as it is made.
 
 ## 0.0.1
 
